@@ -22,8 +22,8 @@ This builds the theme, then syncs the theme, `mk-core`, the Melinda's Kitchen Ch
 
 ```bash
 ssh root@100.66.152.34
-su - melindaskitchen-staging
-cd htdocs/staging.melindaskitchen.co.za
+su - melinda-staging
+cd htdocs/melinda.operandis.co.za
 ```
 
 **Every PHP script is report-only unless given `apply`.** Run it once without `apply`, read the output, then run it again with `apply`. Take a backup first: `wp db export ~/before-<script>.sql`.
@@ -32,7 +32,7 @@ cd htdocs/staging.melindaskitchen.co.za
 
 | Step | Command | Notes |
 |---|---|---|
-| 1.1 | `bash setup-staging.sh site` (as root) | Creates `staging.melindaskitchen.co.za` as a clone of the Operandi staging. `ssl` stage after the DNS record exists. |
+| 1.1 | `bash setup-staging.sh site` (as root) | Creates `melinda.operandis.co.za` as a clone of the Operandi staging. `ssl` stage after the DNS record exists. |
 | 1.2 | `wp eval-file ~/melinda-ops/scripts/reconcile-products.php` | Restores the source publish status and trashes true repeats. Expect 10 drafts to be unpublished. |
 | 1.3 | `wp eval-file ~/melinda-ops/scripts/import-addons.php` | Needs Product Add-Ons active. `force` overwrites configs edited in admin. |
 | 1.4 | `wp eval-file ~/melinda-ops/scripts/setup-fulfilment.php apply address="..."` | With the checkout plugin active: collection address for emails, delivery-only wedding cakes, date rules. See `docs/runbooks/fulfilment.md`. |

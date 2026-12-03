@@ -1,5 +1,5 @@
 #!/bin/bash
-# Creates the staging site on staging.melindaskitchen.co.za as a clone of the
+# Creates the staging site on melinda.operandis.co.za as a clone of the
 # current Operandi staging site, on the same VPS.
 #
 # Run as ROOT on the server (CloudPanel's clpctl needs root). Every WordPress
@@ -14,7 +14,7 @@
 # source database is only exported, and files are only read.
 #
 # DNS needed before the "ssl" stage, and nothing else:
-#   staging   A   139.84.250.19
+#   melinda   A   139.84.250.19      (in the operandis.co.za DNS zone)
 # Do not move nameservers or touch MX records for this.
 
 set -Eeuo pipefail
@@ -24,11 +24,11 @@ SRC_DOMAIN="melindaskitchen.operandis.co.za"
 SRC_USER="operandis-melindaskitchen"
 SRC_ROOT="/home/${SRC_USER}/htdocs/${SRC_DOMAIN}"
 
-NEW_DOMAIN="staging.melindaskitchen.co.za"
-NEW_USER="melindaskitchen-staging"
+NEW_DOMAIN="melinda.operandis.co.za"
+NEW_USER="melinda-staging"
 NEW_ROOT="/home/${NEW_USER}/htdocs/${NEW_DOMAIN}"
-NEW_DB="mk_staging"
-NEW_DB_USER="mk_staging"
+NEW_DB="mkstaging"           # CloudPanel allows letters and digits only
+NEW_DB_USER="mkstaging"
 CRED_FILE="/root/.mk-staging-credentials"   # root-only, never committed
 
 PHP_VERSION="8.3"
@@ -182,7 +182,7 @@ site)
 
 	log "Done"
 	echo "Site files:   $NEW_ROOT"
-	echo "Next:         add DNS 'staging A $SERVER_IP', then: bash $0 ssl"
+	echo "Next:         add DNS 'melinda A $SERVER_IP' in the operandis.co.za zone, then: bash $0 ssl"
 	echo "Recommended:  CloudPanel > $NEW_DOMAIN > Security > Basic Auth, with the"
 	echo "              payment gateway's callback IPs whitelisted once a gateway is chosen."
 	;;

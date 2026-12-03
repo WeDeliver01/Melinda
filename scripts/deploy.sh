@@ -2,7 +2,7 @@
 # Pushes the theme, mk-core, the checkout plugin, mu-plugins, scripts and data
 # from this repo to a site on the VPS. Run from the repo root on a machine that is on the tailnet.
 #
-#   bash scripts/deploy.sh staging           # staging.melindaskitchen.co.za
+#   bash scripts/deploy.sh staging           # melinda.operandis.co.za
 #   bash scripts/deploy.sh interim           # melindaskitchen.operandis.co.za
 #   bash scripts/deploy.sh staging --dry-run # show what would change
 #
@@ -20,7 +20,7 @@ DRY=""
 [ "${2:-}" = "--dry-run" ] && DRY="--dry-run"
 
 case "$TARGET" in
-	staging) USER_="melindaskitchen-staging";    DOMAIN="staging.melindaskitchen.co.za"; GUARD=1 ;;
+	staging) USER_="melinda-staging";    DOMAIN="melinda.operandis.co.za"; GUARD=1 ;;
 	interim) USER_="operandis-melindaskitchen";  DOMAIN="melindaskitchen.operandis.co.za"; GUARD=0 ;;
 	*) sed -n '2,13p' "$0"; exit 1 ;;
 esac

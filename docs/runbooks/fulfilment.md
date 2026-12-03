@@ -40,8 +40,8 @@ Covers roadmap step 1.4. Rules come from Melinda's own published copy and her ch
 ```bash
 bash scripts/deploy.sh staging                        # from the repo, on the tailnet
 ssh root@100.66.152.34
-su - melindaskitchen-staging
-cd htdocs/staging.melindaskitchen.co.za
+su - melinda-staging
+cd htdocs/melinda.operandis.co.za
 wp plugin deactivate delicate-courier-platform        # if present
 wp eval-file ~/melinda-ops/scripts/setup-fulfilment.php
 wp eval-file ~/melinda-ops/scripts/setup-fulfilment.php apply address="<studio street address>"

@@ -70,13 +70,15 @@ The rules that follow from this:
 |---|---|---|
 | Production storefront | `melindaskitchen.co.za` (WordPress, PHP theme) | `melindaskitchen.co.za` (Next.js) |
 | Production WordPress | same host | `cms.melindaskitchen.co.za` (admin, API, payment returns) |
-| Staging storefront | `staging.melindaskitchen.co.za` (WordPress, PHP theme) | `staging.melindaskitchen.co.za` (Next.js) |
+| Staging storefront | `melinda.operandis.co.za` (WordPress, PHP theme) | `staging.melindaskitchen.co.za` (Next.js) |
 | Staging WordPress | same host | `cms-staging.melindaskitchen.co.za` |
 | Old interim staging | `melindaskitchen.operandis.co.za` | Retired after Phase 1 step 1.1 |
 
-**Why `staging.melindaskitchen.co.za` and not `melindaskitchen.co.za/staging`.** A path on the apex is served by whatever server the apex points at, and until the DNS cutover that is still the previous developer's host. `/staging` would have to live on their server, which defeats the purpose. Even after cutover, WordPress in a subdirectory of the live store shares cookies with production, needs its own Nginx location rules and is easy to get indexed by accident. The subdomain needs one DNS record and none of those workarounds.
+**Phase 1 staging is `melinda.operandis.co.za`** (decided December 2026). It sits on Operandi's own domain, so it needs no change to Melinda's DNS before the launch migration. Her own `staging.` subdomain is for after the nameserver move.
 
-The staging subdomain needs only one `A` record (`staging` -> `139.84.250.19`) on whichever nameservers are authoritative today. It doesn't require moving nameservers and doesn't touch MX, so her email is not at risk from this step. The full nameserver move stays in step 1.8, done the careful way.
+**Why a subdomain and not `melindaskitchen.co.za/staging`.** A path on the apex is served by whatever server the apex points at, and until the DNS cutover that is still the previous developer's host. `/staging` would have to live on their server, which defeats the purpose. Even after cutover, WordPress in a subdirectory of the live store shares cookies with production, needs its own Nginx location rules and is easy to get indexed by accident. The subdomain needs one DNS record and none of those workarounds.
+
+The Phase 1 staging site needs one `A` record (`melinda` -> `139.84.250.19`) in the `operandis.co.za` zone. Nothing on her domain changes, so her email is not at risk from this step. The full nameserver move stays in step 1.8, done the careful way.
 
 ---
 
@@ -92,7 +94,7 @@ Steps run in this order. Each step leaves the site working.
 
 | # | Step | Size | Notes |
 |---|---|---|---|
-| 1.1 | **Staging on `staging.melindaskitchen.co.za`** | S | One A record, a new CloudPanel site, clone the current Operandi staging (files + DB), `wp search-replace`, SSL, basic auth, `blog_public = 0`. A script lives in `scripts/` so it can be repeated. |
+| 1.1 | **Staging on `melinda.operandis.co.za`** | S | One A record, a new CloudPanel site, clone the current Operandi staging (files + DB), `wp search-replace`, SSL, basic auth, `blog_public = 0`. A script lives in `scripts/` so it can be repeated. |
 | 1.2 | **Fix the shop count (39 vs 29)** | S | Most likely not duplicates: the CSV has 29 published + 10 drafts, and every "(Copy)" title is a draft. `reconcile-products.php` restores the source status and trashes any true repeats. |
 | 1.3 | **Import product add-ons** | S | Buy and install WooCommerce Product Add-Ons, then run `import-addons.php`. Hardened importer: dry-run, idempotent, reports unmatched titles. |
 | 1.4 | **Collection and delivery** | M | The Commit 1 checkout plugin, now in this repo, runs the checkout. `mk-core` supplies the date rules and checks them on the server. Delicate Courier is retired: the checkout plugin replaced it with in-house per-km delivery. |
@@ -214,4 +216,4 @@ Every server script is report-only by default. Run order and commands: `scripts/
 1. `bash scripts/deploy.sh staging` after `setup-staging.sh site`, then run steps 1.2 to 1.6 on staging in order (`scripts/README.md`). Deactivate Delicate Courier there.
 2. Run `legacy-on-hold.php` on staging in report mode to find the gateway go-live date, then decide completed or cancelled.
 3. Run the checkout test table in `docs/runbooks/fulfilment.md` on staging.
-4. Last: add DNS record `staging A 139.84.250.19`, then `setup-staging.sh ssl`.
+4. Add DNS record `melinda A 139.84.250.19` in the `operandis.co.za` zone, then `setup-staging.sh ssl`.
