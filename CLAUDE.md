@@ -64,4 +64,5 @@ WP-CLI runs as the site user, never root, or file ownership breaks plugin update
 - The old theme is Total 5.1 renamed to `broodenbotter` to dodge licensing. That is why it cannot update.
 - The 3MB autoload figure is 96% String Locator transients, not architectural bloat.
 - Her site renders in browser-default serif. The fonts 404 and have for years.
-- 796 orders sit at `wc-on-hold`, going back to December 2024. This is unresolved and the client has not been told.
+- 796 orders sit at `wc-on-hold`, going back to December 2024. They predate the payment gateway (EFT and in-store orders never moved on), not a callback failure. `scripts/legacy-on-hold.php` closes them.
+- The checkout is Operandi's own Melinda's Kitchen Checkout plugin (`wordpress/plugins/melindas-kitchen-checkout`). Delicate Courier is retired and is not part of this build.

@@ -57,7 +57,7 @@ The rules that follow from this:
 | Billing phone required | `mk-core` | Engine checkout setting (feature flag) | Phase 2 |
 | "Place order" button text | `mk-core` | Dropped | Phase 5. The headless checkout owns its own button. |
 | `mk_occasion` taxonomy | `mk-core` | Stays client-specific | Revisit once a second client needs a second browse axis |
-| Collect / local pickup | Commit 1 checkout plugin | `mk-core` now, engine fulfilment extension later | Phase 1, then Phase 7 |
+| Collection, delivery pricing, time slots | Melinda's Kitchen Checkout plugin (in this repo), date rules in `mk-core` | Store API exposure for headless, then an engine fulfilment extension | Phase 3, then Phase 7 |
 | Product Add-Ons Store API bridge | Does not exist | `commerce-engine-addons` (exception rule: generic wrapper) | Phase 3 |
 | Design tokens (`docs/reference/tokens.css`) | This repo | Stays here as Melinda's token values. The engine owns the token *schema*. | Phase 4 |
 | PHP theme `melindas-kitchen` | This repo | Stays here as the rollback path after cutover | Retire one release cycle after Phase 5 |
@@ -95,16 +95,16 @@ Steps run in this order. Each step leaves the site working.
 | 1.1 | **Staging on `staging.melindaskitchen.co.za`** | S | One A record, a new CloudPanel site, clone the current Operandi staging (files + DB), `wp search-replace`, SSL, basic auth, `blog_public = 0`. A script lives in `scripts/` so it can be repeated. |
 | 1.2 | **Fix the shop count (39 vs 29)** | S | Most likely not duplicates: the CSV has 29 published + 10 drafts, and every "(Copy)" title is a draft. `reconcile-products.php` restores the source status and trashes any true repeats. |
 | 1.3 | **Import product add-ons** | S | Buy and install WooCommerce Product Add-Ons, then run `import-addons.php`. Hardened importer: dry-run, idempotent, reports unmatched titles. |
-| 1.4 | **Collect / pickup in `mk-core`, Delicate Courier installed** | M | Port pickup from the Commit 1 plugin into `mk-core`. Install and configure Delicate Courier. |
+| 1.4 | **Collection and delivery** | M | The Commit 1 checkout plugin, now in this repo, runs the checkout. `mk-core` supplies the date rules and checks them on the server. Delicate Courier is retired: the checkout plugin replaced it with in-house per-km delivery. |
 | 1.5 | **FAQ on Contact, occasion terms assigned** | S | Content script plus an occasion-term mapping file that Melinda can review before it's applied. |
-| 1.6 | **Payments** | M | (a) Diagnose the 796 orders stuck on hold: the BobPay callback URL, IPN logs, and whether the return reaches `wc-api`. (b) Choose the international-friendly gateway. See the readiness rule below. **Raise (a) with Melinda before launch.** |
+| 1.6 | **Payments** | M | (a) The 796 on-hold orders predate the payment gateway: they are EFT and in-store orders that were never moved on in WooCommerce, not a callback failure. Close them with `scripts/legacy-on-hold.php` (completed or cancelled, no emails or webhooks). (b) Prove a BobPay order reaches Processing on staging. (c) Choose the international-friendly gateway. See the readiness rule below. |
 | 1.7 | **Launch hygiene** | S | SMTP provider plus SPF/DKIM, page caching (not WP Rocket), Rank Math redirect map, off-host backups with **one tested restore**, close ports 22/8443 publicly. |
 | 1.8 | **DNS migration and launch** | M | The HANDOVER section 6 sequence: capture every record, build the Cloudflare zone, verify MX/TXT by hand, then move nameservers. Cut over, `blog_public = 1`, watch orders for 72 hours. |
 
 **Headless-readiness rules for Phase 1.** These are cheap to follow now and expensive to fix later:
 
 1. **Choose the new gateway on Checkout Block support.** The block checkout is built on the Store API, so a gateway that supports it has effectively passed the blueprint's go/no-go test (section 7.1) on a live site. Candidates to evaluate: Paystack, Peach Payments, Yoco, PayFast. Confirm block support for the *current* plugin versions before choosing.
-2. **Test the Checkout Block on staging,** covering add-ons, pickup and Delicate Courier. Note that `mk-core`'s `woocommerce_checkout_fields` filter (billing phone required) only applies to the classic checkout. Under blocks, that rule has to move to a WooCommerce setting or Store API validation. If all three work under blocks, they will work headless.
+2. **Keep business rules out of the checkout plugin's browser code.** Phase 1 launches on the classic checkout plugin, which works and which Melinda's customers already use. The rules it depends on (dates, holidays, slots, delivery-only products) are checked on the server by `mk-core`, so the headless checkout in Phase 3 can call the same rules through the Store API. Delivery pricing still lives in the checkout plugin and gets a Store API endpoint in Phase 3.
 3. **Keep marketing pages in core Gutenberg blocks.** This is already the convention. It means the Phase 4 renderer can read them through the API.
 4. **Keep HPOS on, and no direct order-table queries** in any new code.
 
@@ -182,7 +182,7 @@ Phases 2, 6 and 7 are Operandi's own platform investment in either case.
 ## 5. Decisions needed
 
 **From Melinda (Phase 1):**
-1. How does she currently know an order is paid? (the 796 orders on hold)
+1. Answered: the 796 on-hold orders predate the gateway. Operandi decides whether they close as completed or cancelled (step 1.6).
 2. Approval to buy WooCommerce Product Add-Ons, and approval and billing for the Google Maps API key.
 3. Addington CF licence, which gold to standardise on, justified body copy.
 4. Written approval for her store to be the Commerce Engine pilot (if that option is chosen).
@@ -201,15 +201,17 @@ Phases 2, 6 and 7 are Operandi's own platform investment in either case.
 | 1.1 Staging | `scripts/setup-staging.sh`, `scripts/deploy.sh`, `wordpress/mu-plugins/mk-staging-guard.php` | Pending. The DNS record is added last. |
 | 1.2 Shop count | `scripts/reconcile-products.php` | Pending |
 | 1.3 Add-ons | `scripts/import-addons.php` (hardened) | Pending. Needs the Product Add-Ons plugin. |
-| 1.4 Collection and delivery | `mk-core` 1.1, `scripts/setup-fulfilment.php`, `docs/runbooks/fulfilment.md` | Pending. Needs the Commit 1 plugin source for time slots and the courier. |
-| 1.5 FAQ and occasions | `data/page-content/contact.html`, `data/occasion-map.csv`, `scripts/apply-contact.php`, `scripts/assign-occasions.php` | Pending. Melinda reviews the occasion map first. |
+| 1.4 Collection and delivery | `wordpress/plugins/melindas-kitchen-checkout` 1.3.0, `mk-core` 1.2, `scripts/setup-fulfilment.php`, `docs/runbooks/fulfilment.md` | Pending. Code complete; defaults applied for the open questions (runbook). |
+| 1.5 FAQ and occasions | `data/page-content/contact.html`, `data/occasion-map.csv`, `scripts/apply-contact.php`, `scripts/assign-occasions.php` | Pending. The proposed occasion map is the default. |
+| Copy fixes | `data/copy-fixes.json`, `scripts/apply-copy-fixes.php`, fixed files in `data/` | Pending |
+| 1.6a On-hold orders | `scripts/legacy-on-hold.php` | Pending. Needs the gateway go-live date and the completed or cancelled decision. |
 | Phase 2 foundation | `WeDeliver01/commerce-engine` on branch `claude/engine-foundation` | Packages and plugins built and tested. Not yet tagged. |
 
 Every server script is report-only by default. Run order and commands: `scripts/README.md`.
 
 ## 7. Next actions
 
-1. `bash scripts/deploy.sh staging` after `setup-staging.sh site`, then run steps 1.2 to 1.5 on staging in order.
-2. Commit the Commit 1 checkout plugin source to `wordpress/plugins/`.
-3. Raise the 796 on-hold orders with Melinda, and send her the occasion map and the fulfilment questions in `docs/runbooks/fulfilment.md`.
+1. `bash scripts/deploy.sh staging` after `setup-staging.sh site`, then run steps 1.2 to 1.6 on staging in order (`scripts/README.md`). Deactivate Delicate Courier there.
+2. Run `legacy-on-hold.php` on staging in report mode to find the gateway go-live date, then decide completed or cancelled.
+3. Run the checkout test table in `docs/runbooks/fulfilment.md` on staging.
 4. Last: add DNS record `staging A 139.84.250.19`, then `setup-staging.sh ssl`.

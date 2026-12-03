@@ -106,7 +106,7 @@ Findings from a full analysis of the 2026-09-10 database backup. Several contrad
 
 **The 3MB autoload "crisis" was one plugin.** Measured: 790 autoloaded rows at 2.76MB, of which **2.64MB is String Locator transients**. Genuine settings are 0.12MB. Deleting that plugin resolves it entirely.
 
-**796 orders stuck at `wc-on-hold`.** This is the most commercially significant finding. Continuous from December 2024 through August 2026, 8 to 16 per month, with zero progressing to processing or completed. Either the payment gateway never fires its status callback, or Melinda confirms payment outside WooCommerce. Her analytics, stock and order emails have all been wrong for close to two years. **Not yet raised with the client.**
+**796 orders stuck at `wc-on-hold`.** This is the most commercially significant finding. Continuous from December 2024 through August 2026, 8 to 16 per month, with zero progressing to processing or completed. **Resolved (December 2026):** these orders predate the payment gateway. They are EFT and in-store orders that the checkout parks at On hold, and payment was confirmed outside WooCommerce. Not a callback failure. `scripts/legacy-on-hold.php` closes them without emails or webhooks.
 
 **Tables are MyISAM.** No transactions, table-level locking. A genuine integrity risk on a store.
 
@@ -260,10 +260,10 @@ wp post list --post_type=product --post_status=publish --field=post_title | sort
 | 2 | Move FAQ block to Contact | FAQ built as editable blocks. Placement on Contact pending. |
 | 2 | Occasion-based product dropdown | Taxonomy and dropdown built. **Terms not assigned to products.** |
 | 3 | International-friendly payment gateway | **Not started.** BobPay is the current gateway. |
-| 3 | Collect / local pickup option | Built in the Commit 1 checkout plugin, not yet ported to this build. |
-| 3 | Delivery integrated at checkout | Delicate Courier plugin not yet installed on the new site. |
+| 3 | Collect / local pickup option | Commit 1 checkout plugin now in `wordpress/plugins/melindas-kitchen-checkout`, deployed with the theme. Rules in `mk-core`. |
+| 3 | Delivery integrated at checkout | In-house per-km delivery in the checkout plugin, which replaced Delicate Courier. |
 | 3 | Address autocomplete (Google Maps) | **Not started.** Needs client to approve and bill the API key. |
-| 4 | Delicate Courier delivery option | Pending |
+| 4 | Delicate Courier delivery option | Retired. Replaced by in-house delivery in the checkout plugin. |
 | 4 | Performance monitoring and optimisation | Redis, cron and caching done. Page caching plugin not installed. |
 
 ### Also outstanding
@@ -278,7 +278,7 @@ wp post list --post_type=product --post_status=publish --field=post_title | sort
 
 ### Known open questions for the client
 
-1. The 796 on-hold orders. How does she currently know an order is paid?
+1. ~~The 796 on-hold orders.~~ Answered: they predate the gateway. See section 3.
 2. Addington CF licensing.
 3. Which gold to standardise on.
 4. Product tabs were hidden site-wide on the old build. Deliberate or a workaround?
@@ -308,7 +308,7 @@ The decision to go headless is made. This section covers what carries over and w
 
 **1. Product Add-Ons has no Store API representation.** The WooCommerce Store API does not expose Product Add-Ons fields, and add-on pricing is calculated server-side at cart time. With 36 products carrying 858 option rows including percentage-based and flat-fee pricing and file uploads, this is the largest single piece of work in the migration. You will need custom REST endpoints in `mk-core` that read `_product_addons` meta and a matching cart-validation path. Budget for this properly; it is not a weekend.
 
-**2. Payment.** BobPay is a redirect gateway. A headless checkout has to hand off to the gateway and handle the return, and the existing 796-on-hold problem suggests the callback path is already unreliable. Fix the callback before building on top of it.
+**2. Payment.** BobPay is a redirect gateway. A headless checkout has to hand off to the gateway and handle the return, so prove the return and callback on staging before building on top of it. (The 796 on-hold orders turned out to predate the gateway, so they say nothing about the callback either way.)
 
 **3. SEO.** The site currently ranks. Next.js needs SSR or SSG on every product and page route, the exact title tags preserved, and the redirect map honoured at the edge rather than in Rank Math. Getting this wrong costs the client real revenue.
 
