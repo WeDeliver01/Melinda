@@ -2,7 +2,16 @@
 
 ## Getting code and scripts onto a site
 
-From the repo root, on a machine on the tailnet:
+From the repo root, on a machine on the tailnet. On Windows use **Git Bash** (installed with Git), not PowerShell: the scripts are bash, and `deploy.sh` falls back to tar over ssh where rsync is missing. You also need Node.js 20 or newer for the theme build. `.gitattributes` keeps every script on LF line endings, so a Windows checkout runs on the server as is.
+
+To create the staging site, copy the setup script up and run it there (piping it into ssh lets commands inside it read the rest of the script as input):
+
+```bash
+scp scripts/setup-staging.sh wordpress/mu-plugins/mk-staging-guard.php root@100.66.152.34:/root/
+ssh root@100.66.152.34 'bash /root/setup-staging.sh site'
+```
+
+Then deploy:
 
 ```bash
 bash scripts/deploy.sh staging --dry-run

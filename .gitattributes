@@ -1,0 +1,14 @@
+# Everything checks out with LF line endings, including on Windows: these
+# files run on a Linux server, and bash refuses scripts with CRLF endings.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.ico binary
+# data/ is extracted client content and keeps its exact bytes, including the
+# CRLF line breaks inside WordPress product descriptions.
+data/** -text
