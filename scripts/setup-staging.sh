@@ -17,7 +17,7 @@
 #   staging   A   139.84.250.19
 # Do not move nameservers or touch MX records for this.
 
-set -euo pipefail
+set -Eeuo pipefail
 trap 'rc=$?; printf "\033[31mERROR:\033[0m setup-staging.sh stopped at line %s (exit %s): %s\n" "$LINENO" "$rc" "$BASH_COMMAND" >&2' ERR
 
 SRC_DOMAIN="melindaskitchen.operandis.co.za"
