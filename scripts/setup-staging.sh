@@ -18,6 +18,7 @@
 # Do not move nameservers or touch MX records for this.
 
 set -euo pipefail
+trap 'rc=$?; printf "\033[31mERROR:\033[0m setup-staging.sh stopped at line %s (exit %s): %s\n" "$LINENO" "$rc" "$BASH_COMMAND" >&2' ERR
 
 SRC_DOMAIN="melindaskitchen.operandis.co.za"
 SRC_USER="operandis-melindaskitchen"
@@ -44,9 +45,14 @@ as_new() { sudo -u "$NEW_USER" -H bash -c "cd '$NEW_ROOT' && $*"; }
 
 [ "$(id -u)" -eq 0 ] || die "Run as root."
 command -v clpctl >/dev/null || die "clpctl not found. Is this the CloudPanel server?"
+for tool in rsync wp mysql crontab; do
+	command -v "$tool" >/dev/null || die "$tool not found on the server."
+done
 [ -d "$SRC_ROOT" ] || die "Source site not found at $SRC_ROOT"
 
-gen_pass() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32; }
+# Subshell without pipefail: head closing the pipe kills tr with SIGPIPE, which
+# pipefail would turn into a failure and set -e into a silent exit.
+gen_pass() ( set +o pipefail; LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32 )
 
 load_or_create_creds() {
 	if [ -f "$CRED_FILE" ]; then
@@ -136,8 +142,10 @@ install_guard() {
 
 install_cron() {
 	local line="*/5 * * * * cd $NEW_ROOT && $(command -v wp) cron event run --due-now >/dev/null 2>&1"
-	if ! crontab -u "$NEW_USER" -l 2>/dev/null | grep -qF "$NEW_ROOT"; then
-		( crontab -u "$NEW_USER" -l 2>/dev/null || true; echo "$line" ) | crontab -u "$NEW_USER" -
+	local current
+	current="$(crontab -u "$NEW_USER" -l 2>/dev/null || true)"
+	if ! grep -qF "$NEW_ROOT" <<<"$current"; then
+		printf '%s\n%s\n' "$current" "$line" | sed '/^$/d' | crontab -u "$NEW_USER" -
 		echo "  system cron installed for $NEW_USER"
 	fi
 }
