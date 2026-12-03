@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Melinda's Kitchen Checkout plugin
+   The plugin styles itself from the old Total theme's --wpex-* variables and
+   falls back to generic values (rounded corners, system fonts) without them.
+   This theme does not emit those, so map them to our tokens here. Set on
+   body so they inherit into .dtsc-checkout-wrapper, which defines the
+   plugin's own --dtsc-* variables from them.
+   ========================================================================== */
+
+body {
+  --wpex-accent:               var(--mk-accent);
+  --wpex-on-accent:            var(--mk-surface);
+  --wpex-body-font-family:     var(--mk-font-ui);
+  --wpex-heading-font-family:  var(--mk-font-display);
+  --wpex-heading-font-weight:  var(--mk-weight-light);
+  --wpex-heading-color:        var(--mk-gold);
+  --wpex-text-2:               var(--mk-ink);
+  --wpex-text-3:               var(--mk-ink-soft);
+  --wpex-surface-2:            var(--mk-sage); /* as the statement band and footer */
+
+  /* Inputs: as the theme's WooCommerce forms. */
+  --wpex-input-border-radius:  var(--mk-radius);
+  --wpex-input-border-color:   rgb(0 0 0 / 0.15);
+  --wpex-input-padding:        0.9rem 1rem;
+
+  /* Buttons: as .mk-btn and the WooCommerce buttons. */
+  --wpex-btn-bg:               var(--mk-gold);
+  --wpex-btn-color:            var(--mk-surface);
+  --wpex-btn-border-radius:    var(--mk-radius);
+  --wpex-btn-padding:          var(--mk-btn-pad);
+  --wpex-btn-font-family:      var(--mk-font-ui);
+  --wpex-btn-font-size:        var(--mk-size-h3);
+  --wpex-btn-font-weight:      var(--mk-weight-ui);
+  --wpex-btn-letter-spacing:   var(--mk-track-wide);
+  --wpex-btn-text-transform:   uppercase;
+}

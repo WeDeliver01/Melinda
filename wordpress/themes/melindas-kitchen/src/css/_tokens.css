@@ -13,12 +13,16 @@
   --mk-ink:         rgb(99 99 99);
   --mk-ink-soft:    #686868;
   --mk-surface:     #FFFFFF;
+  --mk-overlay:     rgb(255 255 255 / 0.8); /* product image title plate */
 
   /* Type. Addington CF is not licensed on this install; Cormorant Garamond
      stands in until that is resolved. 'addington-cf' takes priority the
      moment an Adobe kit containing it is set. */
   --mk-font-display: 'addington-cf', 'Cormorant Garamond', Georgia, serif;
   --mk-font-ui:      'Montserrat', -apple-system, 'Segoe UI', sans-serif;
+
+  --mk-weight-light: 300;
+  --mk-weight-ui:    400;
 
   /* Exact sizes from the original: h1 24px italic gold, h2 18px uppercase
      ink, h3 14px Montserrat uppercase, body 16px. */
@@ -36,6 +40,8 @@
 
   --mk-container:    1100px;
   --mk-logo-height:  200px;
+  --mk-gallery-col:  44%;  /* product page: gallery / summary split */
+  --mk-summary-col:  52%;
 
   --mk-radius:       0;
   --mk-btn-pad:      15px 30px;
