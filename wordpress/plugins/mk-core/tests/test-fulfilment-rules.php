@@ -68,5 +68,25 @@ check( 'No Mondays or Sundays offered', true, array() === array_filter( $dates, 
 check( 'Christmas not offered', false, in_array( '2026-12-25', $dates, true ) );
 check( 'Sorted ascending', $dates, ( static function ( $d ) { sort( $d ); return $d; } )( $dates ) );
 
+// Dates handed to the checkout plugin's picker: open weekdays only, so it
+// does not need Sundays, Mondays or the lead time repeated.
+$blocked = $rules->blocked_dates( 45, $now );
+check( 'Blocked: closed date included', true, in_array( '2026-11-26', $blocked, true ) );
+check( 'Blocked: Day of Reconciliation included', true, in_array( '2026-12-16', $blocked, true ) );
+check( 'Blocked: Christmas included', true, in_array( '2026-12-25', $blocked, true ) );
+check( 'Blocked: Day of Goodwill (Sat) included', true, in_array( '2026-12-26', $blocked, true ) );
+check( 'Blocked: ordinary Tuesday not included', false, in_array( '2026-11-24', $blocked, true ) );
+check( 'Blocked: beyond the range not included', false, in_array( '2027-01-01', $blocked, true ) );
+check( 'Blocked: New Year in range', true, in_array( '2027-01-01', $rules->blocked_dates( 50, $now ), true ) );
+
+// Time slots as the checkout plugin posts them.
+$saturday = array( array( 'start' => '09:00', 'end' => '10:00' ), array( 'start' => '10:00', 'end' => '12:00' ) );
+check( 'Slot: valid', true, Fulfilment_Rules::slot_allowed( $saturday, '10:00 - 12:00' ) );
+check( 'Slot: tolerant of spacing', true, Fulfilment_Rules::slot_allowed( $saturday, '09:00-10:00' ) );
+check( 'Slot: not on that day', false, Fulfilment_Rules::slot_allowed( $saturday, '14:00 - 16:00' ) );
+check( 'Slot: start only', false, Fulfilment_Rules::slot_allowed( $saturday, '09:00' ) );
+check( 'Slot: closed day has none', false, Fulfilment_Rules::slot_allowed( array(), '09:00 - 10:00' ) );
+check( 'Slot: empty', false, Fulfilment_Rules::slot_allowed( $saturday, '' ) );
+
 printf( "%d checks, %d failed\n", $count, $failures );
 exit( $failures ? 1 : 0 );

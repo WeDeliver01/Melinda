@@ -1,6 +1,6 @@
 #!/bin/bash
-# Pushes the theme, mk-core, mu-plugins, scripts and data from this repo to a
-# site on the VPS. Run from the repo root on a machine that is on the tailnet.
+# Pushes the theme, mk-core, the checkout plugin, mu-plugins, scripts and data
+# from this repo to a site on the VPS. Run from the repo root on a machine that is on the tailnet.
 #
 #   bash scripts/deploy.sh staging           # staging.melindaskitchen.co.za
 #   bash scripts/deploy.sh interim           # melindaskitchen.operandis.co.za
@@ -40,6 +40,7 @@ echo "Deploying to $DOMAIN ($TARGET)${DRY:+ [dry run]}"
 
 "${RS[@]}" --exclude src wordpress/themes/melindas-kitchen/ "$HOST:$ROOT/wp-content/themes/melindas-kitchen/"
 "${RS[@]}" wordpress/plugins/mk-core/ "$HOST:$ROOT/wp-content/plugins/mk-core/"
+"${RS[@]}" wordpress/plugins/melindas-kitchen-checkout/ "$HOST:$ROOT/wp-content/plugins/melindas-kitchen-checkout/"
 
 if [ "$GUARD" = 1 ]; then
 	ssh "$HOST" "install -d -o $USER_ -g $USER_ $ROOT/wp-content/mu-plugins"
@@ -50,6 +51,6 @@ ssh "$HOST" "install -d -o $USER_ -g $USER_ $OPS"
 "${RS[@]}" scripts data "$HOST:$OPS/"
 
 if [ -z "$DRY" ]; then
-	ssh "$HOST" "sudo -u $USER_ -H bash -c 'cd $ROOT && wp plugin activate mk-core --quiet; wp cache flush --quiet'"
+	ssh "$HOST" "sudo -u $USER_ -H bash -c 'cd $ROOT && wp plugin activate mk-core melindas-kitchen-checkout --quiet; wp cache flush --quiet'"
 fi
 echo "Done."

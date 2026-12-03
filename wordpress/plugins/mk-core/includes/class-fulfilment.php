@@ -3,14 +3,21 @@
  * Collection and delivery: the date picker, delivery-only products, and the
  * settings Melinda edits herself.
  *
- * Works on both checkouts:
- *   - Checkout block and Store API (what the headless storefront will use):
- *     WooCommerce Additional Checkout Fields API.
- *   - Classic shortcode checkout: woocommerce_checkout_fields.
- * Both write the same order meta key, so admin, emails and reports see one field.
+ * Two modes, chosen once at boot:
  *
- * Pickup itself is WooCommerce's native Local Pickup (configured by
- * scripts/setup-fulfilment.sh), not custom code.
+ *   1. Melinda's Kitchen Checkout plugin active (the PHP launch): that plugin
+ *      owns the checkout form, the date and time picker and the delivery fee.
+ *      mk-core supplies the rules to it (lead time, public holidays, closed
+ *      dates) and checks the submitted date, time slot and delivery-only
+ *      products on the server, because the picker only runs in the browser.
+ *
+ *   2. No checkout plugin (the headless storefront, roadmap Phase 3):
+ *      - Checkout block and Store API: Additional Checkout Fields API.
+ *      - Classic shortcode checkout: woocommerce_checkout_fields.
+ *      Both write the same order meta key. Pickup is WooCommerce's native
+ *      Local Pickup (configured by scripts/setup-fulfilment.php).
+ *
+ * The rules themselves live in Fulfilment_Rules and are the same in both modes.
  *
  * @package MK_Core
  */
@@ -38,15 +45,24 @@ class Fulfilment {
 		add_filter( 'woocommerce_get_sections_shipping', array( __CLASS__, 'settings_section' ) );
 		add_filter( 'woocommerce_get_settings_shipping', array( __CLASS__, 'settings_fields' ), 10, 2 );
 
+		// Delivery-only flag on the product edit screen (both modes).
+		add_action( 'woocommerce_product_options_shipping_product_data', array( __CLASS__, 'product_field' ) );
+		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'product_save' ) );
+
+		if ( self::uses_checkout_plugin() ) {
+			add_filter( 'dtsc_lead_time_days', array( __CLASS__, 'checkout_plugin_lead_days' ) );
+			add_filter( 'dtsc_blocked_dates', array( __CLASS__, 'checkout_plugin_blocked_dates' ), 10, 2 );
+			add_action( 'woocommerce_after_checkout_validation', array( __CLASS__, 'checkout_plugin_validate' ), 20, 2 );
+			return;
+		}
+
 		// Date field.
 		add_action( 'woocommerce_init', array( __CLASS__, 'register_block_field' ) );
 		add_filter( 'woocommerce_checkout_fields', array( __CLASS__, 'classic_field' ) );
 		add_action( 'woocommerce_after_checkout_validation', array( __CLASS__, 'classic_validate' ), 10, 2 );
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'classic_save' ), 10, 2 );
 
-		// Delivery-only products.
-		add_action( 'woocommerce_product_options_shipping_product_data', array( __CLASS__, 'product_field' ) );
-		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'product_save' ) );
+		// Delivery-only products: hide Local Pickup.
 		add_filter( 'woocommerce_package_rates', array( __CLASS__, 'hide_pickup_for_delivery_only' ), 100, 2 );
 
 		// Phone required on the Store API too (classic is handled in Checkout).
@@ -59,8 +75,20 @@ class Fulfilment {
 	 * ------------------------------------------------------------------
 	 */
 
+	/**
+	 * True when Melinda's Kitchen Checkout is active. Its main file defines
+	 * DTSC_VERSION when WordPress loads it, before plugins_loaded runs.
+	 */
+	public static function uses_checkout_plugin(): bool {
+		return (bool) apply_filters( 'mk_core_use_checkout_plugin', defined( 'DTSC_VERSION' ) );
+	}
+
 	public static function rules(): Fulfilment_Rules {
 		$closed = preg_split( '/[\s,]+/', (string) get_option( 'mk_closed_dates', '' ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( self::uses_checkout_plugin() ) {
+			// Dates closed in the checkout plugin's own settings count too.
+			$closed = array_merge( $closed, preg_split( '/[\s,]+/', (string) get_option( 'dtsc_blocked_dates', '' ), -1, PREG_SPLIT_NO_EMPTY ) );
+		}
 		return new Fulfilment_Rules(
 			(int) get_option( 'mk_lead_days', 5 ),
 			(int) get_option( 'mk_window_days', 270 ),
@@ -188,6 +216,86 @@ class Fulfilment {
 
 	/*
 	 * ------------------------------------------------------------------
+	 * Melinda's Kitchen Checkout plugin
+	 * ------------------------------------------------------------------
+	 */
+
+	public static function checkout_plugin_lead_days( $days ) {
+		return (int) get_option( 'mk_lead_days', $days );
+	}
+
+	/**
+	 * Add public holidays and mk-core closed dates to the picker's blocked dates.
+	 *
+	 * @param string[] $dates Y-m-d dates the checkout plugin already blocks.
+	 * @param int      $days  How far ahead the picker allows.
+	 */
+	public static function checkout_plugin_blocked_dates( $dates, $days = 90 ) {
+		return array_merge( (array) $dates, self::rules()->blocked_dates( max( 1, (int) $days ) ) );
+	}
+
+	/**
+	 * Server-side check of what the picker submitted. The picker enforces the
+	 * same rules in the browser, so a customer only sees these when the
+	 * browser check was bypassed or the page was open across midnight.
+	 *
+	 * @param array     $data
+	 * @param \WP_Error $errors
+	 */
+	public static function checkout_plugin_validate( $data, $errors ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifies the checkout nonce.
+		if ( ! isset( $_POST['dtsc_delivery_method'] ) ) {
+			return; // Not the checkout plugin's form.
+		}
+		$method = sanitize_text_field( wp_unslash( $_POST['dtsc_delivery_method'] ) );
+		$date   = isset( $_POST['dtsc_delivery_date'] ) ? sanitize_text_field( wp_unslash( $_POST['dtsc_delivery_date'] ) ) : '';
+		$time   = isset( $_POST['dtsc_delivery_time'] ) ? sanitize_text_field( wp_unslash( $_POST['dtsc_delivery_time'] ) ) : '';
+		// phpcs:enable
+
+		$collect = in_array( $method, array( 'collect', 'collection' ), true );
+
+		if ( $collect ) {
+			$name = self::delivery_only_item_in_cart();
+			if ( null !== $name ) {
+				$errors->add(
+					'mk_delivery_only',
+					/* translators: %s: product name */
+					sprintf( __( '%s is delivered by us and cannot be collected. Please choose delivery.', 'mk-core' ), $name )
+				);
+			}
+		}
+
+		$reason = '' === $date ? 'invalid' : self::rules()->reason_unavailable( $date );
+		if ( null !== $reason ) {
+			$errors->add( 'mk_fulfilment_date', self::message_for( $reason ) );
+			return;
+		}
+
+		if ( class_exists( 'DTSC_Frontend_Checkout' ) && method_exists( 'DTSC_Frontend_Checkout', 'slots_by_day' ) ) {
+			$weekday = (int) \DateTimeImmutable::createFromFormat( '!Y-m-d', $date, wp_timezone() )->format( 'w' );
+			$slots   = \DTSC_Frontend_Checkout::slots_by_day( $collect )[ $weekday ] ?? array();
+			if ( ! Fulfilment_Rules::slot_allowed( $slots, $time ) ) {
+				$errors->add( 'mk_fulfilment_time', __( 'Please choose one of the time slots shown for that day.', 'mk-core' ) );
+			}
+		}
+	}
+
+	/** Name of the first delivery-only product in the cart, or null. */
+	private static function delivery_only_item_in_cart(): ?string {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+			return null;
+		}
+		foreach ( WC()->cart->get_cart() as $item ) {
+			$product = $item['data'] ?? null;
+			if ( self::is_delivery_only( $product ) ) {
+				return $product->get_name();
+			}
+		}
+		return null;
+	}
+
+	/*
+	 * ------------------------------------------------------------------
 	 * Delivery-only products
 	 * ------------------------------------------------------------------
 	 */
@@ -197,7 +305,7 @@ class Fulfilment {
 			array(
 				'id'          => self::DELIVERY_ONLY,
 				'label'       => __( 'Delivery only', 'mk-core' ),
-				'description' => __( 'Hide studio collection at checkout when this product is in the cart. Used for wedding cakes, which Melinda\'s Kitchen always delivers.', 'mk-core' ),
+				'description' => __( 'Customers cannot choose collection when this product is in the cart. Used for wedding cakes, which Melinda\'s Kitchen always delivers.', 'mk-core' ),
 			)
 		);
 	}
@@ -251,7 +359,9 @@ class Fulfilment {
 			array(
 				'title' => __( 'Collection & delivery dates', 'mk-core' ),
 				'type'  => 'title',
-				'desc'  => __( 'Customers choose a date at checkout. Tuesday to Saturday only. South African public holidays are closed automatically.', 'mk-core' ),
+				'desc'  => self::uses_checkout_plugin()
+					? __( 'These rules apply to the date picker in Melinda\'s Kitchen Checkout and are checked again when an order is placed. South African public holidays are closed automatically. Time slots and the 90-day booking window are set in that plugin; closed dates can be added here or in its own settings.', 'mk-core' )
+					: __( 'Customers choose a date at checkout. Tuesday to Saturday only. South African public holidays are closed automatically.', 'mk-core' ),
 				'id'    => 'mk_fulfilment',
 			),
 			array(

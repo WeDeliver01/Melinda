@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Melinda's Kitchen Core
  * Description: Business logic for Melinda's Kitchen: occasion taxonomy, checkout localisation, order-flow rules. Lives outside the theme so a future redesign does not take the functionality with it.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      Operandi
  * Requires PHP: 8.2
  * Text Domain: mk-core
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MK_CORE_VERSION', '1.1.0' );
+define( 'MK_CORE_VERSION', '1.2.0' );
 define( 'MK_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once MK_CORE_DIR . 'includes/class-taxonomies.php';

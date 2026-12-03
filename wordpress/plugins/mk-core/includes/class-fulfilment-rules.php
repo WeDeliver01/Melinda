@@ -159,4 +159,46 @@ class Fulfilment_Rules {
 		}
 		return $out;
 	}
+
+	/**
+	 * Open weekdays that are closed anyway (public holidays and closed dates)
+	 * in the next $days days. A date picker that already knows the lead time
+	 * and the weekly closed days needs only these.
+	 *
+	 * @return string[] Y-m-d dates in ascending order.
+	 */
+	public function blocked_dates( int $days, ?\DateTimeImmutable $now = null ): array {
+		$now   = $now ?? new \DateTimeImmutable( 'now', $this->tz );
+		$today = $now->setTimezone( $this->tz )->setTime( 0, 0 );
+		$out   = array();
+		for ( $i = 0; $i <= $days; $i++ ) {
+			$date = $today->modify( "+$i days" );
+			$ymd  = $date->format( 'Y-m-d' );
+			if ( ! in_array( (int) $date->format( 'N' ), $this->open_days, true ) ) {
+				continue;
+			}
+			if ( isset( self::za_public_holidays( (int) $date->format( 'Y' ) )[ $ymd ] ) || isset( $this->closed_dates[ $ymd ] ) ) {
+				$out[] = $ymd;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a submitted time slot is one of the day's slots.
+	 *
+	 * @param array<int, array{start: string, end: string}> $slots Slots for the chosen day.
+	 * @param string                                        $value "HH:MM - HH:MM" as the checkout posts it.
+	 */
+	public static function slot_allowed( array $slots, string $value ): bool {
+		if ( ! preg_match( '/^\s*(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})\s*$/', $value, $m ) ) {
+			return false;
+		}
+		foreach ( $slots as $slot ) {
+			if ( ( $slot['start'] ?? '' ) === $m[1] && ( $slot['end'] ?? '' ) === $m[2] ) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

@@ -1,0 +1,816 @@
+/* ============================================================================
+ * Melinda's Kitchen Checkout — single-page, mobile-first, theme-integrated.
+ *
+ * HOW COLOURS & FONTS WORK
+ * ------------------------
+ * This stylesheet inherits directly from the live Total theme via its own
+ * --wpex-* CSS variables (accent colour, fonts, borders, radii). On the live
+ * site the checkout therefore matches Melinda's Kitchen automatically — the
+ * theme's real accent and typography win with no edits needed.
+ *
+ * --mkc-brand below is ONLY a fallback, used if the theme does not emit
+ * --wpex-accent. It defaults to the Melinda's Kitchen pine green. To force an
+ * exact brand colour regardless of the theme, set --wpex-accent-override.
+ * ==========================================================================*/
+
+/* ── Theme Variable Bridge ── */
+.dtsc-checkout-wrapper {
+    /* ↓↓ Set Melinda's exact brand hex here if the theme accent ever needs overriding ↓↓ */
+    --mkc-brand: #B69576;                 /* Melinda's Kitchen camel brown (matches the site accent) */
+    /* --wpex-accent-override: #B69576;   uncomment to FORCE this colour over the theme */
+
+    --dtsc-accent: var(--wpex-accent-override, var(--wpex-accent, var(--mkc-brand)));
+    --dtsc-accent-hover: var(--wpex-accent-override, var(--wpex-accent-alt, color-mix(in srgb, var(--mkc-brand) 85%, #000)));
+    --dtsc-on-accent: var(--wpex-on-accent, #ffffff);
+    --dtsc-text-1: var(--wpex-text-1, #1a1a1a);
+    --dtsc-text-2: var(--wpex-text-2, #374151);
+    --dtsc-text-3: var(--wpex-text-3, #555555);
+    --dtsc-text-4: var(--wpex-text-4, #6b7280);
+    --dtsc-heading-color: var(--wpex-heading-color, var(--dtsc-text-1));
+    --dtsc-border: var(--wpex-border-main, #e5e7eb);
+    --dtsc-surface-1: var(--wpex-surface-1, #ffffff);
+    --dtsc-surface-2: var(--wpex-surface-2, #f9fafb);
+    --dtsc-input-bg: var(--wpex-input-bg, #ffffff);
+    --dtsc-input-border: var(--wpex-input-border-color, #d4d4d4);
+    --dtsc-input-radius: var(--wpex-input-border-radius, 0.25rem);
+    --dtsc-input-padding: var(--wpex-input-padding, 0.6em 0.8em);
+    --dtsc-btn-radius: var(--wpex-btn-border-radius, 0.25rem);
+    --dtsc-heading-weight: var(--wpex-heading-font-weight, var(--wpex-bold, 600));
+    --dtsc-heading-family: var(--wpex-heading-font-family, inherit);
+    font-family: var(--wpex-body-font-family, var(--wpex-font-sans, system-ui, -apple-system, sans-serif));
+    line-height: var(--wpex-body-line-height, 1.65);
+    color: var(--dtsc-text-2);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ── Layout ── */
+.dtsc-layout { display: grid; grid-template-columns: 1fr 380px; gap: 2.5rem; align-items: start; }
+.dtsc-main-column { min-width: 0; }
+.dtsc-sidebar-column { position: relative; }
+.dtsc-sticky-sidebar { position: sticky; top: 2rem; background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); padding: 1.25rem; }
+
+/* ── Sections ── */
+.dtsc-section { margin-bottom: 1.75rem; }
+.dtsc-section-title { font-size: var(--wpex-text-sm, 0.875em); font-weight: var(--dtsc-heading-weight); font-family: var(--dtsc-heading-family); color: var(--dtsc-heading-color); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--dtsc-border); }
+
+/* ── Form Fields ── */
+.dtsc-field-row { margin-bottom: 0.75rem; }
+.dtsc-field-row-half { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.dtsc-checkout-form .form-row { margin: 0; padding: 0; }
+.dtsc-checkout-form .form-row label { font-size: var(--wpex-text-sm, 0.875em); font-weight: var(--wpex-label-font-weight, 500); color: var(--wpex-label-color, var(--dtsc-text-2)); margin-bottom: 0.25rem; display: block; }
+.dtsc-checkout-form .form-row label .required { color: var(--wpex-red-error, #C62828); }
+.dtsc-checkout-form .form-row input[type="text"],
+.dtsc-checkout-form .form-row input[type="email"],
+.dtsc-checkout-form .form-row input[type="tel"],
+.dtsc-checkout-form .form-row input[type="number"],
+.dtsc-checkout-form .form-row input[type="url"],
+.dtsc-checkout-form .form-row select,
+.dtsc-checkout-form .form-row textarea {
+    width: 100%; padding: var(--dtsc-input-padding); border: var(--wpex-input-border-width, 1px) var(--wpex-input-border-style, solid) var(--dtsc-input-border); border-radius: var(--dtsc-input-radius); font-size: var(--wpex-input-font-size, 1em); line-height: var(--wpex-input-line-height, 1.5); color: var(--wpex-input-color, var(--dtsc-text-2)); background: var(--dtsc-input-bg); font-family: inherit; -webkit-appearance: none; appearance: none; box-sizing: border-box; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dtsc-checkout-form .form-row input:focus,
+.dtsc-checkout-form .form-row select:focus,
+.dtsc-checkout-form .form-row textarea:focus { border-color: var(--wpex-focus-input-border-color, var(--dtsc-accent)); outline: none; box-shadow: var(--wpex-focus-input-box-shadow, 0 0 0 2px color-mix(in srgb, var(--dtsc-accent) 20%, transparent)); }
+.dtsc-checkout-form .form-row.woocommerce-invalid input,
+.dtsc-checkout-form .form-row.woocommerce-invalid select { border-color: var(--wpex-red-error, #C62828); }
+.dtsc-field-error { display: block; color: var(--wpex-red-error, #C62828); font-size: 0.8125em; margin-top: 0.25rem; }
+.dtsc-checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-2); cursor: pointer; }
+.dtsc-checkbox-label input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--dtsc-accent); flex-shrink: 0; }
+.dtsc-guest-notice { font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-4); margin-bottom: 1rem; }
+.dtsc-guest-notice a { color: var(--dtsc-accent); text-decoration: underline; }
+
+/* Account creation & subscribe options */
+.dtsc-account-options { margin-top: 0.5rem; }
+.dtsc-subscribe-options { margin-top: 0.25rem; }
+.dtsc-subscribe-options:empty { display: none; }
+.dtsc-create-account-label { font-size: 0.875em; color: var(--dtsc-text-2); }
+
+/* Receiver check & recipient fields */
+.dtsc-receiver-check { margin-top: 0.75rem; }
+.dtsc-receiver-check .dtsc-checkbox-label { font-size: 0.875em; color: var(--dtsc-text-2); }
+.dtsc-recipient-fields { margin-top: 0.5rem; padding: 1rem; background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-radius); }
+.dtsc-recipient-notice { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8125em; color: var(--dtsc-accent); margin: 0 0 0.75rem; line-height: 1.4; }
+.dtsc-recipient-notice svg { flex-shrink: 0; margin-top: 1px; }
+.dtsc-delivery-phone-row { margin-top: 0.25rem; }
+.dtsc-account-password { margin-top: 0.75rem; }
+.dtsc-contact-section .woocommerce-form__label-for-checkbox,
+.dtsc-contact-section .woocommerce-form__label { 
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.875em; color: var(--dtsc-text-2); 
+    margin: 0.5rem 0; cursor: pointer;
+}
+.dtsc-contact-section .woocommerce-form__label-for-checkbox input[type="checkbox"],
+.dtsc-contact-section .input-checkbox {
+    width: 18px; height: 18px; accent-color: var(--dtsc-accent);
+    margin: 0; flex-shrink: 0;
+}
+
+/* ── Delivery Toggle ── */
+.dtsc-delivery-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.dtsc-delivery-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1rem; border: 2px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); background: var(--dtsc-surface-1); color: var(--dtsc-text-2); font-size: var(--wpex-text-sm, 0.875em); font-weight: 500; font-family: inherit; cursor: pointer; transition: all 0.2s; line-height: 1.3; }
+.dtsc-delivery-btn:hover { border-color: var(--dtsc-accent); color: var(--dtsc-accent); }
+.dtsc-delivery-btn-active { border-color: var(--dtsc-accent) !important; background: color-mix(in srgb, var(--dtsc-accent) 6%, var(--dtsc-surface-1)); color: var(--dtsc-accent) !important; font-weight: 600; }
+.dtsc-delivery-btn svg { flex-shrink: 0; }
+
+/* ── Collection ── */
+.dtsc-collection-card { display: flex; gap: 0.875rem; padding: 1rem 1.125rem; background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); }
+.dtsc-collection-icon { flex-shrink: 0; width: 40px; height: 40px; background: color-mix(in srgb, var(--dtsc-accent) 12%, transparent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dtsc-accent); }
+.dtsc-collection-info { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.dtsc-collection-name { font-size: var(--wpex-text-sm, 0.875em); font-weight: var(--dtsc-heading-weight); color: var(--dtsc-text-1); }
+.dtsc-collection-address { font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-3); line-height: 1.4; }
+.dtsc-collection-map-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: var(--wpex-text-sm, 0.875em); font-weight: 600; color: var(--dtsc-accent); text-decoration: none; margin-top: 0.25rem; transition: opacity 0.15s; }
+.dtsc-collection-map-link:hover { opacity: 0.8; text-decoration: underline; }
+.dtsc-collection-map-link svg { flex-shrink: 0; }
+
+/* ── Address ── */
+.dtsc-toggle-address2 { font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-accent); text-decoration: none; display: inline-block; margin-bottom: 0.5rem; }
+.dtsc-toggle-address2:hover { text-decoration: underline; }
+.dtsc-same-billing-row { margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--dtsc-border); }
+
+/* ── Payment ── */
+.dtsc-payment-methods { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.wc_payment_method { border: 2px solid var(--dtsc-border); border-radius: var(--dtsc-radius); margin-bottom: 0.5rem; overflow: hidden; transition: border-color 0.2s; }
+.wc_payment_method.dtsc-payment-active { border-color: var(--dtsc-accent); }
+.dtsc-payment-label { display: flex; align-items: center; padding: 1rem 1.125rem; cursor: pointer; font-size: 0.9375em; font-weight: 500; gap: 0.75rem; }
+.dtsc-payment-label input[type="radio"] { accent-color: var(--dtsc-accent); width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.dtsc-payment-gateway-title { display: flex; align-items: center; gap: 0.5rem; }
+.dtsc-payment-gateway-title img { max-height: 28px; width: auto; }
+.dtsc-payment-gateway-icons { display: flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+.dtsc-payment-gateway-icons img { height: 26px; width: auto; border-radius: 3px; }
+.dtsc-yoco-international-notice { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; margin-top: 0.75rem; background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); font-size: 0.8125em; color: var(--dtsc-text-3); line-height: 1.4; }
+.dtsc-yoco-international-notice svg { flex-shrink: 0; color: var(--dtsc-accent); }
+.payment_box { padding: 0.75rem 1.125rem 1rem; background: var(--dtsc-surface-2); border-top: 1px solid var(--dtsc-border); font-size: 0.8125em; color: var(--dtsc-text-3); line-height: 1.5; }
+.payment_box p { margin: 0 0 0.5rem; }
+.payment_box p:last-child { margin-bottom: 0; }
+
+/* ── Place Order ── */
+.dtsc-place-order-btn { display: inline-block; padding: var(--wpex-btn-padding, 0.875em 2.5em); background: var(--wpex-btn-bg, var(--dtsc-accent)); color: var(--wpex-btn-color, var(--dtsc-on-accent)); border: none; border-radius: var(--dtsc-btn-radius); font-size: var(--wpex-btn-font-size, 1.0625em); font-weight: var(--wpex-btn-font-weight, 600); font-family: var(--wpex-btn-font-family, inherit); letter-spacing: var(--wpex-btn-letter-spacing, 0.02em); line-height: var(--wpex-btn-line-height, 1.5); text-transform: var(--wpex-btn-text-transform, none); cursor: pointer; transition: background 0.2s, opacity 0.2s; text-align: center; white-space: nowrap; }
+.dtsc-place-order-btn:hover { background: var(--wpex-hover-btn-bg, var(--dtsc-accent-hover)); }
+.dtsc-place-order-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.dtsc-btn-loading { position: relative; pointer-events: none; opacity: 0.85; }
+.dtsc-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: dtsc-spin 0.6s linear infinite; vertical-align: middle; margin-left: 6px; }
+@keyframes dtsc-spin { to { transform: rotate(360deg); } }
+
+/* WC error notices */
+.woocommerce-NoticeGroup-checkout { margin-bottom: 1.25rem; }
+.woocommerce-NoticeGroup-checkout .woocommerce-error { background: #fef2f2; border: 1px solid #fca5a5; border-radius: var(--dtsc-radius); padding: 1rem 1.25rem; color: #991b1b; font-size: 0.875em; list-style: none; margin: 0; }
+.woocommerce-NoticeGroup-checkout .woocommerce-error li { margin-bottom: 0.25rem; }
+.woocommerce-NoticeGroup-checkout .woocommerce-error li:last-child { margin-bottom: 0; }
+.dtsc-checkout-form #payment .place-order { display: none !important; }
+
+/* ── Terms ── */
+.dtsc-terms-wrap { margin-bottom: 0.75rem; }
+.dtsc-terms-label { align-items: flex-start !important; }
+.dtsc-terms-label input[type="checkbox"] { margin-top: 0.25rem; flex-shrink: 0; }
+.dtsc-terms-text { font-size: 0.8125em; line-height: 1.55; color: var(--dtsc-text-2); }
+.dtsc-terms-label a { color: var(--dtsc-accent); text-decoration: underline; }
+.dtsc-terms-error { color: var(--wpex-red-error, #C62828); font-size: 0.8125em; margin-top: 0.35rem; padding: 0.375rem 0.625rem; background: color-mix(in srgb, var(--wpex-red-error, #C62828) 6%, transparent); border-radius: var(--dtsc-input-radius); }
+.dtsc-terms-has-error .dtsc-terms-label { color: var(--wpex-red-error, #C62828); }
+
+/* Validation summary */
+.dtsc-validation-summary { background: #fef2f2; border: 1px solid #fca5a5; border-radius: var(--dtsc-radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #991b1b; font-size: 0.875em; line-height: 1.5; }
+.dtsc-validation-summary strong { display: block; margin-bottom: 0.5rem; font-size: 0.9375em; }
+.dtsc-validation-summary ul { margin: 0; padding-left: 1.25rem; }
+.dtsc-validation-summary li { margin-bottom: 0.2rem; }
+.dtsc-place-order-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.dtsc-return-to-cart { font-size: 0.875em; color: var(--dtsc-text-2); text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+.dtsc-return-to-cart:hover { color: var(--dtsc-accent); }
+
+/* ── Notes ── */
+.dtsc-notes-field textarea { width: 100%; margin-top: 0.5rem; padding: var(--dtsc-input-padding); border: 1px solid var(--dtsc-input-border); border-radius: var(--dtsc-input-radius); font-family: inherit; font-size: var(--wpex-text-sm, 0.875em); resize: vertical; min-height: 80px; box-sizing: border-box; }
+
+/* ═══════ ORDER SUMMARY SIDEBAR ═══════ */
+
+.dtsc-cart-items { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--dtsc-border); }
+.dtsc-cart-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0; }
+.dtsc-cart-item + .dtsc-cart-item { border-top: 1px solid color-mix(in srgb, var(--dtsc-border) 50%, transparent); }
+.dtsc-cart-item-image { position: relative; flex-shrink: 0; width: 56px; height: 56px; border-radius: var(--dtsc-input-radius); overflow: visible; border: 1px solid var(--dtsc-border); background: var(--dtsc-surface-1); }
+.dtsc-cart-item-image img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--dtsc-input-radius); }
+.dtsc-cart-item-qty { position: absolute; top: -8px; right: -8px; background: var(--dtsc-accent); color: var(--dtsc-on-accent); font-size: 0.6875em; font-weight: 700; min-width: 1.25rem; height: 1.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1; z-index: 2; border: 2px solid var(--dtsc-surface-2); box-sizing: content-box; padding: 0 2px; }
+.dtsc-cart-item-details { flex: 1; min-width: 0; }
+.dtsc-cart-item-name { display: block; font-weight: 500; font-size: var(--wpex-text-sm, 0.875em); line-height: 1.35; color: var(--dtsc-text-1); }
+.dtsc-cart-item-meta { font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-4); margin-top: 0.125rem; line-height: 1.4; }
+.dtsc-cart-item-meta dt { display: inline; font-weight: 500; }
+.dtsc-cart-item-meta dd { display: inline; margin: 0; }
+.dtsc-cart-item-meta dd p { display: inline; margin: 0; }
+.dtsc-cart-item-price { font-weight: 600; font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-1); white-space: nowrap; flex-shrink: 0; }
+
+/* ── Coupons ── */
+.dtsc-coupon-section { margin-bottom: 1rem; }
+.dtsc-coupon-toggle { cursor: pointer; }
+.dtsc-coupon-toggle summary { font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-accent); cursor: pointer; user-select: none; padding: 0.5rem 0; display: flex; align-items: center; gap: 0.375rem; font-weight: 500; }
+.dtsc-coupon-toggle summary::-webkit-details-marker { display: none; }
+.dtsc-coupon-toggle summary::after { content: "›"; font-size: 1.125em; transition: transform 0.2s; }
+.dtsc-coupon-toggle[open] summary::after { transform: rotate(90deg); }
+.dtsc-coupon-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.dtsc-coupon-input { flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--dtsc-input-border); border-radius: var(--dtsc-input-radius); font-size: var(--wpex-text-sm, 0.875em); font-family: inherit; outline: none; min-width: 0; }
+.dtsc-coupon-input:focus { border-color: var(--dtsc-accent); }
+.dtsc-coupon-apply-btn { padding: 0.5rem 1rem; background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-input-border); border-radius: var(--dtsc-input-radius); font-size: var(--wpex-text-sm, 0.875em); font-weight: 600; cursor: pointer; font-family: inherit; color: var(--dtsc-text-2); transition: all 0.2s; white-space: nowrap; }
+.dtsc-coupon-apply-btn:hover { border-color: var(--dtsc-accent); color: var(--dtsc-accent); }
+.dtsc-coupon-message { margin-top: 0.5rem; font-size: 0.8125em; }
+.dtsc-coupon-success { color: var(--wpex-green-success, #46b450); }
+.dtsc-coupon-error-msg { color: var(--wpex-red-error, #C62828); }
+
+/* Applied coupon tags */
+.dtsc-applied-coupon { display: flex; align-items: center; justify-content: space-between; padding: 0.375rem 0.625rem; margin-bottom: 0.5rem; background: color-mix(in srgb, var(--dtsc-accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--dtsc-accent) 20%, transparent); border-radius: var(--dtsc-input-radius); }
+.dtsc-coupon-tag { display: flex; align-items: center; gap: 0.375rem; font-size: 0.8125em; font-weight: 600; color: var(--dtsc-accent); text-transform: uppercase; }
+.dtsc-coupon-tag svg { flex-shrink: 0; }
+.dtsc-remove-coupon { background: none; border: none; color: var(--dtsc-text-4); font-size: 1.25em; cursor: pointer; padding: 0 0.25rem; line-height: 1; }
+.dtsc-remove-coupon:hover { color: var(--wpex-red-error, #C62828); }
+
+/* ── Totals ── */
+.dtsc-order-totals { padding-top: 0.25rem; }
+.dtsc-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-2); }
+.dtsc-grand-total-row { border-top: 2px solid var(--dtsc-text-1); margin-top: 0.25rem; padding-top: 0.75rem; font-weight: var(--dtsc-heading-weight); font-size: 1em; color: var(--dtsc-text-1); }
+.dtsc-grand-total-amount { font-size: 1.125em; }
+.dtsc-discount-amount { color: var(--wpex-green-success, #46b450); }
+.dtsc-vat-note { font-size: 0.75em; color: var(--dtsc-text-4); text-align: right; margin-top: 0.25rem; }
+.dtsc-shipping-vat { font-size: 0.7em; font-weight: 400; color: var(--dtsc-text-4); white-space: nowrap; }
+
+/* Edit Cart Button */
+.dtsc-edit-cart { margin-top: 1rem; text-align: center; }
+.dtsc-edit-cart-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.85em; font-weight: 500;
+    color: var(--dtsc-text-2); background: var(--dtsc-surface-2);
+    border: 1px solid var(--dtsc-border);
+    border-radius: 6px; text-decoration: none;
+    transition: all 0.2s ease;
+}
+.dtsc-edit-cart-btn:hover {
+    color: var(--dtsc-accent); border-color: var(--dtsc-accent);
+    text-decoration: none;
+}
+.dtsc-edit-cart-btn svg { opacity: 0.7; }
+
+/* ── Notices ── */
+.dtsc-notices { margin-bottom: 1rem; }
+.dtsc-notices .woocommerce-error,
+.dtsc-notices .woocommerce-message,
+.dtsc-notices .woocommerce-info { border-radius: var(--dtsc-input-radius); font-size: var(--wpex-text-sm, 0.875em); }
+
+/* ── WC overrides ── */
+.dtsc-checkout-form .woocommerce-additional-fields__field-title { display: none; }
+
+/* ═══════ DELIVERY SCHEDULER ═══════ */
+
+.dtsc-delivery-schedule-section { margin-top: 0; }
+.dtsc-lead-info { background: var(--dtsc-surface-2); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.dtsc-lead-info-text { margin: 0; font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-2); display: flex; align-items: center; gap: 0.5rem; line-height: 1.4; }
+.dtsc-lead-info-text svg { flex-shrink: 0; color: var(--dtsc-accent); }
+.dtsc-scheduler-calendar-wrap { margin-bottom: 1.25rem; }
+.dtsc-calendar { background: var(--dtsc-surface-1); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); overflow: hidden; }
+.dtsc-cal-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--dtsc-surface-2); border-bottom: 1px solid var(--dtsc-border); }
+.dtsc-cal-month-year { font-weight: var(--dtsc-heading-weight); font-family: var(--dtsc-heading-family); font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-1); }
+.dtsc-cal-prev, .dtsc-cal-next { background: none; border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.25em; color: var(--dtsc-text-2); transition: all 0.15s; line-height: 1; padding: 0; }
+.dtsc-cal-prev:hover, .dtsc-cal-next:hover { background: var(--dtsc-accent); color: var(--dtsc-on-accent); border-color: var(--dtsc-accent); }
+.dtsc-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; padding: 0.5rem; }
+.dtsc-cal-day-name { text-align: center; font-size: 0.75em; font-weight: var(--dtsc-heading-weight); color: var(--dtsc-text-4); padding: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.dtsc-cal-day { text-align: center; padding: 0.5rem 0.25rem; font-size: var(--wpex-text-sm, 0.875em); border-radius: var(--dtsc-input-radius); color: var(--dtsc-text-1); transition: all 0.15s; }
+.dtsc-cal-day[role="button"] { cursor: pointer; }
+.dtsc-cal-day[role="button"]:hover { background: var(--dtsc-surface-2); }
+.dtsc-cal-day-disabled { color: var(--dtsc-text-4); opacity: 0.35; cursor: default; }
+.dtsc-cal-day-today { font-weight: var(--dtsc-heading-weight); }
+.dtsc-cal-day-today::after { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--dtsc-accent); margin: 2px auto 0; }
+.dtsc-cal-day-selected { background: var(--dtsc-accent) !important; color: var(--dtsc-on-accent) !important; font-weight: var(--dtsc-heading-weight); }
+.dtsc-cal-day-selected::after { background: var(--dtsc-on-accent); }
+
+.dtsc-scheduler-time-wrap { margin-bottom: 1.25rem; }
+.dtsc-time-label { display: block; font-size: var(--wpex-text-sm, 0.875em); font-weight: 500; color: var(--dtsc-text-2); margin-bottom: 0.5rem; }
+.dtsc-time-slots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dtsc-time-slot { padding: 0.5rem 0.875rem; font-size: var(--wpex-text-sm, 0.875em); border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius); background: var(--dtsc-surface-1); color: var(--dtsc-text-2); cursor: pointer; transition: all 0.15s; line-height: 1.3; }
+.dtsc-time-slot:hover { border-color: var(--dtsc-accent); color: var(--dtsc-accent); }
+.dtsc-time-slot-selected { background: var(--dtsc-accent) !important; border-color: var(--dtsc-accent) !important; color: var(--dtsc-on-accent) !important; font-weight: var(--dtsc-heading-weight); }
+.dtsc-time-slot-disabled { color: var(--dtsc-text-4); opacity: 0.35; cursor: not-allowed; background: var(--dtsc-surface-2); border-color: var(--dtsc-border); }
+.dtsc-time-slot-disabled:hover { border-color: var(--dtsc-border); color: var(--dtsc-text-4); }
+
+/* Appointment dot on calendar days */
+.dtsc-cal-day-appointment { position: relative; }
+.dtsc-appt-dot { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--dtsc-accent); }
+.dtsc-cal-day-selected .dtsc-appt-dot { background: var(--dtsc-on-accent); }
+.dtsc-scheduler-selection { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: color-mix(in srgb, var(--dtsc-accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--dtsc-accent) 25%, transparent); border-radius: var(--dtsc-input-radius); margin-bottom: 1rem; font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-1); }
+.dtsc-scheduler-selection svg { flex-shrink: 0; color: var(--wpex-green-success, #46b450); }
+
+.dtsc-split-delivery-wrap { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--dtsc-border); }
+.dtsc-split-notice { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.75rem 1rem; background: color-mix(in srgb, #e67e22 8%, transparent); border: 1px solid color-mix(in srgb, #e67e22 25%, transparent); border-radius: var(--dtsc-input-radius); font-size: var(--wpex-text-sm, 0.875em); color: var(--dtsc-text-2); line-height: 1.5; }
+.dtsc-split-notice svg { flex-shrink: 0; color: #e67e22; margin-top: 0.125rem; }
+.dtsc-scheduler-error { color: var(--wpex-red-error, #C62828); font-size: var(--wpex-text-sm, 0.875em); padding: 0.5rem 0.75rem; margin-top: 0.75rem; background: color-mix(in srgb, var(--wpex-red-error, #C62828) 6%, transparent); border: 1px solid color-mix(in srgb, var(--wpex-red-error, #C62828) 20%, transparent); border-radius: var(--dtsc-input-radius); }
+
+/* ═══════ GOOGLE PLACES AUTOCOMPLETE ═══════ */
+
+/* Ensure form rows with autocomplete can position the mobile dropdown */
+.dtsc-checkout-form .form-row { position: relative; }
+
+.pac-container { z-index: 999999 !important; border-radius: var(--dtsc-input-radius); border: 1px solid var(--dtsc-border); box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-family: inherit; background: var(--dtsc-surface-1, #fff); }
+/* Prevent iOS Safari from auto-detecting addresses in pac-items and converting to Maps links */
+.pac-container, .pac-container * { -webkit-text-size-adjust: none; x-apple-data-detectors: none; }
+.pac-container a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; pointer-events: none !important; }
+.pac-item { padding: 0.625rem 0.875rem !important; font-size: 0.875em !important; line-height: 1.4 !important; cursor: pointer; border-top: 1px solid #f0f0f0; list-style: none !important; background-image: none !important; padding-left: 0.875rem !important; -webkit-user-select: none; user-select: none; }
+.pac-item:first-child { border-top: none; }
+.pac-item:hover, .pac-item-selected { background-color: var(--dtsc-surface-2, #f9fafb) !important; background-image: none !important; }
+/* Hide ALL possible icon variations Google Places uses */
+.pac-icon,
+.pac-icon-marker,
+.pac-icon-search,
+.pac-item > span:first-child:not(.pac-item-query):not(.pac-matched),
+.hdpi .pac-icon,
+.pac-container .pac-icon { display: none !important; width: 0 !important; height: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: none !important; background-image: none !important; }
+/* Also kill pseudo-elements that might render icons */
+.pac-item::before, .pac-item::after { display: none !important; content: none !important; }
+.pac-icon::before, .pac-icon::after { display: none !important; content: none !important; }
+.pac-item-query { font-weight: 500; color: var(--dtsc-text-1); }
+.pac-matched { font-weight: 600; }
+
+/* PlaceAutocompleteElement styling */
+gmp-place-autocomplete { width: 100%; }
+gmp-place-autocomplete input { width: 100% !important; padding: var(--dtsc-input-padding) !important; border: 1px solid var(--dtsc-input-border) !important; border-radius: var(--dtsc-input-radius) !important; font-size: 1em !important; font-family: inherit !important; }
+
+/* ═══════ RESPONSIVE — TABLET ═══════ */
+
+@media (max-width: 960px) {
+    .dtsc-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .dtsc-sidebar-column { order: -1; }
+    .dtsc-sticky-sidebar { position: static; }
+}
+
+/* ═══════ RESPONSIVE — MOBILE ═══════ */
+
+@media (max-width: 600px) {
+    .dtsc-checkout-wrapper { padding: 0 0.75rem; }
+    .dtsc-field-row-half { grid-template-columns: 1fr; gap: 0.5rem; }
+    .dtsc-delivery-toggle { grid-template-columns: 1fr; gap: 0.5rem; }
+    .dtsc-delivery-btn { padding: 0.75rem; font-size: 0.875em; }
+    .dtsc-section-title { font-size: 0.8125em; }
+    .dtsc-sticky-sidebar { padding: 1rem; }
+    .dtsc-cart-item-image { width: 48px; height: 48px; }
+    .dtsc-place-order-btn { font-size: 1em; padding: 0.875rem; }
+    .dtsc-payment-label { padding: 0.75rem; }
+    .dtsc-coupon-form { flex-direction: column; }
+    .dtsc-coupon-apply-btn { width: 100%; }
+
+    /* Calendar mobile */
+    .dtsc-cal-grid { padding: 0.25rem; }
+    .dtsc-cal-day { padding: 0.375rem 0.125rem; font-size: 0.8125em; }
+    .dtsc-time-slots { gap: 0.375rem; }
+    .dtsc-time-slot { padding: 0.375rem 0.625rem; font-size: 0.8125em; }
+
+/* Google Places mobile fixes */
+    .pac-container { width: calc(100vw - 1.5rem) !important; left: 0.75rem !important; max-width: none !important; }
+    .pac-item { padding: 0.75rem; font-size: 0.9375em; -webkit-tap-highlight-color: rgba(0,0,0,0.05); touch-action: manipulation; }
+}
+
+/* ═══════ VERY SMALL SCREENS ═══════ */
+
+@media (max-width: 380px) {
+    .dtsc-checkout-wrapper { padding: 0 0.5rem; }
+    .dtsc-cart-item { gap: 0.5rem; }
+    .dtsc-cart-item-image { width: 40px; height: 40px; }
+    .dtsc-cart-item-qty { min-width: 1rem; height: 1rem; font-size: 0.625em; top: -6px; right: -6px; border-width: 2px; }
+}
+
+/* ═══════ TOUCH DEVICE FIXES ═══════ */
+
+@media (hover: none) and (pointer: coarse) {
+    .dtsc-checkout-form .form-row input,
+    .dtsc-checkout-form .form-row select,
+    .dtsc-checkout-form .form-row textarea { font-size: 16px !important; }
+    .dtsc-delivery-btn { min-height: 48px; }
+    .dtsc-time-slot { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    .dtsc-cal-day[role="button"] { min-height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .dtsc-place-order-btn { min-height: 52px; }
+    .pac-item { min-height: 48px; display: flex; align-items: center; }
+}
+
+/* ═══════ PAYMENT BOX FIXES ═══════ */
+
+/* Hide staff-only payment descriptions (JS adds this class) */
+.dtsc-staff-hidden {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+/* Fix payment radio buttons alignment */
+.dtsc-payment-label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    flex-wrap: nowrap;
+}
+.dtsc-payment-label input[type="radio"] {
+    margin: 0 !important;
+    position: static !important;
+}
+.dtsc-payment-gateway-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.dtsc-payment-gateway-title img {
+    max-height: 28px;
+    width: auto;
+    vertical-align: middle;
+}
+.dtsc-payment-gateway-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+}
+.dtsc-payment-gateway-icons img {
+    height: 26px;
+    width: auto;
+    border-radius: 3px;
+}
+
+
+/* ──────────────────────────────────────────────────────
+ * Delivery Quote Card — branded widget
+ *
+ * Single visual structure used for all four states:
+ *   placeholder | loading | success | not-serviceable / error
+ *
+ * Anatomy (top to bottom):
+ *   .dtsc-quote-card-header   — "Delivery to" + the user's address
+ *   .dtsc-quote-card-body     — state-specific content
+ *   .dtsc-quote-card-footer   — rate per km and delivery radius
+ * ────────────────────────────────────────────────────── */
+.dtsc-quote-panel { border: none; padding: 0; }
+.dtsc-quote-result { padding: 0; }
+
+.dtsc-quote-card {
+    background: var(--dtsc-surface-1, #ffffff);
+    border: 1px solid var(--dtsc-border, #e5e7eb);
+    border-radius: var(--dtsc-radius, 10px);
+    padding: 14px 16px;
+    font-size: 0.9375em;
+    color: var(--dtsc-text-1);
+}
+
+/* Header — address row */
+.dtsc-quote-card-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--dtsc-border, #f0f0f0);
+}
+.dtsc-quote-header-label {
+    margin: 0 0 4px;
+    font-size: 0.6875em;
+    font-weight: 600;
+    color: var(--dtsc-text-4, #6b7280);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.dtsc-quote-header-address {
+    margin: 0;
+    font-size: 0.875em;
+    font-weight: 500;
+    color: var(--dtsc-text-1, #1a1a1a);
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+.dtsc-quote-address-pending {
+    color: var(--dtsc-text-3, #888);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Body — varies by state */
+.dtsc-quote-card-body {
+    padding: 12px 0 4px;
+}
+
+/* Success state body */
+.dtsc-quote-success-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.dtsc-quote-text {
+    color: var(--dtsc-text-2);
+    font-size: 0.875em;
+}
+.dtsc-quote-price {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: var(--dtsc-text-1);
+    text-align: right;
+}
+.dtsc-quote-price strong { font-weight: 600; }
+.dtsc-quote-vat { display: block; font-size: 0.7em; font-weight: 400; color: var(--dtsc-text-4); white-space: nowrap; }
+
+/* Loading state body */
+.dtsc-quote-loading-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+}
+.dtsc-quote-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--dtsc-border, #e5e7eb);
+    border-top-color: var(--dtsc-accent, var(--mkc-brand));
+    border-radius: 50%;
+    animation: dtsc-quote-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes dtsc-quote-spin { to { transform: rotate(360deg); } }
+.dtsc-quote-loading-text {
+    font-size: 0.875em;
+    color: var(--dtsc-text-3, #555);
+}
+
+/* Placeholder state — empty state before any address entered */
+.dtsc-quote-card-placeholder .dtsc-quote-card-body {
+    padding: 4px 0;
+}
+.dtsc-quote-placeholder-text {
+    margin: 0;
+    font-size: 0.875em;
+    color: var(--dtsc-text-3, #555);
+    text-align: center;
+    padding: 8px 0;
+}
+.dtsc-quote-card-placeholder .dtsc-quote-card-header {
+    display: none;
+}
+
+/* Not-serviceable / error state body */
+.dtsc-quote-error-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875em;
+    color: #991b1b;
+    font-weight: 500;
+}
+.dtsc-quote-warning-icon {
+    color: #991b1b;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Footer — rate note */
+.dtsc-quote-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--dtsc-border, #f0f0f0);
+}
+.dtsc-quote-rate-note {
+    font-size: 0.75em;
+    color: var(--dtsc-text-4, #6b7280);
+    letter-spacing: 0.02em;
+}
+
+/* Success state: label + distance stacked on the left, fee on the right */
+.dtsc-quote-text { display: flex; flex-direction: column; gap: 2px; }
+.dtsc-quote-label { color: var(--dtsc-text-1); font-weight: 500; }
+.dtsc-quote-distance { font-size: 0.9em; color: var(--dtsc-text-3, #555); }
+
+/* ── Out-of-range / error actions inside the delivery card ── */
+.dtsc-quote-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; margin-top: 0.875rem; }
+.dtsc-quote-options-single { grid-template-columns: 1fr; max-width: 260px; }
+.dtsc-quote-option-btn { padding: 0.875rem 1rem; border: 2px solid var(--dtsc-border); border-radius: var(--dtsc-radius); background: var(--dtsc-surface-1); cursor: pointer; font-size: 0.875em; font-weight: 600; text-align: center; transition: all 0.2s; font-family: inherit; color: var(--dtsc-text-2); }
+.dtsc-quote-option-btn:hover { border-color: var(--dtsc-accent); color: var(--dtsc-accent); }
+
+/* ── Special trip request ── */
+.dtsc-quote-options-intro { font-size: 0.8125em; color: var(--dtsc-text-2); margin: 0.875rem 0 0; }
+.dtsc-special-trip-panel { padding: 2px 0; }
+.dtsc-special-trip-heading { margin: 0 0 10px; font-weight: 600; color: var(--dtsc-text-1); }
+.dtsc-special-trip-estimate { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--dtsc-surface-2, #f7f7f7); border: 1px solid var(--dtsc-border, #e5e7eb); border-radius: var(--dtsc-radius, 10px); }
+.dtsc-special-trip-estimate-label { font-size: 0.875em; color: var(--dtsc-text-2); }
+.dtsc-special-trip-note { font-size: 0.8125em; color: var(--dtsc-text-2); line-height: 1.5; margin: 10px 0; }
+.dtsc-special-trip-field label { display: block; font-size: 0.8125em; font-weight: 600; margin-bottom: 4px; }
+.dtsc-special-trip-field .dtsc-optional { font-weight: 400; color: var(--dtsc-text-3, #777); }
+.dtsc-special-trip-field textarea { width: 100%; padding: 0.5em 0.75em; border: 1px solid var(--dtsc-border); border-radius: var(--dtsc-input-radius, 6px); font-family: inherit; font-size: 0.875em; resize: vertical; box-sizing: border-box; }
+.dtsc-special-trip-cancel { font-size: 0.8125em; margin: 8px 0 0; color: var(--dtsc-text-3, #777); }
+@media (max-width: 480px) { .dtsc-quote-options { grid-template-columns: 1fr; } }
+
+/* =============================================================================
+ * MELINDA'S KITCHEN — POLISH LAYER (v1.0.1)
+ * Appended last so it wins on source order. Scoped to .dtsc-checkout-wrapper so
+ * it never leaks into the rest of the site. Its main job is to (a) stop the
+ * Total theme's global button styling from repainting our custom buttons and
+ * (b) tighten the layout per client feedback.
+ * ===========================================================================*/
+
+/* Keep the whole checkout to a comfortable measure and centred. */
+.dtsc-checkout-wrapper { max-width: 1140px; }
+.dtsc-checkout-wrapper .dtsc-layout { gap: 2rem; }
+
+
+/* ── Order-summary sidebar: sits on the right, beside the details ── */
+.dtsc-checkout-wrapper .dtsc-sticky-sidebar {
+    background: var(--dtsc-surface-2);
+    border: 1px solid var(--dtsc-border);
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* ── Delivery / Collection toggle — bespoke segmented control ──
+ * Total styles ALL <button> elements with the accent background. These rules
+ * are scoped two levels deep (.dtsc-checkout-wrapper .dtsc-delivery-btn) so they
+ * outrank the theme's button + .button:hover rules and never render brown. */
+.dtsc-checkout-wrapper .dtsc-delivery-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    max-width: 460px;
+}
+.dtsc-checkout-wrapper .dtsc-delivery-btn,
+.dtsc-checkout-wrapper .dtsc-delivery-btn:link,
+.dtsc-checkout-wrapper .dtsc-delivery-btn:visited {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    min-height: 52px;
+    border: 1.5px solid var(--dtsc-border);
+    border-radius: 10px;
+    background: var(--dtsc-surface-1, #fff) !important;
+    color: var(--dtsc-text-2) !important;
+    font-size: 0.9375em;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+.dtsc-checkout-wrapper .dtsc-delivery-btn:hover,
+.dtsc-checkout-wrapper .dtsc-delivery-btn:focus {
+    background: color-mix(in srgb, var(--dtsc-accent) 6%, #fff) !important;
+    border-color: var(--dtsc-accent);
+    color: var(--dtsc-accent) !important;
+    box-shadow: none;
+}
+.dtsc-checkout-wrapper .dtsc-delivery-btn-active,
+.dtsc-checkout-wrapper .dtsc-delivery-btn-active:hover,
+.dtsc-checkout-wrapper .dtsc-delivery-btn-active:focus {
+    background: var(--dtsc-accent) !important;
+    border-color: var(--dtsc-accent) !important;
+    color: var(--dtsc-on-accent, #fff) !important;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--dtsc-accent) 30%, transparent);
+}
+.dtsc-checkout-wrapper .dtsc-delivery-btn svg { width: 20px; height: 20px; }
+
+/* ── Delivery quote: a clearly separate, bordered widget ── */
+.dtsc-checkout-wrapper .dtsc-quote-panel { margin-bottom: 1.75rem; }
+.dtsc-checkout-wrapper .dtsc-quote-card {
+    border: 1.5px solid var(--dtsc-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    padding: 1rem 1.15rem;
+}
+
+/* Give Payment clear air + a divider so it reads as its own block. */
+.dtsc-checkout-wrapper .dtsc-payment-section {
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--dtsc-border);
+}
+.dtsc-checkout-wrapper .dtsc-payment-intro {
+    margin: -0.25rem 0 0.9rem;
+    font-size: 0.875em;
+    color: var(--dtsc-text-3);
+    line-height: 1.45;
+}
+.dtsc-checkout-wrapper .wc_payment_method { border-radius: 10px; }
+.dtsc-checkout-wrapper .wc_payment_method.dtsc-payment-active {
+    border-color: var(--dtsc-accent);
+    background: color-mix(in srgb, var(--dtsc-accent) 4%, #fff);
+}
+
+/* ── Place Order / Return to cart: keep our styling over the theme button ── */
+.dtsc-checkout-wrapper .dtsc-place-order-row { margin-top: 1.5rem; }
+.dtsc-checkout-wrapper .dtsc-place-order-btn,
+.dtsc-checkout-wrapper .dtsc-place-order-btn:hover,
+.dtsc-checkout-wrapper .dtsc-place-order-btn:focus {
+    background: var(--dtsc-accent) !important;
+    color: var(--dtsc-on-accent, #fff) !important;
+    border: none !important;
+    border-radius: 10px;
+    padding: 0.9em 2.6em;
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--dtsc-accent) 28%, transparent);
+}
+.dtsc-checkout-wrapper .dtsc-place-order-btn:hover {
+    background: var(--dtsc-accent-hover) !important;
+}
+
+
+/* ── Order summary: clean "Your order" table (replaces the HBB card look) ── */
+.dtsc-checkout-wrapper .dtsc-cart-item-image { display: none !important; }
+.dtsc-checkout-wrapper .dtsc-edit-cart { display: none !important; }
+.dtsc-checkout-wrapper .dtsc-summary-head { display: flex; justify-content: space-between; padding: 0 0 0.55rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--dtsc-border); font-size: 0.72em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dtsc-text-4); font-weight: 600; }
+.dtsc-checkout-wrapper .dtsc-cart-item { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: 0.7rem 0; border-bottom: 1px solid var(--dtsc-border); }
+.dtsc-checkout-wrapper .dtsc-cart-item-details { flex: 1 1 auto; min-width: 0; }
+.dtsc-checkout-wrapper .dtsc-cart-item-name { display: block; font-weight: 600; color: var(--dtsc-text-1); line-height: 1.35; }
+.dtsc-checkout-wrapper .dtsc-cart-item-qty-inline { font-weight: 400; color: var(--dtsc-text-4); white-space: nowrap; }
+.dtsc-checkout-wrapper .dtsc-cart-item-meta { margin-top: 0.25rem; font-size: 0.8125em; color: var(--dtsc-text-3); line-height: 1.5; }
+.dtsc-checkout-wrapper .dtsc-cart-item-price { flex: 0 0 auto; white-space: nowrap; font-weight: 600; color: var(--dtsc-text-1); }
+.dtsc-checkout-wrapper .dtsc-order-totals { margin-top: 0.6rem; }
+.dtsc-checkout-wrapper .dtsc-total-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+.dtsc-checkout-wrapper .dtsc-total-row.dtsc-grand-total-row { border-top: 1px solid var(--dtsc-border); margin-top: 0.2rem; padding-top: 0.7rem; font-weight: 700; color: var(--dtsc-text-1); }
+.dtsc-checkout-wrapper .dtsc-vat-note { text-align: right; font-size: 0.72em; color: var(--dtsc-text-4); margin-top: 0.15rem; }
+.dtsc-checkout-wrapper .dtsc-coupon-section { margin: 0.6rem 0 0.2rem; }
+.dtsc-checkout-wrapper .dtsc-coupon-toggle summary { font-size: 0.8125em; color: var(--dtsc-accent); cursor: pointer; list-style: revert; }
+
+/* ── Match the site's native checkout text sizing ──
+ * Total sets html{font-size:62.5%} (a 10px root) and sizes real text in `em`
+ * off the 13px body. We've converted our font-sizes to `em` for the same
+ * reason; these final rules pin the headings and fields to the exact sizes the
+ * stock WooCommerce checkout uses on this theme. */
+.dtsc-checkout-wrapper .dtsc-section-title { font-size: 1.385em; }
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row label { font-size: 1em; }
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row input[type="text"],
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row input[type="email"],
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row input[type="tel"],
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row input[type="number"],
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row select,
+.dtsc-checkout-wrapper .dtsc-checkout-form .form-row textarea { font-size: 1em; }
+
+/* ── Start the order summary just below the Contact Information underline (desktop) ── */
+@media (min-width: 961px) {
+    .dtsc-checkout-wrapper .dtsc-sidebar-column { margin-top: 2.6em; }
+}
+
+/* No-slots message (e.g. a day with no configured windows) */
+.dtsc-checkout-wrapper .dtsc-no-slots { margin: 0.25rem 0 0; font-size: 0.9em; color: var(--dtsc-text-4); font-style: italic; }
+
+/* Collection card: "address sent in confirmation" note */
+.dtsc-checkout-wrapper .dtsc-collection-note { display: block; margin-top: 0.35em; font-size: 0.85em; font-style: italic; color: var(--dtsc-text-4); }
+
+/* ── Time-slot buttons: beat the theme's global button:hover (was brown-on-brown) ── */
+.dtsc-checkout-wrapper .dtsc-time-slot,
+.dtsc-checkout-wrapper .dtsc-time-slot:link,
+.dtsc-checkout-wrapper .dtsc-time-slot:visited {
+    background: var(--dtsc-surface-1, #fff);
+    color: var(--dtsc-text-2);
+    text-shadow: none;
+    box-shadow: none;
+}
+.dtsc-checkout-wrapper .dtsc-time-slot:hover,
+.dtsc-checkout-wrapper .dtsc-time-slot:focus {
+    background: color-mix(in srgb, var(--dtsc-accent) 8%, #fff) !important;
+    border-color: var(--dtsc-accent);
+    color: var(--dtsc-accent) !important;
+}
+.dtsc-checkout-wrapper .dtsc-time-slot-selected,
+.dtsc-checkout-wrapper .dtsc-time-slot-selected:hover,
+.dtsc-checkout-wrapper .dtsc-time-slot-selected:focus {
+    background: var(--dtsc-accent) !important;
+    border-color: var(--dtsc-accent) !important;
+    color: var(--dtsc-on-accent, #fff) !important;
+}
+.dtsc-checkout-wrapper .dtsc-time-slot-disabled,
+.dtsc-checkout-wrapper .dtsc-time-slot-disabled:hover,
+.dtsc-checkout-wrapper .dtsc-time-slot-disabled:focus {
+    background: var(--dtsc-surface-2) !important;
+    border-color: var(--dtsc-border) !important;
+    color: var(--dtsc-text-4) !important;
+}
+
+/* ── Delivery-card option buttons (Request a special trip quote / Switch to
+ *    Collection) and the coupon Apply button: beat the theme's global
+ *    button:hover, which fills buttons with the accent colour and made the
+ *    accent-coloured label invisible (brown-on-brown). ── */
+.dtsc-checkout-wrapper .dtsc-quote-option-btn,
+.dtsc-checkout-wrapper .dtsc-coupon-apply-btn {
+    background: var(--dtsc-surface-1, #fff) !important;
+    color: var(--dtsc-text-2, #333) !important;
+    text-shadow: none;
+    box-shadow: none;
+}
+.dtsc-checkout-wrapper .dtsc-quote-option-btn:hover,
+.dtsc-checkout-wrapper .dtsc-quote-option-btn:focus,
+.dtsc-checkout-wrapper .dtsc-coupon-apply-btn:hover,
+.dtsc-checkout-wrapper .dtsc-coupon-apply-btn:focus {
+    background: color-mix(in srgb, var(--dtsc-accent) 12%, #fff) !important;
+    border-color: var(--dtsc-accent) !important;
+    color: var(--dtsc-text-1, #1a1a1a) !important;
+    box-shadow: none;
+}
+.dtsc-checkout-wrapper .dtsc-quote-option-btn:focus-visible,
+.dtsc-checkout-wrapper .dtsc-coupon-apply-btn:focus-visible {
+    outline: 2px solid var(--dtsc-accent);
+    outline-offset: 2px;
+}
