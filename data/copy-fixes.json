@@ -1,0 +1,644 @@
+[
+ {
+  "find": "Prue Lieth Chefs Academy",
+  "replace": "Prue Leith Chefs Academy",
+  "scope": "content",
+  "note": "spelling of the academy's name"
+ },
+ {
+  "find": "I had a clear vision - I wanted to be a chef",
+  "replace": "I had a clear vision: I wanted to be a chef",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "this career, wasn\u2019t what I had in mind",
+  "replace": "this career wasn\u2019t what I had in mind",
+  "scope": "content",
+  "note": "stray comma"
+ },
+ {
+  "find": "as glamorous as MasterChef and the likes, make it seem to be",
+  "replace": "as glamorous as MasterChef and the like make it seem",
+  "scope": "content",
+  "note": "grammar"
+ },
+ {
+  "find": "support of my family and boyfriend Melinda\u2019s Cakes",
+  "replace": "support of my family and boyfriend, Melinda\u2019s Cakes",
+  "scope": "content",
+  "note": "missing comma"
+ },
+ {
+  "find": "gingerbread biscuits with my dad and sold it from",
+  "replace": "gingerbread biscuits with my dad and sold them from",
+  "scope": "content",
+  "note": "agreement"
+ },
+ {
+  "find": "This is where I decided, the time has come to split",
+  "replace": "This is where I decided the time had come to split",
+  "scope": "content",
+  "note": "tense and comma"
+ },
+ {
+  "find": "no crises lasts forever",
+  "replace": "no crisis lasts forever",
+  "scope": "content",
+  "note": "singular"
+ },
+ {
+  "find": "from our sister company: Melinda's Catering</p>",
+  "replace": "from our sister company, Melinda's Catering.</p>",
+  "scope": "content",
+  "note": "missing full stop"
+ },
+ {
+  "find": "We specialize in all things sweet from baked treats",
+  "replace": "We specialise in all things sweet, from baked treats",
+  "scope": "content",
+  "note": "SA spelling, comma"
+ },
+ {
+  "find": "to compliment your special day",
+  "replace": "to complement your special day",
+  "scope": "content",
+  "note": "complement, not compliment"
+ },
+ {
+  "find": "made-to-order from scracth",
+  "replace": "made-to-order from scratch",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "100% diary butter",
+  "replace": "100% dairy butter",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "We use high quality, real ingredients",
+  "replace": "We use high-quality, real ingredients",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "Buttercream and fondant is used",
+  "replace": "Buttercream and fondant are used",
+  "scope": "content",
+  "note": "agreement"
+ },
+ {
+  "find": "so that it matches the rest of the wedding",
+  "replace": "so that they match the rest of the wedding",
+  "scope": "content",
+  "note": "agreement"
+ },
+ {
+  "find": "your custom designed wedding cake quote",
+  "replace": "your custom-designed wedding cake quote",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "with no shop front. All communication is done via email or phone<",
+  "replace": "with no shopfront. All communication is done via email or phone.<",
+  "scope": "content",
+  "note": "consistency, full stop"
+ },
+ {
+  "find": "How many people should the cake/products cater to",
+  "replace": "How many people the cake or products should serve",
+  "scope": "content",
+  "note": "grammar"
+ },
+ {
+  "find": "Flavour and decorations you have in mind",
+  "replace": "Flavours and decorations you have in mind",
+  "scope": "content",
+  "note": "plural"
+ },
+ {
+  "find": "information you that you think",
+  "replace": "information you think",
+  "scope": "content",
+  "note": "doubled word"
+ },
+ {
+  "find": "After receiving a quotation, a 50% of the total",
+  "replace": "After receiving a quotation, 50% of the total",
+  "scope": "content",
+  "note": "stray article"
+ },
+ {
+  "find": "For wedding cakes, 3 \u2013 6 months in advance",
+  "replace": "For wedding cakes, 3 to 6 months in advance",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "For other celebration cakes, 3 \u2013 4 weeks in advance",
+  "replace": "For other celebration cakes, 3 to 4 weeks in advance",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "Yes, we do however ask that you inform us of the allergy.",
+  "replace": "Yes, but we do ask that you tell us about the allergy.",
+  "scope": "content",
+  "note": "grammar"
+ },
+ {
+  "find": "once I received it?",
+  "replace": "once I have received it?",
+  "scope": "content",
+  "note": "tense"
+ },
+ {
+  "find": "Buttercream cakes can be stored in the fridge and be taken out, weather depending to cold days take out +- 3 hours prior, hot days take out an hour to an hour and a half prior to serving.",
+  "replace": "Buttercream cakes can be stored in the fridge. Take them out before serving, depending on the weather: about 3 hours before on cold days, and an hour to an hour and a half before on hot days.",
+  "scope": "content",
+  "note": "rewritten for clarity (an earlier pass turned the dash into \"to\")"
+ },
+ {
+  "find": "Buttercream cakes can be stored in the fridge and be taken out, weather depending \u2013 cold days take out +- 3 hours prior, hot days take out an hour to an hour and a half prior to serving.",
+  "replace": "Buttercream cakes can be stored in the fridge. Take them out before serving, depending on the weather: about 3 hours before on cold days, and an hour to an hour and a half before on hot days.",
+  "scope": "content",
+  "note": "rewritten for clarity, dash"
+ },
+ {
+  "find": "Buttercream cakes can be stored in the fridge and be taken out, weather depending - cold days take out +- 3 hours prior, hot days take out an hour to an hour and a half prior to serving.",
+  "replace": "Buttercream cakes can be stored in the fridge. Take them out before serving, depending on the weather: about 3 hours before on cold days, and an hour to an hour and a half before on hot days.",
+  "scope": "content",
+  "note": "rewritten for clarity"
+ },
+ {
+  "find": "can be customized to suit your colour scheme",
+  "replace": "can be customised to suit your colour scheme",
+  "scope": "content",
+  "note": "SA spelling"
+ },
+ {
+  "find": "Collection or delivery:</strong>Tuesday",
+  "replace": "Collection or delivery:</strong> Tuesday",
+  "scope": "content",
+  "note": "missing space"
+ },
+ {
+  "find": "We require 5 days lead time, if we",
+  "replace": "We require 5 days\u2019 lead time, if we",
+  "scope": "content",
+  "note": "apostrophe"
+ },
+ {
+  "find": "Delivery is quoted and charged extra.",
+  "replace": "Delivery is charged extra and calculated at checkout from your address.",
+  "scope": "content",
+  "note": "matches the per-km delivery fee at checkout"
+ },
+ {
+  "find": "especially if you wedding is",
+  "replace": "especially if your wedding is",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "two finishes, smooth or rustic and is sold",
+  "replace": "two finishes, smooth or rustic, and is sold",
+  "scope": "content",
+  "note": "comma"
+ },
+ {
+  "find": "for the perfect finish and is sold as a blank canvas",
+  "replace": "for the perfect finish and are sold as a blank canvas",
+  "scope": "content",
+  "note": "agreement"
+ },
+ {
+  "find": "to customize the cake to suit your wedding",
+  "replace": "to customise the cake to suit your wedding",
+  "scope": "content",
+  "note": "SA spelling"
+ },
+ {
+  "find": "within a smaller time frame",
+  "replace": "within a shorter time frame",
+  "scope": "content",
+  "note": "word choice"
+ },
+ {
+  "find": "We're a studio based bakery",
+  "replace": "We're a studio-based bakery",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "studio in Faerie Glen, Pretoria or delivered",
+  "replace": "studio in Faerie Glen, Pretoria, or delivered",
+  "scope": "content",
+  "note": "comma"
+ },
+ {
+  "find": "lead time, (if we aren\u2019t already fully booked)",
+  "replace": "lead time (if we aren\u2019t already fully booked)",
+  "scope": "content",
+  "note": "stray comma"
+ },
+ {
+  "find": "From unicorn to hedgehog \u2013 we can do it all!",
+  "replace": "From unicorn to hedgehog, we can do it all!",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "this \u2018less is more\u2019 girl, is still a stunner",
+  "replace": "this \u2018less is more\u2019 girl is still a stunner",
+  "scope": "content",
+  "note": "stray comma"
+ },
+ {
+  "find": "Please note \u2013 all our products",
+  "replace": "Please note: all our products",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "Allergy warning - macarons",
+  "replace": "Allergy warning: macarons",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "A real party pleaser - macarons displayed on a perspex stand as great alternative",
+  "replace": "A real party pleaser: macarons displayed on a Perspex stand as a great alternative",
+  "scope": "content",
+  "note": "dash, article"
+ },
+ {
+  "find": "A real party pleaser - macarons displayed on a clear PVC stand as great alternative",
+  "replace": "A real party pleaser: macarons displayed on a clear PVC stand as a great alternative",
+  "scope": "content",
+  "note": "dash, article"
+ },
+ {
+  "find": "Macarons are meringue and almond flour based confectionary.",
+  "replace": "Macarons are a meringue and almond flour confectionery.",
+  "scope": "content",
+  "note": "spelling"
+ },
+ {
+  "find": "gluten, diary and eggs",
+  "replace": "gluten, dairy and eggs",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "hand-painted floral motives",
+  "replace": "hand-painted floral motifs",
+  "scope": "content",
+  "note": "word choice"
+ },
+ {
+  "find": "Colours can be customized and detail",
+  "replace": "Colours can be customised and detail",
+  "scope": "content",
+  "note": "SA spelling"
+ },
+ {
+  "find": "An over-sized geometric shaped chocolate heart",
+  "replace": "An oversized, geometric chocolate heart",
+  "scope": "content",
+  "note": "hyphenation"
+ },
+ {
+  "find": "corporate gifts, parties treats",
+  "replace": "corporate gifts, party treats",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "gift box the contains",
+  "replace": "gift box that contains",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "Nutella macarons; coffee macarons",
+  "replace": "Nutella macarons and coffee macarons",
+  "scope": "content",
+  "note": "punctuation"
+ },
+ {
+  "find": "a mininum of 48hours in advance",
+  "replace": "a minimum of 48 hours in advance",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "romantic back yard or living room picnic",
+  "replace": "romantic backyard or living room picnic",
+  "scope": "content",
+  "note": "spelling"
+ },
+ {
+  "find": "Bobotie spiced beef slider; with chutney",
+  "replace": "Bobotie-spiced beef slider with chutney",
+  "scope": "content",
+  "note": "punctuation"
+ },
+ {
+  "find": "within 48 hours after receiving",
+  "replace": "within 48 hours of receiving",
+  "scope": "content",
+  "note": "preposition"
+ },
+ {
+  "find": "within 24 hours after receiving",
+  "replace": "within 24 hours of receiving",
+  "scope": "content",
+  "note": "preposition"
+ },
+ {
+  "find": "six beautifully hand painted macarons",
+  "replace": "six beautifully hand-painted macarons",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "and serves 1-2 people, making it the perfect gift",
+  "replace": "and serve 1 to 2 people, making them the perfect gift",
+  "scope": "content",
+  "note": "agreement"
+ },
+ {
+  "find": "Please get in-touch with us",
+  "replace": "Please get in touch with us",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "Serves 12 - 16.",
+  "replace": "Serves 12 to 16.",
+  "scope": "content",
+  "note": "dash"
+ },
+ {
+  "find": "We give discount for bulk orders, get in touch:",
+  "replace": "We give a discount for bulk orders. Get in touch:",
+  "scope": "content",
+  "note": "grammar"
+ },
+ {
+  "find": "all decorated match your theme",
+  "replace": "all decorated to match your theme",
+  "scope": "content",
+  "note": "missing word"
+ },
+ {
+  "find": "Choose from 12, 18 or 24 portion bundle.",
+  "replace": "Choose a 12, 18 or 24 portion bundle.",
+  "scope": "content",
+  "note": "grammar"
+ },
+ {
+  "find": "serves +-24 guests",
+  "replace": "serves about 24 guests",
+  "scope": "content",
+  "note": "plus-minus sign"
+ },
+ {
+  "find": "serves +- 36 guests",
+  "replace": "serves about 36 guests",
+  "scope": "content",
+  "note": "plus-minus sign"
+ },
+ {
+  "find": "serves +- 48 guests",
+  "replace": "serves about 48 guests",
+  "scope": "content",
+  "note": "plus-minus sign"
+ },
+ {
+  "find": "cascading pearls in various size.",
+  "replace": "cascading pearls in various sizes.",
+  "scope": "content",
+  "note": "plural"
+ },
+ {
+  "find": "dairy and eggs.</strong>.,",
+  "replace": "dairy and eggs.</strong>",
+  "scope": "content",
+  "note": "stray punctuation"
+ },
+ {
+  "find": "(N) \u2013 contains nuts",
+  "replace": "(N) - contains nuts",
+  "scope": "addon",
+  "note": "dash, consistency"
+ },
+ {
+  "find": "(N) - Contains nuts",
+  "replace": "(N) - contains nuts",
+  "scope": "addon",
+  "note": "consistency"
+ },
+ {
+  "find": "(ie. addtional decorations, quote for top tier cake)",
+  "replace": "(e.g. additional decorations, quote for top tier cake)",
+  "scope": "addon",
+  "note": "typo"
+ },
+ {
+  "find": "(ie. high cake tiers, specific flower placement)",
+  "replace": "(e.g. high cake tiers, specific flower placement)",
+  "scope": "addon",
+  "note": "abbreviation"
+ },
+ {
+  "find": "Add a laser cut a cake topper",
+  "replace": "Add a laser-cut cake topper",
+  "scope": "addon",
+  "note": "doubled word"
+ },
+ {
+  "find": "Add a laser cut cake topper",
+  "replace": "Add a laser-cut cake topper",
+  "scope": "addon",
+  "note": "hyphen, consistency"
+ },
+ {
+  "find": "Black perpex",
+  "replace": "Black Perspex",
+  "scope": "addon",
+  "note": "typo"
+ },
+ {
+  "find": "Black perspex",
+  "replace": "Black Perspex",
+  "scope": "addon",
+  "note": "consistency"
+ },
+ {
+  "find": "Initails",
+  "replace": "Initials",
+  "scope": "addon",
+  "note": "typo"
+ },
+ {
+  "find": "\u201cMr. &amp; Mrs\u201d etc.",
+  "replace": "\u201cMr. &amp; Mrs.\u201d etc.",
+  "scope": "addon",
+  "note": "punctuation"
+ },
+ {
+  "find": "\u201cMr. &amp; Mrs. etc.",
+  "replace": "\u201cMr. &amp; Mrs.\u201d etc.",
+  "scope": "addon",
+  "note": "missing quote"
+ },
+ {
+  "find": "\u201cMr. &amp; Mrs\u201d, \u201cOh baby\u201d",
+  "replace": "\u201cMr. &amp; Mrs.\u201d, \u201cOh baby\u201d",
+  "scope": "addon",
+  "note": "punctuation"
+ },
+ {
+  "find": "for collection or delivery)",
+  "replace": "for collection or delivery",
+  "scope": "addon",
+  "note": "stray bracket"
+ },
+ {
+  "find": "specify colour in \"customize\" box below",
+  "replace": "specify colour in \"Customise your cake\" box below",
+  "scope": "addon",
+  "note": "SA spelling, name the box"
+ },
+ {
+  "find": "Customize your cake",
+  "replace": "Customise your cake",
+  "scope": "addon",
+  "note": "SA spelling"
+ },
+ {
+  "find": "application i.e dark",
+  "replace": "application, i.e. dark",
+  "scope": "addon",
+  "note": "abbreviation"
+ },
+ {
+  "find": "Custom designs will be quoted on per request.",
+  "replace": "Custom designs are quoted per request.",
+  "scope": "addon",
+  "note": "grammar"
+ },
+ {
+  "find": "salted caramel center",
+  "replace": "salted caramel centre",
+  "scope": "addon",
+  "note": "SA spelling"
+ },
+ {
+  "find": "Red velvet/ cream cheese",
+  "replace": "Red velvet/cream cheese",
+  "scope": "addon",
+  "note": "spacing"
+ },
+ {
+  "find": "Buttercream flowers/ petals",
+  "replace": "Buttercream flowers/petals",
+  "scope": "addon",
+  "note": "spacing"
+ },
+ {
+  "find": "Buttercream heart/ hearts",
+  "replace": "Buttercream heart/hearts",
+  "scope": "addon",
+  "note": "spacing"
+ },
+ {
+  "find": "Old school buttercream piping/ border",
+  "replace": "Old school buttercream piping/border",
+  "scope": "addon",
+  "note": "spacing"
+ },
+ {
+  "find": "cakesicles will be chocolate mud cake\r\n",
+  "replace": "cakesicles will be chocolate mud cake.\r\n",
+  "scope": "addon",
+  "note": "full stop"
+ },
+ {
+  "find": "GLUTEN FREE Chocolate cake & Nutella mousse (N",
+  "replace": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+  "scope": "addon-exact",
+  "note": "missing bracket"
+ },
+ {
+  "find": "with you order number",
+  "replace": "with your order number",
+  "scope": "content",
+  "note": "typo"
+ },
+ {
+  "find": "third party transport or handeling",
+  "replace": "third-party transport or handling",
+  "scope": "content",
+  "note": "typo, hyphen"
+ },
+ {
+  "find": "more than 30 days notice",
+  "replace": "more than 30 days\u2019 notice",
+  "scope": "content",
+  "note": "apostrophe"
+ },
+ {
+  "find": "i.e the floor of the passenger seat",
+  "replace": "i.e. the floor of the passenger seat",
+  "scope": "content",
+  "note": "abbreviation"
+ },
+ {
+  "find": "in the boot on a nonslip mat",
+  "replace": "in the boot on a non-slip mat",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "We will try our best to not let your order get in contact with the allergen but, we cannot guarantee this \u2013 ordering from us is entirely at your own risk.",
+  "replace": "We will try our best to keep your order away from the allergen, but we cannot guarantee this: ordering from us is entirely at your own risk.",
+  "scope": "content",
+  "note": "grammar, dash"
+ },
+ {
+  "find": "We are not responsible for third party transport.",
+  "replace": "We are not responsible for third-party transport.",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "damage during third party transport",
+  "replace": "damage during third-party transport",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "power failure, third party delays.",
+  "replace": "power failure, third-party delays.",
+  "scope": "content",
+  "note": "hyphen"
+ },
+ {
+  "find": "third party platforms, such as but not limited to, WooCommerce and Bobpay",
+  "replace": "third-party platforms, such as but not limited to WooCommerce and BobPay,",
+  "scope": "content",
+  "note": "hyphen, brand name"
+ },
+ {
+  "find": "Missed pick up time slots",
+  "replace": "Missed collection time slots",
+  "scope": "content",
+  "note": "wording matches checkout"
+ }
+]

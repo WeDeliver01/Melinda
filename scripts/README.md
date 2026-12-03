@@ -9,7 +9,7 @@ bash scripts/deploy.sh staging --dry-run
 bash scripts/deploy.sh staging
 ```
 
-This builds the theme, then syncs the theme, `mk-core`, the staging guard mu-plugin, and `scripts/` and `data/` into `~/melinda-ops/` for the site user. Every `.php` script below is then run from the WordPress root as the **site user, never root**:
+This builds the theme, then syncs the theme, `mk-core`, the Melinda's Kitchen Checkout plugin, the staging guard mu-plugin, and `scripts/` and `data/` into `~/melinda-ops/` for the site user. Every `.php` script below is then run from the WordPress root as the **site user, never root**:
 
 ```bash
 ssh root@100.66.152.34
@@ -26,9 +26,11 @@ cd htdocs/staging.melindaskitchen.co.za
 | 1.1 | `bash setup-staging.sh site` (as root) | Creates `staging.melindaskitchen.co.za` as a clone of the Operandi staging. `ssl` stage after the DNS record exists. |
 | 1.2 | `wp eval-file ~/melinda-ops/scripts/reconcile-products.php` | Restores the source publish status and trashes true repeats. Expect 10 drafts to be unpublished. |
 | 1.3 | `wp eval-file ~/melinda-ops/scripts/import-addons.php` | Needs Product Add-Ons active. `force` overwrites configs edited in admin. |
-| 1.4 | `wp eval-file ~/melinda-ops/scripts/setup-fulfilment.php apply address="..."` | Local Pickup, phone required, delivery-only wedding cakes. See `docs/runbooks/fulfilment.md`. |
+| 1.4 | `wp eval-file ~/melinda-ops/scripts/setup-fulfilment.php apply address="..."` | With the checkout plugin active: collection address for emails, delivery-only wedding cakes, date rules. See `docs/runbooks/fulfilment.md`. |
 | 1.5a | `wp eval-file ~/melinda-ops/scripts/apply-contact.php` | FAQ onto Contact. Fluent Forms embedded by title. |
-| 1.5b | `wp eval-file ~/melinda-ops/scripts/assign-occasions.php` | From `data/occasion-map.csv`. Have Melinda review the PROPOSED rows first. |
+| 1.5b | `wp eval-file ~/melinda-ops/scripts/assign-occasions.php` | From `data/occasion-map.csv`. PROPOSED rows are applied as the default; Melinda can change any product's occasions in admin. |
+| 1.6a | `wp eval-file ~/melinda-ops/scripts/legacy-on-hold.php` | Report first. `apply` needs `before=` (gateway go-live date) and `status=completed` or `cancelled`. |
+| copy | `wp eval-file ~/melinda-ops/scripts/apply-copy-fixes.php` | Typos, grammar and dashes in pages, product descriptions and add-on labels, from `data/copy-fixes.json`. Run after 1.3 and 1.5a. |
 
 ## All scripts
 
@@ -41,6 +43,8 @@ cd htdocs/staging.melindaskitchen.co.za
 | `setup-fulfilment.php` | site user | Collection and delivery configuration. |
 | `apply-contact.php` | site user | Contact page with FAQ from `page-content/contact.html`. |
 | `assign-occasions.php` | site user | Occasion terms from `occasion-map.csv`. |
+| `apply-copy-fixes.php` | site user | Exact-phrase copy fixes from `copy-fixes.json`. Leaves any other edits alone. |
+| `legacy-on-hold.php` | site user | Report, then close, the pre-gateway On hold orders. No emails, webhooks or restocking. |
 | `restore-uploads.sh` | site user | Media library from UpdraftPlus archives, skipping 225MB of plugin debris and generated thumbnails. |
 | `import-brand.sh` | site user | Logos, contact details, product image sizes, thumbnail regeneration. |
 | `import-home-images.sh` | site user | 19 homepage photographs. Records attachment IDs in options the theme reads. |
@@ -55,3 +59,5 @@ The `import-*.sh` scripts pull images from the live site, so run them while `mel
 ```bash
 php wordpress/plugins/mk-core/tests/test-fulfilment-rules.php
 ```
+
+The date and slot checks the checkout plugin relies on are in that file. The checkout plugin itself has no automated tests; use the test table in `docs/runbooks/fulfilment.md` on staging.

@@ -379,7 +379,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: Surname, “Happily ever after”, Initails, “Mr. &amp; Mrs” etc.",
+   "description": "Example: Surname, “Happily ever after”, Initials, “Mr. &amp; Mrs.” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 9,
@@ -456,7 +456,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -696,7 +696,7 @@
    ]
   },
   {
-   "name": "Add a laser cut cake topper",
+   "name": "Add a laser-cut cake topper",
    "title_format": "label",
    "description_enable": 0,
    "description": "",
@@ -737,7 +737,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "295",
      "image": "",
      "price_type": "flat_fee"
@@ -754,7 +754,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: Surname, “Happily ever after”, Initials, “Mr. &amp; Mrs. etc.",
+   "description": "Example: Surname, “Happily ever after”, Initials, “Mr. &amp; Mrs.” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 6,
@@ -936,7 +936,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -1054,7 +1054,7 @@
    ]
   },
   {
-   "name": "Colour palette for icing and decorations. Also specify application i.e dark, bright, pastel or dusty",
+   "name": "Colour palette for icing and decorations. Also specify application, i.e. dark, bright, pastel or dusty",
    "title_format": "label",
    "description_enable": 0,
    "description": "Standard will be pastel pink",
@@ -1267,7 +1267,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 7,
@@ -1292,7 +1292,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 8,
@@ -1344,7 +1344,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -1686,7 +1686,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 6,
@@ -1711,7 +1711,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 7,
@@ -1763,7 +1763,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -2198,7 +2198,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 9,
@@ -2223,7 +2223,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 10,
@@ -2275,7 +2275,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -2576,7 +2576,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "295",
      "image": "",
      "price_type": "flat_fee"
@@ -2593,7 +2593,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 6,
@@ -2645,7 +2645,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -2983,7 +2983,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "265",
      "image": "",
      "price_type": "flat_fee"
@@ -3000,7 +3000,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 7,
@@ -3025,7 +3025,7 @@
    "name": "Any other request",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 8,
@@ -3132,7 +3132,7 @@
      "price_type": "percentage_based"
     },
     {
-     "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N",
+     "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
      "price": "22",
      "image": "",
      "price_type": "percentage_based"
@@ -3259,7 +3259,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 3,
@@ -3284,7 +3284,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 4,
@@ -3598,7 +3598,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Vanilla cake, salted caramel center & vanilla buttercream",
+     "label": "Vanilla cake, salted caramel centre & vanilla buttercream",
      "price": "15",
      "image": "",
      "price_type": "percentage_based"
@@ -3762,7 +3762,7 @@
    "max": 0.0,
    "options": [
     {
-     "label": "None, products will be packed in one box for collection or delivery)",
+     "label": "None, products will be packed in one box for collection or delivery",
      "price": "",
      "image": "",
      "price_type": "flat_fee"
@@ -4194,7 +4194,7 @@
    "max": 0.0,
    "options": [
     {
-     "label": "Red velvet/ cream cheese",
+     "label": "Red velvet/cream cheese",
      "price": "",
      "image": "",
      "price_type": "flat_fee"
@@ -4737,7 +4737,7 @@
    "name": "Add a 15cm cake to place on top of the tower",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Smooth or rustic iced white buttercream cake. Custom designs will be quoted on per request.",
+   "description": "Smooth or rustic iced white buttercream cake. Custom designs are quoted per request.",
    "type": "multiple_choice",
    "display": "select",
    "position": 4,
@@ -4865,7 +4865,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. addtional decorations, quote for top tier cake)",
+   "description": "(e.g. additional decorations, quote for top tier cake)",
    "type": "custom_text",
    "display": "select",
    "position": 6,
@@ -5048,7 +5048,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) – contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -5409,7 +5409,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 7,
@@ -5434,7 +5434,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 8,
@@ -5529,7 +5529,7 @@
    "name": "Cake colour palette",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Please also specify colour application i.e dark, bright, pastel or dusty. The same colour palette will be used for your balloon garland.\r\nCake will be covered with white vanilla buttercream, colour will be added around cake as in product image",
+   "description": "Please also specify colour application, i.e. dark, bright, pastel or dusty. The same colour palette will be used for your balloon garland.\r\nCake will be covered with white vanilla buttercream, colour will be added around cake as in product image",
    "type": "custom_text",
    "display": "select",
    "position": 1,
@@ -5679,7 +5679,7 @@
    "name": "Cupcake colour palette",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Please also specify colour application i.e dark, bright, pastel or dusty. The same colour palette will be used for your balloon garland.",
+   "description": "Please also specify colour application, i.e. dark, bright, pastel or dusty. The same colour palette will be used for your balloon garland.",
    "type": "custom_text",
    "display": "select",
    "position": 1,
@@ -6083,7 +6083,7 @@
    ]
   },
   {
-   "name": "Add a laser cut cake topper",
+   "name": "Add a laser-cut cake topper",
    "title_format": "label",
    "description_enable": 0,
    "description": "",
@@ -6124,7 +6124,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "295",
      "image": "",
      "price_type": "flat_fee"
@@ -6657,7 +6657,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "265",
      "image": "",
      "price_type": "flat_fee"
@@ -6674,7 +6674,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 10,
@@ -6699,7 +6699,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement) ",
+   "description": "(e.g. high cake tiers, specific flower placement) ",
    "type": "custom_textarea",
    "display": "select",
    "position": 11,
@@ -7233,7 +7233,7 @@
    "name": "Design elements",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Choose a maximum of three, specify colour in \"customize\" box below",
+   "description": "Choose a maximum of three, specify colour in \"Customise your cake\" box below",
    "type": "checkbox",
    "display": "select",
    "position": 3,
@@ -7247,13 +7247,13 @@
    "max": 0.0,
    "options": [
     {
-     "label": "Buttercream flowers/ petals",
+     "label": "Buttercream flowers/petals",
      "price": "15",
      "image": "",
      "price_type": "flat_fee"
     },
     {
-     "label": "Old school buttercream piping/ border",
+     "label": "Old school buttercream piping/border",
      "price": "20",
      "image": "",
      "price_type": "flat_fee"
@@ -7265,7 +7265,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Buttercream heart/ hearts",
+     "label": "Buttercream heart/hearts",
      "price": "10",
      "image": "",
      "price_type": "flat_fee"
@@ -7322,7 +7322,7 @@
    ]
   },
   {
-   "name": "Customize your cake",
+   "name": "Customise your cake",
    "title_format": "label",
    "description_enable": 1,
    "description": "or give a description of what you would like. Surcharges might apply.",
@@ -7777,7 +7777,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "265",
      "image": "",
      "price_type": "flat_fee"
@@ -7794,7 +7794,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 9,
@@ -7819,7 +7819,7 @@
    "name": "Any other requests",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement) ",
+   "description": "(e.g. high cake tiers, specific flower placement) ",
    "type": "custom_textarea",
    "display": "select",
    "position": 10,
@@ -7846,7 +7846,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -8106,7 +8106,7 @@
    "name": "Any other request",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "custom_textarea",
    "display": "select",
    "position": 6,
@@ -8133,7 +8133,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -8461,7 +8461,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -8702,7 +8702,7 @@
    "max": 0.0,
    "options": [
     {
-     "label": "None, products will be packed in one box for collection or delivery)",
+     "label": "None, products will be packed in one box for collection or delivery",
      "price": "",
      "image": "",
      "price_type": "flat_fee"
@@ -8777,7 +8777,7 @@
    "name": "Cake flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Please choose a flavour for the cake. Cupcakes will be vanilla and cakesicles will be chocolate mud cake\r\n(N) - Contains nuts",
+   "description": "Please choose a flavour for the cake. Cupcakes will be vanilla and cakesicles will be chocolate mud cake.\r\n(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -8983,7 +8983,7 @@
    "name": "Theme",
    "title_format": "label",
    "description_enable": 0,
-   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs”, “Oh baby” etc.",
+   "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. &amp; Mrs.”, “Oh baby” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 4,
@@ -9008,7 +9008,7 @@
    "name": "Upload reference picture",
    "title_format": "label",
    "description_enable": 0,
-   "description": "(ie. high cake tiers, specific flower placement)",
+   "description": "(e.g. high cake tiers, specific flower placement)",
    "type": "file_upload",
    "display": "select",
    "position": 5,
@@ -9030,7 +9030,7 @@
    ]
   },
   {
-   "name": "Add a laser cut cake topper",
+   "name": "Add a laser-cut cake topper",
    "title_format": "label",
    "description_enable": 0,
    "description": "",
@@ -9065,7 +9065,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perpex",
+     "label": "Black Perspex",
      "price": "295",
      "image": "",
      "price_type": "flat_fee"
@@ -9254,7 +9254,7 @@
    "name": "Flavour",
    "title_format": "label",
    "description_enable": 1,
-   "description": "(N) - Contains nuts",
+   "description": "(N) - contains nuts",
    "type": "multiple_choice",
    "display": "select",
    "position": 0,
@@ -9428,7 +9428,7 @@
    ]
   },
   {
-   "name": "Add a laser cut a cake topper",
+   "name": "Add a laser-cut cake topper",
    "title_format": "label",
    "description_enable": 0,
    "description": "",
@@ -9463,7 +9463,7 @@
      "price_type": "flat_fee"
     },
     {
-     "label": "Black perspex",
+     "label": "Black Perspex",
      "price": "295",
      "image": "",
      "price_type": "flat_fee"
@@ -9486,7 +9486,7 @@
    "name": "Description on cake topper",
    "title_format": "label",
    "description_enable": 1,
-   "description": "Example: Surname, “Happily ever after”, Initials, “Mr. &amp; Mrs. etc.",
+   "description": "Example: Surname, “Happily ever after”, Initials, “Mr. &amp; Mrs.” etc.",
    "type": "custom_text",
    "display": "select",
    "position": 4,
