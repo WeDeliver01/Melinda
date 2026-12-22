@@ -2,10 +2,13 @@
 
 import {
   Boxes,
+  CakeSlice,
+  CalendarDays,
   CreditCard,
   FileText,
   LayoutDashboard,
   LayoutGrid,
+  ListChecks,
   type LucideIcon,
   Mail,
   Menu,
@@ -13,13 +16,11 @@ import {
   Plug,
   ScrollText,
   Settings,
-  Shirt,
   ShoppingBag,
   ShoppingCart,
   SlidersHorizontal,
   Star,
   Ticket,
-  Truck,
   Users,
   X,
 } from "lucide-react";
@@ -31,22 +32,23 @@ import { navGroups } from "./nav";
 
 const icons: Record<string, LucideIcon> = {
   Boxes,
+  CakeSlice,
+  CalendarDays,
   CreditCard,
   FileText,
   LayoutDashboard,
   LayoutGrid,
+  ListChecks,
   Mail,
   Palette,
   Plug,
   ScrollText,
   Settings,
-  Shirt,
   ShoppingBag,
   ShoppingCart,
   SlidersHorizontal,
   Star,
   Ticket,
-  Truck,
   Users,
 };
 
@@ -98,8 +100,8 @@ export function Sidebar({ email }: { email: string }) {
       >
         <div className="flex items-start justify-between px-6 pt-7 pb-6">
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase">Born Again</p>
-            <p className="text-[12px] font-semibold tracking-[0.18em] text-gold-deep uppercase">Collective</p>
+            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase">Melinda's</p>
+            <p className="text-[12px] font-semibold tracking-[0.18em] text-gold-deep uppercase">Kitchen</p>
           </div>
           <button
             type="button"

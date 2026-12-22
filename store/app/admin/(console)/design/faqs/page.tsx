@@ -34,7 +34,7 @@ function Fields({ f, groups }: { f?: Faq; groups: string[] }) {
         label="Answer"
         htmlFor={`${p}-answer`}
         className="sm:col-span-2"
-        help="**bold**, - lists and [links](/pages/returns) work here."
+        help="**bold**, - lists and [links](/pages/terms) work here."
       >
         <Textarea
           id={`${p}-answer`}
@@ -75,9 +75,7 @@ export default async function FaqsPage() {
       />
       <DesignTabs active="FAQs" />
       <datalist id="faq-groups">
-        {[
-          ...new Set([...names, "Orders", "Delivery", "Sizing", "Baptism shirts", "Gift boxes", "Returns"]),
-        ].map((g) => (
+        {[...new Set([...names, "General", "Ordering", "Wedding cakes", "Delivery"])].map((g) => (
           <option key={g} value={g} />
         ))}
       </datalist>

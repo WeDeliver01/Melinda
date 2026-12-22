@@ -82,7 +82,8 @@ export async function suggestAddressAction(text: string, session: string): Promi
 }
 
 export async function pickAddressAction(placeId: string, session: string): Promise<PlaceAddress | null> {
-  if (typeof placeId !== "string" || !SESSION.test(session) || (await limitStore("addressSearch"))) return null;
+  if (typeof placeId !== "string" || !SESSION.test(session) || (await limitStore("addressSearch")))
+    return null;
   try {
     return await placeAddress(getDb(), placeId, session);
   } catch (err) {

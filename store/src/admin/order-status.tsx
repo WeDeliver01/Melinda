@@ -4,9 +4,9 @@ const STATUS: Record<string, { label: string; tone: "neutral" | "success" | "war
   {
     pending_payment: { label: "Awaiting payment", tone: "neutral" },
     awaiting_eft: { label: "Awaiting EFT", tone: "warning" },
-    processing: { label: "To fulfil", tone: "gold" },
+    processing: { label: "To bake", tone: "gold" },
     ready_for_pickup: { label: "Ready to collect", tone: "gold" },
-    shipped: { label: "Shipped", tone: "success" },
+    shipped: { label: "Out for delivery", tone: "success" },
     delivered: { label: "Delivered", tone: "success" },
     collected: { label: "Collected", tone: "success" },
     cancelled: { label: "Cancelled", tone: "neutral" },

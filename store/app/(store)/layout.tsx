@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StoreLayout({ children }: { children: ReactNode }) {
-  const [{ profile, collections, theme, menus, announcement, logo, logoHeight, trust }, bagCount] =
+  const [{ profile, collections, theme, menus, announcement, logo, logoHeight, favicon, trust }, bagCount] =
     await Promise.all([getStoreChrome(), getBagCount()]);
   const builtIn = defaultMenus(collections);
   const header = menus.header ?? builtIn.header;
@@ -23,7 +23,7 @@ export default async function StoreLayout({ children }: { children: ReactNode })
   const footerHelp = menus.footer_help ?? builtIn.footer_help;
   return (
     <BagProvider count={bagCount}>
-      <div className="flex min-h-dvh flex-col">
+      <div className="store flex min-h-dvh flex-col text-ink">
         {/* Theme colours and shapes from Design. Values are validated hex colours and fixed sizes. */}
         <style>{themeCss(theme)}</style>
         <a
@@ -39,7 +39,7 @@ export default async function StoreLayout({ children }: { children: ReactNode })
           logo={
             logo
               ? {
-                  src: mediaSrc(logo, 640),
+                  src: mediaSrc(logo, 960),
                   height: logoHeight,
                   width: Math.round((logo.width / Math.max(1, logo.height)) * logoHeight),
                 }
@@ -65,6 +65,9 @@ export default async function StoreLayout({ children }: { children: ReactNode })
           tagline={profile.tagline}
           email={profile.supportEmail}
           phone={profile.supportPhone}
+          instagram={profile.instagram}
+          facebook={profile.facebook}
+          mark={favicon ? mediaSrc(favicon, 640) : null}
           shopLinks={footerShop}
           infoLinks={footerHelp}
           trust={trust}

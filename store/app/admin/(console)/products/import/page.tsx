@@ -48,8 +48,7 @@ export default function ImportPage() {
               </li>
             ))}
             <li className="pt-2 text-muted">
-              kind: standard, baptism, gift_box or addon. tags: separated by semicolons. stock_mode: tracked,
-              made_to_order or untracked. Prices in rand.
+              tags: separated by semicolons. stock_mode: tracked, made_to_order or untracked. Prices in rand.
             </li>
             <li className="pt-2">
               Tip:{" "}

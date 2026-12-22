@@ -1,11 +1,11 @@
 import {
-  Cross,
+  CakeSlice,
+  CalendarDays,
   Gift,
   Heart,
   Lock,
   type LucideIcon,
   MessageCircle,
-  RefreshCw,
   Star,
   Truck,
 } from "lucide-react";
@@ -17,8 +17,8 @@ export const TRUST_ICON_COMPONENTS: Record<(typeof TRUST_ICONS)[number], LucideI
   lock: Lock,
   gift: Gift,
   heart: Heart,
-  refresh: RefreshCw,
-  cross: Cross,
+  calendar: CalendarDays,
+  cake: CakeSlice,
   star: Star,
   message: MessageCircle,
 };

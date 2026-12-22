@@ -63,7 +63,12 @@ export function TwoFactor({ enabled }: { enabled: boolean }) {
     return (
       <div className="flex items-center justify-between">
         <Badge tone="success">On</Badge>
-        <Button variant="danger" size="sm" onClick={() => confirm("Turn off two-factor authentication?") && stop()} disabled={busy}>
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={() => confirm("Turn off two-factor authentication?") && stop()}
+          disabled={busy}
+        >
           Turn off
         </Button>
         {error ? <p className="text-sm text-danger">{error}</p> : null}

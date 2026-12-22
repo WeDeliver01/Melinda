@@ -52,7 +52,7 @@ export function QuotePay({
       <button
         type="submit"
         disabled={pending || !method}
-        className="h-12 rounded-full bg-ink px-8 text-[15px] font-medium text-paper disabled:opacity-40"
+        className="h-12 bg-gold hover:bg-gold-deep px-8 heading-small text-paper disabled:opacity-40"
       >
         {pending ? "Opening payment" : "Pay now"}
       </button>

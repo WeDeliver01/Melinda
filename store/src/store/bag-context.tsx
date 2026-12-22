@@ -25,17 +25,23 @@ export function useBag(): BagState {
   return useContext(BagContext);
 }
 
+/** The number of items after the word "cart" in the menu. */
+export function BagText() {
+  const { count } = useBag();
+  return count > 0 ? <span className="not-italic"> ({count})</span> : null;
+}
+
 export function BagLink() {
   const { count } = useBag();
   return (
     <FastLink
       href="/cart"
-      className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-mist"
+      className="relative flex h-10 w-10 items-center justify-center hover:text-gold-deep"
       aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`}
     >
-      <ShoppingBag size={19} strokeWidth={1.6} />
+      <ShoppingBag size={19} strokeWidth={1.4} />
       {count > 0 ? (
-        <span className="absolute top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[11px] font-semibold text-ink">
+        <span className="ui absolute top-0.5 right-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-deep px-1 text-[11px] font-semibold text-paper">
           {count}
         </span>
       ) : null}

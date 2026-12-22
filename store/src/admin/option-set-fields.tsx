@@ -51,7 +51,12 @@ export function OptionSetFields(props: {
           <Input id="label" name="label" defaultValue={props.label} placeholder="Flavour" required />
         </Field>
         <Field label="Kind" htmlFor="type">
-          <Select id="type" name="type" value={type} onChange={(e) => setType(e.target.value as OptionSetType)}>
+          <Select
+            id="type"
+            name="type"
+            value={type}
+            onChange={(e) => setType(e.target.value as OptionSetType)}
+          >
             {Object.entries(OPTION_SET_TYPE_LABELS).map(([k, l]) => (
               <option key={k} value={k}>
                 {l}

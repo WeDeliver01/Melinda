@@ -35,11 +35,6 @@ export const getBagCount = cache(async (): Promise<number> => {
     .select({ n: sql<number>`coalesce(sum(${schema.cartLines.quantity}), 0)::int` })
     .from(schema.cartLines)
     .innerJoin(schema.carts, eq(schema.carts.id, schema.cartLines.cartId))
-    .where(
-      and(
-        eq(schema.cartLines.cartId, id),
-        eq(schema.carts.status, "active"),
-      ),
-    );
+    .where(and(eq(schema.cartLines.cartId, id), eq(schema.carts.status, "active")));
   return row?.n ?? 0;
 });

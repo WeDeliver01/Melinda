@@ -85,7 +85,11 @@ export async function signInWithLinkAction(token: string, next: string): Promise
     await enforceLimit("useSignInCode");
     const user = await redeemToken(getDb(), String(token ?? ""));
     if (!user)
-      return { ok: false, message: "That link has expired or was already used.", redirect: "/account/login?error=link" };
+      return {
+        ok: false,
+        message: "That link has expired or was already used.",
+        redirect: "/account/login?error=link",
+      };
     return await completeSignIn(user.id, user.email, next);
   } catch (err) {
     if (isUserError(err)) return { ok: false, message: err.message };

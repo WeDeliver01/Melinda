@@ -6,7 +6,8 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   // The storefront button: square, uppercase and gold, as on the original site.
-  brand: "bg-gold text-paper hover:bg-gold-deep uppercase !tracking-[0.2em] !font-normal !text-[14px]",
+  brand:
+    "bg-gold text-paper hover:bg-gold-deep font-ui uppercase !tracking-[0.2em] !font-normal !text-[14px] [font-size-adjust:none]",
   primary: "bg-ink text-paper hover:bg-ink-soft",
   secondary: "bg-paper text-ink border border-line hover:border-ink/30",
   gold: "bg-gold text-ink hover:brightness-95",

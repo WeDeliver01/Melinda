@@ -57,7 +57,7 @@ export default async function CouponEditor({ params }: { params: Promise<{ id: s
                   id="description"
                   name="description"
                   defaultValue={c?.description ?? ""}
-                  placeholder="Launch week, Grace Church youth"
+                  placeholder="Launch week, thank-you for a repeat customer"
                 />
               </Field>
               <Field label="Type" htmlFor="type">

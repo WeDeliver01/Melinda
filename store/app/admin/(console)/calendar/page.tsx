@@ -131,7 +131,10 @@ export default async function CalendarPage({ searchParams }: Props) {
                   <ul className="space-y-3">
                     {selectedOrders.map((o) => (
                       <li key={o.id} className="text-sm">
-                        <Link href={`/admin/orders/${o.id}`} className="font-medium underline underline-offset-4">
+                        <Link
+                          href={`/admin/orders/${o.id}`}
+                          className="font-medium underline underline-offset-4"
+                        >
                           {o.number}
                         </Link>{" "}
                         {o.firstName} {o.lastName}

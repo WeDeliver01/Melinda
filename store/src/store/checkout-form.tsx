@@ -220,7 +220,9 @@ export function CheckoutForm(p: CheckoutProps) {
     setLoading(false);
     const wanted = res.options.filter((o) => (o.method === "pickup") === (type === "pickup"));
     setOptions(wanted);
-    setDeliveryMsg(res.message || (wanted.length ? "" : "We cannot deliver to this address. Please contact us."));
+    setDeliveryMsg(
+      res.message || (wanted.length ? "" : "We cannot deliver to this address. Please contact us."),
+    );
   }, [addr.line1, addr.city, addr.province, addr.postalCode, addr.suburb, type]);
 
   useEffect(() => {
@@ -465,11 +467,7 @@ export function CheckoutForm(p: CheckoutProps) {
                     />
                   </div>
                 ) : null}
-                <Check
-                  name="splitDelivery"
-                  checked={split.on}
-                  onChange={(on) => setSplit({ ...split, on })}
-                >
+                <Check name="splitDelivery" checked={split.on} onChange={(on) => setSplit({ ...split, on })}>
                   I would like this order delivered in more than one trip
                 </Check>
                 {split.on ? (
@@ -527,7 +525,11 @@ export function CheckoutForm(p: CheckoutProps) {
                     {slots.map((s) => (
                       <label
                         key={s}
-                        className={cn(card, "items-center", slot === s ? "border-gold bg-mist" : "border-line")}
+                        className={cn(
+                          card,
+                          "items-center",
+                          slot === s ? "border-gold bg-mist" : "border-line",
+                        )}
                       >
                         <input
                           type="radio"
@@ -560,10 +562,7 @@ export function CheckoutForm(p: CheckoutProps) {
             p.paymentMethods.map((m) => (
               <label
                 key={m.method}
-                className={cn(
-                  card,
-                  payment === m.method ? "border-gold bg-mist" : "border-line",
-                )}
+                className={cn(card, payment === m.method ? "border-gold bg-mist" : "border-line")}
               >
                 <input
                   type="radio"
@@ -617,7 +616,9 @@ export function CheckoutForm(p: CheckoutProps) {
             </div>
           ) : null}
           <label className="block">
-            <span className="mb-1.5 block text-[13px] text-ink-soft">Anything else we should know? (optional)</span>
+            <span className="mb-1.5 block text-[13px] text-ink-soft">
+              Anything else we should know? (optional)
+            </span>
             <textarea
               name="note"
               rows={3}
@@ -657,9 +658,7 @@ export function CheckoutForm(p: CheckoutProps) {
           ) : null}
           <div className="flex justify-between">
             <dt className="text-muted">{type === "pickup" ? "Collection" : "Delivery"}</dt>
-            <dd>
-              {deliveryText}
-            </dd>
+            <dd>{deliveryText}</dd>
           </div>
           <div className="flex justify-between border-t border-line pt-3 text-[17px]">
             <dt>Total</dt>
@@ -681,7 +680,9 @@ export function CheckoutForm(p: CheckoutProps) {
         ) : null}
         <button
           type="submit"
-          disabled={pending || !quoteId || !payment || todo.length > 0 || (state.ok && Boolean(state.redirect))}
+          disabled={
+            pending || !quoteId || !payment || todo.length > 0 || (state.ok && Boolean(state.redirect))
+          }
           className={buttonClass("brand", "lg", "w-full")}
         >
           {pending || (state.ok && state.redirect)

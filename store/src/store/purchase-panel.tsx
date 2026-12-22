@@ -119,7 +119,7 @@ export function PurchasePanel(p: PanelProps) {
             className="h-auto w-full bg-mist"
           />
         ) : (
-          <div className="flex aspect-[4/5] items-center justify-center bg-mist p-6 text-center font-display text-2xl text-gold italic">
+          <div className="flex aspect-[4/5] items-center justify-center bg-mist p-6 text-center heading-section text-gold italic">
             {p.title}
           </div>
         )}
@@ -130,7 +130,10 @@ export function PurchasePanel(p: PanelProps) {
                 key={g.id}
                 type="button"
                 onClick={() => setActive(i)}
-                className={cn("aspect-square overflow-hidden border", i === active ? "border-gold" : "border-transparent")}
+                className={cn(
+                  "aspect-square overflow-hidden border",
+                  i === active ? "border-gold" : "border-transparent",
+                )}
                 aria-label={`Photo ${i + 1}`}
                 aria-current={i === active}
               >

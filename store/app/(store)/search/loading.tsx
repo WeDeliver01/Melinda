@@ -3,7 +3,7 @@ import { LoadingNote, Skeleton } from "@/ui/skeleton";
 /** Shown the moment a shopper clicks a link, while the next page loads. Header and footer stay. */
 export default function StoreLoading() {
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8">
+    <div className="store-wrap pt-14">
       <LoadingNote />
       <Skeleton className="h-10 w-64" />
       <Skeleton className="mt-4 h-4 w-96 max-w-full" />

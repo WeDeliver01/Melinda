@@ -101,7 +101,9 @@ async function moveLines(db: DbOrTx, fromId: string, toId: string) {
     db.select().from(T.cartLines).where(eq(T.cartLines.cartId, toId)),
   ]);
   for (const line of from) {
-    const same = to.find((t) => lineKey(t.variantId, t.selections) === lineKey(line.variantId, line.selections));
+    const same = to.find(
+      (t) => lineKey(t.variantId, t.selections) === lineKey(line.variantId, line.selections),
+    );
     if (same) {
       await db
         .update(T.cartLines)

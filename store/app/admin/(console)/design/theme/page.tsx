@@ -86,13 +86,13 @@ export default async function ThemePage() {
                   </div>
                 </Field>
               </div>
-              <Field label="Logo height" htmlFor="logoHeight" help="In pixels, between 16 and 64.">
+              <Field label="Logo height" htmlFor="logoHeight" help="In pixels, between 16 and 200.">
                 <Input
                   id="logoHeight"
                   name="logoHeight"
                   type="number"
                   min={16}
-                  max={64}
+                  max={200}
                   defaultValue={brand.logoHeight}
                   className="w-32"
                 />

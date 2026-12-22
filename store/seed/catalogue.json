@@ -1,0 +1,5840 @@
+{
+  "collections": [
+    {
+      "title": "Wedding Cakes",
+      "status": "active"
+    },
+    {
+      "title": "Speciality Cakes",
+      "status": "active"
+    },
+    {
+      "title": "Cupcakes",
+      "status": "active"
+    },
+    {
+      "title": "Macarons",
+      "status": "active"
+    },
+    {
+      "title": "Cakesicles",
+      "status": "active"
+    },
+    {
+      "title": "Favours",
+      "status": "active"
+    },
+    {
+      "title": "Edible Gifts",
+      "status": "active"
+    },
+    {
+      "title": "Corporate Gifts",
+      "status": "active"
+    },
+    {
+      "title": "Desserts",
+      "status": "draft"
+    },
+    {
+      "title": "Christmas",
+      "status": "draft"
+    },
+    {
+      "title": "Mother's Day",
+      "status": "draft"
+    },
+    {
+      "title": "Valentine's Day",
+      "status": "draft"
+    }
+  ],
+  "optionSets": [
+    {
+      "name": "Flavour (Christmas Takeaway Cake)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "percent",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "name": "Design",
+      "label": "Design",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Christmas tree (green)",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vintage buttercream piping (red)",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Christmas Cupcakes)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & vanilla buttercream",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake, Biscoff centre & vanilla buttercream",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake, Nutella centre & vanilla buttercream",
+          "pricing": "once",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "name": "Flavour (standard cakes)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Vanilla cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & chocolate buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "name": "Add flowers",
+      "label": "Add flowers",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Please specify colour scheme if flowers are added",
+      "label": "Please specify colour scheme if flowers are added",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Add metallic leaf accents",
+      "label": "Add metallic leaf accents",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 5000
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 5000
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "name": "Add macarons (Horizontal Elegance Wedding Cake and 3 more)",
+      "label": "Add macarons",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "White",
+          "pricing": "once",
+          "amount": 15000
+        },
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 15000
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 15000
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "name": "Add a laser-cut cake topper (Horizontal Elegance Wedding Cake and 3 more)",
+      "label": "Add a laser-cut cake topper",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold Perspex",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Silver Perspex",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "MDF wood",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Black Perspex",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Engraved clear acrylic",
+          "pricing": "once",
+          "amount": 29500
+        }
+      ]
+    },
+    {
+      "name": "Description on cake topper (Horizontal Elegance Wedding Cake and 3 more)",
+      "label": "Description on cake topper",
+      "help": "Example: “Mr & Mrs”, a surname, “Happily ever after” or initials",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Description on cake topper (Bare and 11 more)",
+      "label": "Description on cake topper",
+      "help": "Example: “Happy Birthday”, an age in numbers or words, “Congratulations!”, “Miss to Mrs” or “Oh baby”",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour of cakesicle (Cakesicles)",
+      "label": "Colour of cakesicle",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour of drizzle",
+      "label": "Colour of drizzle",
+      "help": "Type “none” if you don’t want drizzle",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour application (Cakesicles and 16 more)",
+      "label": "Colour application",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Pastel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dark",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dusty",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Bright",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Colour finish (Cakesicles)",
+      "label": "Colour finish",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Solid (one colour)",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Marble",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Decoration (Cakesicles)",
+      "label": "Decoration",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pearls",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rainbow sprinkles",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Packaging (Cakesicles)",
+      "label": "Packaging",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, products will be packed in one box",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "percent",
+          "amount": 35
+        },
+        {
+          "label": "Individually packaged in clear PVC box with colour matching ribbon",
+          "pricing": "percent",
+          "amount": 45
+        },
+        {
+          "label": "Individually packaged in clear cellophane bag",
+          "pricing": "percent",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Cupcakes and 1 more)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & chocolate buttercream (brown)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream (brown)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "name": "Icing colour (Cupcakes and 1 more)",
+      "label": "Icing colour",
+      "help": "Please note: the colour of chocolate or coffee icing/ganache cannot be altered.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Icing style",
+      "label": "Icing style",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Ice-cream buttercream swirl",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Assorted (arty) buttercream piping",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Please upload pictures or examples",
+      "label": "Please upload pictures or examples",
+      "help": "",
+      "type": "upload",
+      "choices": []
+    },
+    {
+      "name": "Decoration (Cupcakes)",
+      "label": "Decoration",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "None",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pearls",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rainbow sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Salted caramel drizzle",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Macarons (contains nuts)",
+          "pricing": "percent",
+          "amount": 70
+        },
+        {
+          "label": "Ferrero Rocher crumble",
+          "pricing": "percent",
+          "amount": 40
+        },
+        {
+          "label": "Biscoff drizzle and crumble",
+          "pricing": "percent",
+          "amount": 40
+        },
+        {
+          "label": "Dark ganache drizzle",
+          "pricing": "percent",
+          "amount": 40
+        }
+      ]
+    },
+    {
+      "name": "Packaging (Cupcakes)",
+      "label": "Packaging",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, products will be packed in one box",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "percent",
+          "amount": 35
+        },
+        {
+          "label": "Individually packaged in clear PVC box with colour matching ribbon",
+          "pricing": "percent",
+          "amount": 45
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Plain-Jane)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Vanilla cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & chocolate buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & chocolate buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 35
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 40
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 35
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 40
+        },
+        {
+          "label": "GLUTEN-FREE vanilla cake & vanilla buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 35
+        },
+        {
+          "label": "GLUTEN-FREE vanilla cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 40
+        },
+        {
+          "label": "GLUTEN-FREE orange cake & white chocolate mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 40
+        }
+      ]
+    },
+    {
+      "name": "Icing colour (Plain-Jane and 1 more)",
+      "label": "Icing colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Sprinkles colour",
+      "label": "Sprinkles colour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Pearl",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rainbow",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Add a laser-cut cake topper (Plain-Jane and 5 more)",
+      "label": "Add a laser-cut cake topper",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Clear acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Rose gold acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Gold acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Silver acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Black Perspex",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "MDF wood",
+          "pricing": "once",
+          "amount": 29500
+        }
+      ]
+    },
+    {
+      "name": "Which theme or logo would you like?",
+      "label": "Which theme or logo would you like?",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Packaging (Themed / Logo Cupcakes)",
+      "label": "Packaging",
+      "help": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, products will be packed in one box for collection or delivery",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "percent",
+          "amount": 30
+        },
+        {
+          "label": "Individually packaged in clear PVC box with colour matching ribbon",
+          "pricing": "percent",
+          "amount": 40
+        }
+      ]
+    },
+    {
+      "name": "Preferred theme picture or logo to be used for edible prints (optional)",
+      "label": "Preferred theme picture or logo to be used for edible prints (optional)",
+      "help": "",
+      "type": "upload",
+      "choices": []
+    },
+    {
+      "name": "Choose flavours (Macaron Sample Box)",
+      "label": "Choose flavours",
+      "help": "Please choose the 8 flavours you’d like to taste.",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Red velvet and cream cheese",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Salted caramel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose Turkish delight",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "White chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coffee",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lemon",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dark chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Peppermint crisp and caramel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Nutella",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lotus Biscoff",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Icing colour to cover cake",
+      "label": "Icing colour to cover cake",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour scheme for buttercream flowers, petals and leaves",
+      "label": "Colour scheme for buttercream flowers, petals and leaves",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Sprinkle accents (Jardin)",
+      "label": "Sprinkle accents",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pearl white",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Name or word on front of cake, and its colour",
+      "label": "Name or word on front of cake, and its colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Base icing colour",
+      "label": "Base icing colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Buttercream flowers, petals and leaves",
+      "label": "Buttercream flowers, petals and leaves",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Hand-piped, in the colours you give below",
+          "pricing": "once",
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "name": "Sprinkle accents (Buttercup)",
+      "label": "Sprinkle accents",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pearl white",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rainbow",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Top half colour",
+      "label": "Top half colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Bottom half colour",
+      "label": "Bottom half colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Macarons colour",
+      "label": "Macarons colour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "White",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Pearl Symphony)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & chocolate buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "name": "Add a laser-cut cake topper (Pearl Symphony and 1 more)",
+      "label": "Add a laser-cut cake topper",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Silver acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Gold acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Clear acrylic",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "Black Perspex",
+          "pricing": "once",
+          "amount": 29500
+        },
+        {
+          "label": "MDF wood",
+          "pricing": "once",
+          "amount": 29500
+        }
+      ]
+    },
+    {
+      "name": "Colour of cakesicle (Themed Cakesicles)",
+      "label": "Colour of cakesicle",
+      "help": "Also please specify colour application (dark, bright, pastel or dusty)",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Secondary colours to be used",
+      "label": "Secondary colours to be used",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Theme",
+      "label": "Theme",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Packaging (Themed Cakesicles)",
+      "label": "Packaging",
+      "help": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, products will be packed in one box for collection or delivery",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually wrapped in clear cellophane bag",
+          "pricing": "each",
+          "amount": 500
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "each",
+          "amount": 1200
+        },
+        {
+          "label": "Individually packaged in clear PVC box with ribbon",
+          "pricing": "each",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "name": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon (Themed Cakesicles and 1 more)",
+      "label": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Cake flavour (Celebration Bundle)",
+      "label": "Cake flavour",
+      "help": "Please choose a flavour for the cake. Cupcakes will be vanilla and cakesicles will be chocolate mud cake",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 2
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "percent",
+          "amount": 2
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "percent",
+          "amount": 2
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 2
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 3
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 3
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 3
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "name": "Primary colour to be used",
+      "label": "Primary colour to be used",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Accompanying colours to be used",
+      "label": "Accompanying colours to be used",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Flavour (Café Cake)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream with fresh berries topping",
+          "pricing": "once",
+          "amount": 2500
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "once",
+          "amount": 2500
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & chocolate buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "once",
+          "amount": 2500
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts) with crushed Ferrero Rocher topping",
+          "pricing": "once",
+          "amount": 3000
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "once",
+          "amount": 3500
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "once",
+          "amount": 15000
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "once",
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "name": "Any other requests (Café Cake and 4 more)",
+      "label": "Any other requests",
+      "help": "For example high cake tiers or specific flower placement.",
+      "type": "textarea",
+      "choices": []
+    },
+    {
+      "name": "Flavour (Sweetheart)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & dark chocolate ganache",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Orange cake & dark chocolate ganache",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Oreo cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 22
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & dark chocolate ganache (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "name": "Buttercream colour to cover cake",
+      "label": "Buttercream colour to cover cake",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour for buttercream borders",
+      "label": "Colour for buttercream borders",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Text / message on top of cake",
+      "label": "Text / message on top of cake",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Text / message colour",
+      "label": "Text / message colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Add sprinkles on buttercream border",
+      "label": "Add sprinkles on buttercream border",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Colour matching",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Rainbow",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Pearl",
+          "pricing": "once",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Takeaway Cake)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 20
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "percent",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "name": "Icing colour (Takeaway Cake)",
+      "label": "Icing colour",
+      "help": "Please include different colours for buttercream text or decorations",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Design elements",
+      "label": "Design elements",
+      "help": "Specify colour in “Customise your cake” box below",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Buttercream flowers or petals",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Old school buttercream piping or border",
+          "pricing": "once",
+          "amount": 2000
+        },
+        {
+          "label": "Buttercream text (max four words), please specify in box below",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Buttercream heart or hearts",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Buttercream smiley face",
+          "pricing": "once",
+          "amount": 1000
+        },
+        {
+          "label": "Line drawing / meme",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Buttercream cherries",
+          "pricing": "once",
+          "amount": 1500
+        },
+        {
+          "label": "Buttercream blueberries",
+          "pricing": "once",
+          "amount": 1500
+        }
+      ]
+    },
+    {
+      "name": "Decorations",
+      "label": "Decorations",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rainbow sprinkles",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pearl sprinkles",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Customise your cake",
+      "label": "Customise your cake",
+      "help": "Give a description of what you would like. Surcharges might apply.",
+      "type": "textarea",
+      "choices": []
+    },
+    {
+      "name": "Base buttercream colour",
+      "label": "Base buttercream colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Accent (marble) buttercream colour",
+      "label": "Accent (marble) buttercream colour",
+      "help": "Specify one colour or a maximum of two colours",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Metallic leaf accents",
+      "label": "Metallic leaf accents",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Add a laser-cut cake topper (Marble and 3 more)",
+      "label": "Add a laser-cut cake topper",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Clear acrylic",
+          "pricing": "once",
+          "amount": 26500
+        },
+        {
+          "label": "Gold acrylic",
+          "pricing": "once",
+          "amount": 26500
+        },
+        {
+          "label": "Rose gold acrylic",
+          "pricing": "once",
+          "amount": 26500
+        },
+        {
+          "label": "Silver acrylic",
+          "pricing": "once",
+          "amount": 26500
+        },
+        {
+          "label": "Black Perspex",
+          "pricing": "once",
+          "amount": 26500
+        },
+        {
+          "label": "MDF wood",
+          "pricing": "once",
+          "amount": 26500
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Macaron Stack and 1 more)",
+      "label": "Flavour",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Turkish delight",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Nutella",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coffee",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dark chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Salted caramel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "White chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lemon",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Colour (Macaron Stack)",
+      "label": "Colour",
+      "help": "48 piece: maximum of two colours. 72 piece: maximum of three colours. 96 piece: maximum of three colours. 144 piece: maximum of four colours",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour application (Macaron Stack and 1 more)",
+      "label": "Colour application",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Bright",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pastel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dusty",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Colour (Macaron Tower)",
+      "label": "Colour",
+      "help": "Please specify a maximum of four colours",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Packing preference",
+      "label": "Packing preference",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Ombre",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Mixed",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Add a 15cm cake to place on top of the tower",
+      "label": "Add a 15cm cake to place on top of the tower",
+      "help": "Smooth or rustic iced white buttercream cake. Custom designs will be quoted on per request.",
+      "type": "single",
+      "choices": [
+        {
+          "label": "15cm semi-naked iced cake, 12 portions",
+          "pricing": "once",
+          "amount": 81500
+        },
+        {
+          "label": "15cm fully iced cake, 12 portions",
+          "pricing": "once",
+          "amount": 112500
+        }
+      ]
+    },
+    {
+      "name": "Cake flavour (Macaron Tower)",
+      "label": "Cake flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & Turkish delight buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "name": "Any other requests (Macaron Tower)",
+      "label": "Any other requests",
+      "help": "For example extra decorations, or a quote for a custom top tier.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour (Geo Chocolate Hearts)",
+      "label": "Colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour finish (Geo Chocolate Hearts)",
+      "label": "Colour finish",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Solid",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Marble",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "If “marble” was selected, please specify two colours for us to use to create a marble look",
+      "label": "If “marble” was selected, please specify two colours for us to use to create a marble look",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Sprinkle colour",
+      "label": "Sprinkle colour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Other",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "If “other” was selected, please specify",
+      "label": "If “other” was selected, please specify",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Packaging (Geo Chocolate Hearts)",
+      "label": "Packaging",
+      "help": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, chocolate hearts will be packed in one box for collection or delivery",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually packaged in clear cellophane bags",
+          "pricing": "each",
+          "amount": 200
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "each",
+          "amount": 800
+        },
+        {
+          "label": "Individually packaged in clear PVC box with ribbon",
+          "pricing": "each",
+          "amount": 1200
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Macarons)",
+      "label": "Flavour",
+      "help": "One flavour per batch of 24 macarons.",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Red velvet and cream cheese",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "White chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose Turkish delight",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lemon",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coffee",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Salted caramel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dark chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Nutella",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Colour (Macarons)",
+      "label": "Colour",
+      "help": "One colour per batch of 24 macarons.",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Choose flavour",
+      "label": "Choose flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Red velvet and cream cheese",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Orange",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose Turkish delight",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lemon",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "White chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Dark chocolate",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Salted caramel",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Nutella",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coffee",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Pistachio",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Macaron colour or colours",
+      "label": "Macaron colour or colours",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour of ribbon",
+      "label": "Colour of ribbon",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Add a sticker (logo, monogram, “thank you”)",
+      "label": "Add a sticker (logo, monogram, “thank you”)",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "No",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Yes",
+          "pricing": "each",
+          "amount": 450
+        }
+      ]
+    },
+    {
+      "name": "Add a gift tag (logo, monogram, “thank you”)",
+      "label": "Add a gift tag (logo, monogram, “thank you”)",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "No",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Yes",
+          "pricing": "each",
+          "amount": 550
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "label": "Shape",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Round",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Hexagon",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Heart",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Square",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Cross",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Monstera leaf",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Curved edges plaque",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Icing colour (Cookie Favours)",
+      "label": "Icing colour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Solid",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Marble",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Decoration colour",
+      "label": "Decoration colour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "Message",
+      "label": "Message",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Dankie",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Thank you",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Printed logo",
+          "pricing": "each",
+          "amount": 850
+        },
+        {
+          "label": "Custom, please specify in the “Special requests” box",
+          "pricing": "each",
+          "amount": 850
+        }
+      ]
+    },
+    {
+      "name": "Packaging (Cookie Favours)",
+      "label": "Packaging",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "None, products will be packed in one box for collection or delivery",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Individually wrapped in clear cellophane bag",
+          "pricing": "each",
+          "amount": 200
+        },
+        {
+          "label": "Individually packaged in clear PVC box",
+          "pricing": "each",
+          "amount": 1200
+        },
+        {
+          "label": "Individually packaged in clear PVC box with ribbon",
+          "pricing": "each",
+          "amount": 1800
+        }
+      ]
+    },
+    {
+      "name": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon (Cookie Favours)",
+      "label": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon",
+      "help": "If you are supplying your own sticker or tag to add to the clear bag or box, it should be delivered to us",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Special requests",
+      "label": "Special requests",
+      "help": "",
+      "type": "textarea",
+      "choices": []
+    },
+    {
+      "name": "Flavour (Cocoa)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & dark chocolate ganache",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Orange cake & dark chocolate ganache",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Oreo cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 22
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & dark chocolate ganache (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "name": "Add macarons (Cocoa and 2 more)",
+      "label": "Add macarons",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "White",
+          "pricing": "once",
+          "amount": 8500
+        },
+        {
+          "label": "Gold",
+          "pricing": "once",
+          "amount": 8500
+        },
+        {
+          "label": "Rose gold",
+          "pricing": "once",
+          "amount": 8500
+        },
+        {
+          "label": "Silver",
+          "pricing": "once",
+          "amount": 8500
+        }
+      ]
+    },
+    {
+      "name": "Ombre colour",
+      "label": "Ombre colour",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Add fresh flowers (Ombre)",
+      "label": "Add fresh flowers",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Yes",
+          "pricing": "once",
+          "amount": 45000
+        }
+      ]
+    },
+    {
+      "name": "Flavour (Party Animal and 1 more)",
+      "label": "Flavour",
+      "help": "",
+      "type": "single",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & dark chocolate ganache",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Orange cake & dark chocolate ganache",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Coconut cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "percent",
+          "amount": 10
+        },
+        {
+          "label": "Oreo cake & white chocolate mousse",
+          "pricing": "percent",
+          "amount": 5
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 22
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & coffee buttercream (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & dark chocolate ganache (contains nuts)",
+          "pricing": "percent",
+          "amount": 15
+        },
+        {
+          "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (contains nuts)",
+          "pricing": "percent",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "name": "Which animal would you like?",
+      "label": "Which animal would you like?",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Unicorn",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Bunny",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Cat",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Llama",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Hedgehog",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Fox",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Raccoon",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Swan",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Other, please specify",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "name": "If other animal, please specify",
+      "label": "If other animal, please specify",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour palette",
+      "label": "Colour palette",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Colour palette for icing and decorations. Also specify application, for example dark, bright, pastel or dusty",
+      "label": "Colour palette for icing and decorations. Also specify application, for example dark, bright, pastel or dusty",
+      "help": "",
+      "type": "text",
+      "choices": []
+    },
+    {
+      "name": "Add fresh flowers (Buttercream Dreams)",
+      "label": "Add fresh flowers",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Yes",
+          "pricing": "once",
+          "amount": 25000
+        }
+      ]
+    },
+    {
+      "name": "Choose flavours (Cake Sample Box)",
+      "label": "Choose flavours",
+      "help": "",
+      "type": "multiple",
+      "choices": [
+        {
+          "label": "Vanilla cake & vanilla buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & salted caramel mousse",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & rose Turkish delight buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & crushed Oreo buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & coffee buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & dark chocolate mousse",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & Nutella mousse (contains nuts)",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & salted caramel mousse",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Chocolate cake & caramel peppermint crisp mousse",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Red velvet cake & cream cheese icing",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Lemon poppyseed cake & cream cheese icing",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Carrot cake & cream cheese icing (contains nuts)",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & strawberry preserve buttercream",
+          "pricing": "once",
+          "amount": 0
+        },
+        {
+          "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+          "pricing": "once",
+          "amount": 0
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "title": "Christmas Takeaway Cake",
+      "slug": "christmas-takeaway-cake",
+      "status": "draft",
+      "description": "A 10cm cake (serves 2) with Christmas-themed buttercream piping and decorations, packaged in a clear PVC box, ideal for gifting. We give a discount for bulk orders. Get in touch: [info@melindaskitchen.co.za](mailto:info@melindaskitchen.co.za)\n\nLast day for collection is 23 December 2026.\n\nAllergens: dairy, gluten/wheat, eggs. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Christmas", "Corporate Gifts", "Edible Gifts", "Favours"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2026_12_IMG_20261208_093145-scaled.webp",
+        "2026_12_IMG_20261208_092912-scaled.webp",
+        "2026_12_IMG_20261208_092909-scaled.webp"
+      ],
+      "priceCents": 23500,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Christmas Takeaway Cake)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Design"
+        }
+      ]
+    },
+    {
+      "title": "Christmas Cupcakes",
+      "slug": "christmas-cupcakes",
+      "status": "draft",
+      "description": "A classic cup-sized cake with Christmas-themed buttercream piping and decorations, packaged in a clear PVC box, ideal for gifting. We give a discount for bulk orders. Get in touch: [info@melindaskitchen.co.za](mailto:info@melindaskitchen.co.za)\n\nLast day for collection is 23 December 2026.\n\nAllergens: dairy, gluten/wheat, eggs. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Christmas", "Corporate Gifts", "Cupcakes", "Edible Gifts"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2026_12_IMG_20261128_143245-scaled.webp", "2026_12_IMG_20261128_143043-scaled.webp"],
+      "priceCents": 19000,
+      "options": [
+        {
+          "name": "Quantity",
+          "values": ["4 cupcakes", "6 cupcakes", "12 cupcakes"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Quantity": "4 cupcakes"
+          },
+          "priceCents": 19000
+        },
+        {
+          "options": {
+            "Quantity": "6 cupcakes"
+          },
+          "priceCents": 27000
+        },
+        {
+          "options": {
+            "Quantity": "12 cupcakes"
+          },
+          "priceCents": 53000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Christmas Cupcakes)"
+        }
+      ]
+    },
+    {
+      "title": "Christmas Milk Tart",
+      "slug": "christmas-milk-tart",
+      "status": "draft",
+      "description": "Traditional South African milk tart, decorated to complement your Christmas table.\n\nLast day for collection is 23 December 2026.\n\nAllergens: dairy, gluten/wheat, eggs. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Decorations may vary depending on availability.",
+      "categories": ["Christmas", "Desserts"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2026_12_IMG_20261128_134134-scaled.webp", "2026_12_IMG_20261128_134205-scaled.webp"],
+      "priceCents": 8000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["18cm, minimum of 6 portions"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "18cm, minimum of 6 portions"
+          },
+          "priceCents": 8000
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Christmas Cheesecake",
+      "slug": "christmas-cheesecake",
+      "status": "draft",
+      "description": "We’re taking care of your Christmas dessert this year with a 20cm baked cheesecake, topped with strawberry preserve and decorated with fresh cherries and festive accents.\n\nLast day for collection is 23 December 2026.\n\nAllergens: dairy, gluten/wheat, eggs. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Fruit may vary depending on availability.",
+      "categories": ["Christmas", "Desserts"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2026_12_IMG_20261128_141427-scaled.webp", "2026_12_IMG_20261128_141259-1-scaled.webp"],
+      "priceCents": 69000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["20cm, minimum of 8 portions"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "20cm, minimum of 8 portions"
+          },
+          "priceCents": 69000
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Horizontal Elegance Wedding Cake",
+      "slug": "horizontal-elegance-wedding-cake",
+      "status": "active",
+      "description": "Our Horizontal Elegance wedding cake is sold as a blank canvas without any decoration or flowers. You can add decorations from the options below to customise the cake to suit your wedding. If you would like a custom design, please fill out our [wedding cake enquiry form](/enquiry).\n\nPlease note: Wedding Cakes need to be ordered at least 3 months in advance. We can rarely accommodate Wedding Cake orders within a shorter time frame, especially if your wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.\n\nPrices are shown when you choose a size.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 90,
+      "deliveryOnly": true,
+      "images": ["2020_08_IMG_20220402_085544-3.webp", "2020_08_IMG-20230507-WA0000.webp"],
+      "priceCents": 113500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "Single tier (15cm) 16 servings",
+            "Single tier (18cm) 30 servings",
+            "Two tier (13cm, 18cm) 40 servings",
+            "Two tier (15cm, 20cm) 60 servings",
+            "Two tier (18cm, 23cm) 80 servings",
+            "Three tier (13cm, 18cm, 23cm) 100 servings",
+            "Three tier (15cm, 20cm, 25cm) 120 servings"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Single tier (15cm) 16 servings"
+          },
+          "priceCents": 113500
+        },
+        {
+          "options": {
+            "Size": "Single tier (18cm) 30 servings"
+          },
+          "priceCents": 169500
+        },
+        {
+          "options": {
+            "Size": "Two tier (13cm, 18cm) 40 servings"
+          },
+          "priceCents": 234500
+        },
+        {
+          "options": {
+            "Size": "Two tier (15cm, 20cm) 60 servings"
+          },
+          "priceCents": 313000
+        },
+        {
+          "options": {
+            "Size": "Two tier (18cm, 23cm) 80 servings"
+          },
+          "priceCents": 365500
+        },
+        {
+          "options": {
+            "Size": "Three tier (13cm, 18cm, 23cm) 100 servings"
+          },
+          "priceCents": 436500
+        },
+        {
+          "options": {
+            "Size": "Three tier (15cm, 20cm, 25cm) 120 servings"
+          },
+          "priceCents": 473500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add flowers"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        }
+      ]
+    },
+    {
+      "title": "Simplistic Wedding Cake",
+      "slug": "simplistic-wedding-cake",
+      "status": "active",
+      "description": "We’ve made it easy for you to order a plain, hassle-free cake for your wedding. Our simplistic wedding cake is sold as a blank canvas without any decoration or flowers. You can add decorations from the options below to customise the cake to suit your wedding. If you would like a custom design, please fill out our [wedding cake enquiry form](/enquiry).\n\nPlease note: Wedding Cakes need to be ordered at least 3 months in advance. We can rarely accommodate Wedding Cake orders within a shorter time frame, especially if your wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.\n\nPrices are shown when you choose a size.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 90,
+      "deliveryOnly": true,
+      "images": [
+        "2020_09_2020-07-28-09.04.38-1.webp",
+        "2020_08_IMG_20210618_123230-1.webp",
+        "2020_08_IMG_20210220_120912-4.webp",
+        "2020_08_IMG_20201212_161835-2.webp"
+      ],
+      "priceCents": 119500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "Single tier (15cm) 16 servings",
+            "Single tier (18cm) 30 servings",
+            "Two tier (13cm, 18cm) 40 servings",
+            "Two tier (15cm, 20cm) 60 servings",
+            "Two tier (18cm, 23cm) 80 servings",
+            "Three tier (13cm, 18cm, 23cm) 100 servings",
+            "Three tier (15cm, 20cm, 25cm) 120 servings"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Single tier (15cm) 16 servings"
+          },
+          "priceCents": 119500
+        },
+        {
+          "options": {
+            "Size": "Single tier (18cm) 30 servings"
+          },
+          "priceCents": 179500
+        },
+        {
+          "options": {
+            "Size": "Two tier (13cm, 18cm) 40 servings"
+          },
+          "priceCents": 246500
+        },
+        {
+          "options": {
+            "Size": "Two tier (15cm, 20cm) 60 servings"
+          },
+          "priceCents": 329500
+        },
+        {
+          "options": {
+            "Size": "Two tier (18cm, 23cm) 80 servings"
+          },
+          "priceCents": 384500
+        },
+        {
+          "options": {
+            "Size": "Three tier (13cm, 18cm, 23cm) 100 servings"
+          },
+          "priceCents": 459500
+        },
+        {
+          "options": {
+            "Size": "Three tier (15cm, 20cm, 25cm) 120 servings"
+          },
+          "priceCents": 498500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add flowers"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        }
+      ]
+    },
+    {
+      "title": "Semi-Naked Wedding Cake",
+      "slug": "semi-naked-wedding-cake",
+      "status": "active",
+      "description": "The ever-so-popular semi-naked cake. Our semi-naked cakes are covered with natural white vanilla buttercream for the perfect finish and are sold as a blank canvas without any decoration or flowers. You can add decorations from the options below to customise the cake to suit your wedding.\n\nPlease note: Wedding cakes need to be ordered at least 3 months in advance. We can rarely accommodate wedding cake orders within a shorter time frame, especially if your wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.\n\nPrices are shown when you choose a size.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 90,
+      "deliveryOnly": true,
+      "images": [
+        "2020_08_IMG_20200201_104106-3-1-scaled.webp",
+        "2020_08_IMG_20210426_122038-1-1-scaled.webp",
+        "2020_08_IMG_20210327_120111-2-1.webp",
+        "2020_08_IMG_20200218_080724_598.webp"
+      ],
+      "priceCents": 99500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "Single tier (15cm) 16 servings",
+            "Single tier (18cm) 30 servings",
+            "Two tier (13cm, 18cm) 40 servings",
+            "Two tier (15cm, 20cm) 60 servings",
+            "Two tier (18cm, 23cm) 80 servings",
+            "Three tier (13cm, 18cm, 23cm) 100 servings",
+            "Three tier (15cm, 20cm, 25cm) 120 servings"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Single tier (15cm) 16 servings"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "Single tier (18cm) 30 servings"
+          },
+          "priceCents": 145000
+        },
+        {
+          "options": {
+            "Size": "Two tier (13cm, 18cm) 40 servings"
+          },
+          "priceCents": 199500
+        },
+        {
+          "options": {
+            "Size": "Two tier (15cm, 20cm) 60 servings"
+          },
+          "priceCents": 243000
+        },
+        {
+          "options": {
+            "Size": "Two tier (18cm, 23cm) 80 servings"
+          },
+          "priceCents": 325000
+        },
+        {
+          "options": {
+            "Size": "Three tier (13cm, 18cm, 23cm) 100 servings"
+          },
+          "priceCents": 365000
+        },
+        {
+          "options": {
+            "Size": "Three tier (15cm, 20cm, 25cm) 120 servings"
+          },
+          "priceCents": 419500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add flowers"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        }
+      ]
+    },
+    {
+      "title": "Bare",
+      "slug": "bare",
+      "status": "active",
+      "description": "Bare is a semi-naked iced, blank canvas cake, perfect for you to add fresh flowers, macarons or whatever your heart desires. Decorations, as pictured, are not included in size prices.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2022_01_IMG_20220617_102519.webp",
+        "2020_08_IMG_20200924_094346-3-1.webp",
+        "2020_09_Z1B0515.webp"
+      ],
+      "priceCents": 67500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "13cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "18cm Single Tier Cake (tall height) 30 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 36 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 48 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "13cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 67500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 81500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 121500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 30 portions"
+          },
+          "priceCents": 145000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 36 portions"
+          },
+          "priceCents": 169000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 48 portions"
+          },
+          "priceCents": 216000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add flowers"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        }
+      ]
+    },
+    {
+      "title": "Cakesicles",
+      "slug": "cakesicles",
+      "status": "active",
+      "description": "Cakesicles are cake pops in the shape of a mini popsicle. Our cakesicles are only available in chocolate mud cake flavour, dipped in white chocolate. We give a discount for bulk orders. Get in touch: [info@melindaskitchen.co.za](mailto:info@melindaskitchen.co.za)\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Cakesicles", "Corporate Gifts", "Edible Gifts", "Favours"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2020_09_IMG_20220729_131639-scaled.webp",
+        "2020_09_IMG_20230818_144118-2-scaled.webp",
+        "2020_09_IMG_20240524_101126-scaled.webp",
+        "2020_09_IMG_20240315_125050-1-scaled.webp",
+        "2020_09_IMG_20230612_093031-1.webp",
+        "2020_09_IMG_20240306_105556-scaled.webp",
+        "2020_09_IMG_20220729_132250-3.webp",
+        "2020_09_IMG_20210903_110848-2-scaled.webp",
+        "2020_09_IMG_20201202_100319-2-scaled.webp"
+      ],
+      "priceCents": 45600,
+      "options": [
+        {
+          "name": "Quantity",
+          "values": [
+            "12 cakesicles",
+            "18 cakesicles",
+            "24 cakesicles",
+            "30 cakesicles",
+            "36 cakesicles",
+            "42 cakesicles",
+            "48 cakesicles"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Quantity": "12 cakesicles"
+          },
+          "priceCents": 45600
+        },
+        {
+          "options": {
+            "Quantity": "18 cakesicles"
+          },
+          "priceCents": 68400
+        },
+        {
+          "options": {
+            "Quantity": "24 cakesicles"
+          },
+          "priceCents": 91200
+        },
+        {
+          "options": {
+            "Quantity": "30 cakesicles"
+          },
+          "priceCents": 114000
+        },
+        {
+          "options": {
+            "Quantity": "36 cakesicles"
+          },
+          "priceCents": 136800
+        },
+        {
+          "options": {
+            "Quantity": "42 cakesicles"
+          },
+          "priceCents": 159600
+        },
+        {
+          "options": {
+            "Quantity": "48 cakesicles"
+          },
+          "priceCents": 182400
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour of cakesicle (Cakesicles)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour of drizzle"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour finish (Cakesicles)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Decoration (Cakesicles)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Cakesicles)"
+        }
+      ]
+    },
+    {
+      "title": "Cupcakes",
+      "slug": "cupcakes",
+      "status": "active",
+      "description": "A classic cup-sized cake with accompanying frosting. We give a discount for bulk orders. Get in touch: [info@melindaskitchen.co.za](mailto:info@melindaskitchen.co.za)\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Corporate Gifts", "Cupcakes", "Edible Gifts", "Favours"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2020_09_IMG_20240322_133134-scaled.webp",
+        "2020_09_IMG_20240224_090505-scaled.webp",
+        "2020_09_IMG_20220826_141648.webp",
+        "2020_09_Z1B0076.webp"
+      ],
+      "priceCents": 40800,
+      "options": [
+        {
+          "name": "Quantity",
+          "values": [
+            "12 cupcakes",
+            "18 cupcakes",
+            "24 cupcakes",
+            "30 cupcakes",
+            "36 cupcakes",
+            "42 cupcakes",
+            "48 cupcakes"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Quantity": "12 cupcakes"
+          },
+          "priceCents": 40800
+        },
+        {
+          "options": {
+            "Quantity": "18 cupcakes"
+          },
+          "priceCents": 61200
+        },
+        {
+          "options": {
+            "Quantity": "24 cupcakes"
+          },
+          "priceCents": 81600
+        },
+        {
+          "options": {
+            "Quantity": "30 cupcakes"
+          },
+          "priceCents": 102000
+        },
+        {
+          "options": {
+            "Quantity": "36 cupcakes"
+          },
+          "priceCents": 122400
+        },
+        {
+          "options": {
+            "Quantity": "42 cupcakes"
+          },
+          "priceCents": 142800
+        },
+        {
+          "options": {
+            "Quantity": "48 cupcakes"
+          },
+          "priceCents": 163200
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Cupcakes and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Cupcakes and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing style"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        },
+        {
+          "required": true,
+          "limits": {
+            "*": 3
+          },
+          "set": "Decoration (Cupcakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Cupcakes)"
+        }
+      ]
+    },
+    {
+      "title": "Plain-Jane",
+      "slug": "plain-jane",
+      "status": "active",
+      "description": "Plain-Jane can be ordered for when “you just need a cake”. Finished off with rough edge icing and sprinkles, this ‘less is more’ girl is still a stunner.\n\nPrices are shown when you choose a size. Our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2020_08_IMG_20211125_085301-2.webp"],
+      "priceCents": 67500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "18cm Single Tier Cake (tall height) 32 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 67500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 87500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 109000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 32 portions"
+          },
+          "priceCents": 139000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Plain-Jane)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Plain-Jane and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Sprinkles colour"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        }
+      ]
+    },
+    {
+      "title": "Themed / Logo Cupcakes",
+      "slug": "themed-logo-cupcakes",
+      "status": "active",
+      "description": "A classic cup-sized cake with accompanying frosting and edible printed logo or picture. We give a discount for bulk orders. Get in touch: [info@melindaskitchen.co.za](mailto:info@melindaskitchen.co.za)",
+      "categories": ["Corporate Gifts", "Cupcakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2025_08_IMG_20220803_142814-scaled.webp",
+        "2026_10_WhatsApp-Image-2026-10-21-at-10.27.26.webp"
+      ],
+      "priceCents": 50400,
+      "options": [
+        {
+          "name": "Quantity",
+          "values": [
+            "12 cupcakes",
+            "18 cupcakes",
+            "24 cupcakes",
+            "30 cupcakes",
+            "36 cupcakes",
+            "42 cupcakes",
+            "48 cupcakes"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Quantity": "12 cupcakes"
+          },
+          "priceCents": 50400
+        },
+        {
+          "options": {
+            "Quantity": "18 cupcakes"
+          },
+          "priceCents": 75600
+        },
+        {
+          "options": {
+            "Quantity": "24 cupcakes"
+          },
+          "priceCents": 100800
+        },
+        {
+          "options": {
+            "Quantity": "30 cupcakes"
+          },
+          "priceCents": 126000
+        },
+        {
+          "options": {
+            "Quantity": "36 cupcakes"
+          },
+          "priceCents": 151200
+        },
+        {
+          "options": {
+            "Quantity": "42 cupcakes"
+          },
+          "priceCents": 176400
+        },
+        {
+          "options": {
+            "Quantity": "48 cupcakes"
+          },
+          "priceCents": 201600
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Cupcakes and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Cupcakes and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Which theme or logo would you like?"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Themed / Logo Cupcakes)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Preferred theme picture or logo to be used for edible prints (optional)"
+        }
+      ]
+    },
+    {
+      "title": "Macaron Sample Box",
+      "slug": "macaron-sample-box",
+      "status": "active",
+      "description": "Our macaron sample box consists of 24 macarons in 8 flavours.\n\nSample boxes can be ordered to collect from our studio in Faerie Glen, Pretoria, or delivered (at an additional charge) for you to taste on your own time. We’re a studio-based bakery, therefore we don’t host tastings.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Macarons", "Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2026_10_WhatsApp-Image-2026-10-14-at-11.23.14.webp",
+        "2026_10_WhatsApp-Image-2026-10-14-at-11.23.141.webp",
+        "2026_10_WhatsApp-Image-2026-10-14-at-11.23.13.webp"
+      ],
+      "priceCents": 54000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["Standard box: eight flavours"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Standard box: eight flavours"
+          },
+          "priceCents": 54000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {
+            "*": 8
+          },
+          "set": "Choose flavours (Macaron Sample Box)"
+        }
+      ]
+    },
+    {
+      "title": "Jardin",
+      "slug": "jardin",
+      "status": "active",
+      "description": "Jardin is a hand-piped and carved buttercream garden.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_08_IMG_20220827_084225-1-scaled.webp"],
+      "priceCents": 89500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 42 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 89500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 104500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 124000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 184000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 42 portions"
+          },
+          "priceCents": 235000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          },
+          "priceCents": 295000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour to cover cake"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour scheme for buttercream flowers, petals and leaves"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Sprinkle accents (Jardin)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Eden",
+      "slug": "eden",
+      "status": "active",
+      "description": "Eden is a hand-piped and hand-painted floral buttercream cake.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2023_09_IMG_20230715_075822-1.webp",
+        "2023_09_IMG_20230715_075909-1-scaled.webp",
+        "2023_09_IMG_20230930_064419.webp",
+        "2023_09_IMG_20230930_064458.webp"
+      ],
+      "priceCents": 89500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 42 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 89500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 104500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 124000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 184000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 42 portions"
+          },
+          "priceCents": 235000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          },
+          "priceCents": 295000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour to cover cake"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour scheme for buttercream flowers, petals and leaves"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Name or word on front of cake, and its colour"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Buttercup",
+      "slug": "buttercup",
+      "status": "active",
+      "description": "Buttercup will add fantasy to your party with her scattered buttercream flowers and petals.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2020_08_IMG_20211204_071819-1.webp",
+        "2020_08_IMG_20230805_091038_1-3-scaled.webp",
+        "2020_08_IMG_20230910_085912-2.webp",
+        "2020_08_IMG_20211204_071737.webp",
+        "2020_08_IMG_20220708_130101-1.webp"
+      ],
+      "priceCents": 84500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 42 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 84500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 119000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 179000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 42 portions"
+          },
+          "priceCents": 235000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          },
+          "priceCents": 295000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Base icing colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Buttercream flowers, petals and leaves"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour scheme for buttercream flowers, petals and leaves"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Sprinkle accents (Buttercup)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Two-Tone",
+      "slug": "two-tone",
+      "status": "active",
+      "description": "Two-Tone can be used as an elegant celebration cake and it is also perfect for a gender reveal cake.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_01_IMG_20220115_091628-3.webp", "2022_01_IMG_20220819_122229-1-scaled.webp"],
+      "priceCents": 94500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 42 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 94500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 109500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 129000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 189000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 42 portions"
+          },
+          "priceCents": 245000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          },
+          "priceCents": 295000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Top half colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Bottom half colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Macarons colour"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Pearl Symphony",
+      "slug": "pearl-symphony",
+      "status": "active",
+      "description": "Pearl Symphony is iced with smooth buttercream and decorated with cascading pearls in various sizes. Available in single-tier, two-tier and three-tier options.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\n**All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.**",
+      "categories": ["Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 90,
+      "deliveryOnly": true,
+      "images": ["2026_06_file_00000000306871f491067bc1d277498c.webp"],
+      "priceCents": 125000,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "Single tier (15cm) 16 servings",
+            "Single tier (18cm) 30 servings",
+            "Two tier (13cm, 18cm) 40 servings",
+            "Two tier (15cm, 20cm) 60 servings",
+            "Two tier (18cm, 23cm) 80 servings",
+            "Three tier (13cm, 18cm, 23cm) 100 servings",
+            "Three tier (15cm, 20cm, 25cm) 120 servings"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Single tier (15cm) 16 servings"
+          },
+          "priceCents": 125000
+        },
+        {
+          "options": {
+            "Size": "Single tier (18cm) 30 servings"
+          },
+          "priceCents": 165000
+        },
+        {
+          "options": {
+            "Size": "Two tier (13cm, 18cm) 40 servings"
+          },
+          "priceCents": 279000
+        },
+        {
+          "options": {
+            "Size": "Two tier (15cm, 20cm) 60 servings"
+          },
+          "priceCents": 339000
+        },
+        {
+          "options": {
+            "Size": "Two tier (18cm, 23cm) 80 servings"
+          },
+          "priceCents": 445000
+        },
+        {
+          "options": {
+            "Size": "Three tier (13cm, 18cm, 23cm) 100 servings"
+          },
+          "priceCents": 579000
+        },
+        {
+          "options": {
+            "Size": "Three tier (15cm, 20cm, 25cm) 120 servings"
+          },
+          "priceCents": 669000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Pearl Symphony)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Plain-Jane and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Pearl Symphony and 1 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Horizontal Elegance Wedding Cake and 3 more)"
+        }
+      ]
+    },
+    {
+      "title": "Themed Cakesicles",
+      "slug": "themed-cakesicles",
+      "status": "active",
+      "description": "Cakesicles are cake pops in the shape of a mini popsicle. Our cakesicles are only available in chocolate mud cake flavour, dipped in delicious Belgian white chocolate and decorated to theme.\n\nPlease note: We require at least 4 days lead time (if we aren’t already fully booked). Orders close on a Tuesday at 16h00 for the week. Please WhatsApp/call if you want to order with shorter notice.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Cakesicles", "Edible Gifts", "Favours"],
+      "minQuantity": 12,
+      "leadTimeDays": 4,
+      "deliveryOnly": false,
+      "images": [
+        "2025_09_IMG_20210118_155607-1-scaled.webp",
+        "2025_09_IMG_20250912_125412-scaled.webp",
+        "2025_09_IMG_20250911_083906-scaled.webp",
+        "2025_09_IMG_20210626_092658-1-scaled.webp",
+        "2025_09_IMG_20201203_091753-1-scaled.webp",
+        "2020_09_IMG_20211119_140124-scaled.webp",
+        "2020_09_IMG_20211015_112538-scaled.webp",
+        "2020_09_IMG_20221119_100732.webp"
+      ],
+      "priceCents": 4000,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour of cakesicle (Themed Cakesicles)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Secondary colours to be used"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Theme"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Themed Cakesicles)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon (Themed Cakesicles and 1 more)"
+        }
+      ]
+    },
+    {
+      "title": "Celebration Bundle",
+      "slug": "celebration-bundle",
+      "status": "active",
+      "description": "We’ve made it easy for you to put together the perfect sweet spread for your next celebration!\n\nOur Celebration Bundle consists of a cake, cupcakes, cookies, cakesicles and meringue pops, all decorated to match your theme or colour scheme.\n\nChoose a 12, 18 or 24 portion bundle. A 12 portion bundle serves about 24 guests, an 18 portion bundle serves about 36 guests and a 24 portion bundle serves about 48 guests.\n\nPlease note: Orders close on a Friday for the following week. Please WhatsApp/call if you want to order with shorter notice. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2025_09_IMG_20250726_091241-scaled.webp", "2025_09_IMG_20250726_091244-scaled.webp"],
+      "priceCents": 259000,
+      "options": [
+        {
+          "name": "Bundle Size",
+          "values": [
+            "15cm, 12 Portion Cake with 12 of each Sweet Treat",
+            "15cm, 18 Portion Cake with 18 of each Sweet Treat",
+            "18cm, 24 Portion Cake with 24 of each Sweet Treat"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Bundle Size": "15cm, 12 Portion Cake with 12 of each Sweet Treat"
+          },
+          "priceCents": 259000
+        },
+        {
+          "options": {
+            "Bundle Size": "15cm, 18 Portion Cake with 18 of each Sweet Treat"
+          },
+          "priceCents": 359000
+        },
+        {
+          "options": {
+            "Bundle Size": "18cm, 24 Portion Cake with 24 of each Sweet Treat"
+          },
+          "priceCents": 459000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Cake flavour (Celebration Bundle)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Primary colour to be used"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Accompanying colours to be used"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Theme"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Pearl Symphony and 1 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        }
+      ]
+    },
+    {
+      "title": "Café Cake",
+      "slug": "cafe-cake",
+      "status": "active",
+      "description": "Our Café Cakes are perfect for any occasion when you don’t need a cake with all the bells & whistles. These cakes have the same delicious taste as our standard designs without the frills. Please get in touch with us for prices on weekly orders for coffee shops.\n\nPlease note: We require at least 6 days lead time (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.\n\nPrices are shown when you choose a size. Our Café Cakes are 18cm wide and made up of three cake layers, standing 12cm tall. Serves 12 to 16.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 6,
+      "deliveryOnly": false,
+      "images": [
+        "2024_06_IMG_20240531_111929-1.webp",
+        "2024_06_IMG_20240531_112054-1-scaled.webp",
+        "2024_06_IMG_20240531_112031-scaled.webp"
+      ],
+      "priceCents": 65000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["18cm Single Tier Cake (medium height) 12 - 18 portions"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 12 - 18 portions"
+          },
+          "priceCents": 65000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Café Cake)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Café Cake and 4 more)"
+        }
+      ]
+    },
+    {
+      "title": "Sweetheart",
+      "slug": "sweetheart",
+      "status": "active",
+      "description": "Sweetheart is a heart-shaped buttercream cake with piped buttercream borders.\n\nPlease note: We require at least 6 days lead time (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.\n\nPrices are shown when you choose a size. Our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 6,
+      "deliveryOnly": false,
+      "images": ["2023_11_IMG_20230929_094505_1-1-scaled.webp", "2023_11_IMG_20230929_094509-1-scaled.webp"],
+      "priceCents": 119500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "20cm Single Tier Cake (medium height) 20 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 119500
+        },
+        {
+          "options": {
+            "Size": "20cm Single Tier Cake (medium height) 20 portions"
+          },
+          "priceCents": 147500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Sweetheart)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Buttercream colour to cover cake"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour for buttercream borders"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Text / message on top of cake"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Text / message colour"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add sprinkles on buttercream border"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Café Cake and 4 more)"
+        }
+      ]
+    },
+    {
+      "title": "Takeaway Cake",
+      "slug": "takeaway-cake",
+      "status": "active",
+      "description": "Our Takeaway Cakes are 10cm wide, packaged in an eco-friendly burger box and serve 1 to 2 people, making them the perfect gift or spoil-yourself treat!\n\n- **Cake care:** Once received, store in the fridge and bring to room temperature before serving. Serve your cake within 24 hours after receiving. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.\n\nCreate your own design from the options below",
+      "categories": ["Corporate Gifts", "Edible Gifts", "Favours", "Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2022_08_IMG_20220426_082029_1-1-scaled.webp",
+        "2022_08_IMG_20220212_090927-scaled.webp",
+        "2022_08_IMG_20230404_135012-scaled.webp",
+        "2022_08_IMG_20220426_082044-2-scaled.webp",
+        "2022_08_IMG_20240224_085734.webp",
+        "2022_08_IMG_20240517_105358-scaled.webp",
+        "2022_08_IMG_20240530_144751-scaled.webp"
+      ],
+      "priceCents": 26500,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Takeaway Cake)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Takeaway Cake)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {
+            "*": 3
+          },
+          "set": "Design elements"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Decorations"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Customise your cake"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Marble",
+      "slug": "marble",
+      "status": "active",
+      "description": "Prices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_02_IMG_20220222_085220.webp", "2022_02_IMG_20220702_080404-scaled.webp"],
+      "priceCents": 63500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (tall height) 24 portions",
+            "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions",
+            "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 63500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 84500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 24 portions"
+          },
+          "priceCents": 139500
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions"
+          },
+          "priceCents": 218500
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          },
+          "priceCents": 299500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Base buttercream colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Accent (marble) buttercream colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Marble and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        }
+      ]
+    },
+    {
+      "title": "Macaron Stack",
+      "slug": "macaron-stack",
+      "status": "active",
+      "description": "A real party pleaser: macarons displayed on a clear PVC stand as a great alternative to cake.\n\nPrices include stand hire, stand to be returned to our studio.\n\nPlease note: all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Allergy warning: macarons are made with almond flour.",
+      "categories": ["Macarons"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2021_11_IMG_20211029_131620-1.webp",
+        "2021_11_IMG_20260514_094001-scaled.webp",
+        "2021_11_IMG_20260427_101244-scaled.webp",
+        "2021_11_IMG_20240427_130751.webp"
+      ],
+      "priceCents": 115000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["48 piece stack", "72 piece stack", "96 piece stack", "144 piece stack"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "48 piece stack"
+          },
+          "priceCents": 115000
+        },
+        {
+          "options": {
+            "Size": "72 piece stack"
+          },
+          "priceCents": 165000
+        },
+        {
+          "options": {
+            "Size": "96 piece stack"
+          },
+          "priceCents": 219000
+        },
+        {
+          "options": {
+            "Size": "144 piece stack"
+          },
+          "priceCents": 329000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {
+            "*": 2
+          },
+          "set": "Flavour (Macaron Stack and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour (Macaron Stack)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Macaron Stack and 1 more)"
+        }
+      ]
+    },
+    {
+      "title": "Macaron Tower",
+      "slug": "macaron-tower",
+      "status": "active",
+      "description": "A real party pleaser: macarons displayed on a Perspex stand as a great alternative to cake.\n\nOur Perspex stand can accommodate a 15cm cake on top. Prices include stand hire.\n\nA top tier cake can be ordered via our online shop or upload a file below and we’ll send you a quote for a custom designed cake.\n\nPlease note: all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Allergy warning: macarons are made with almond flour.",
+      "categories": ["Macarons", "Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2021_11_IMG_20211113_094433-5.webp",
+        "2021_11_IMG_20210501_080328-4.webp",
+        "2021_11_IMG_20221105_113303-2.webp",
+        "2021_11_IMG_20230812_104822.webp",
+        "2021_11_IMG_20230923_115826.webp"
+      ],
+      "priceCents": 264000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["120 piece tower", "150 piece tower"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "120 piece tower"
+          },
+          "priceCents": 264000
+        },
+        {
+          "options": {
+            "Size": "150 piece tower"
+          },
+          "priceCents": 329000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {
+            "*": 4
+          },
+          "set": "Flavour (Macaron Stack and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour (Macaron Tower)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Macaron Stack and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packing preference"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a 15cm cake to place on top of the tower"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Cake flavour (Macaron Tower)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Macaron Tower)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Geo Chocolate Hearts",
+      "slug": "geo-chocolate-hearts",
+      "status": "active",
+      "description": "An oversized, geometric chocolate heart truffle, filled with a filling of your choice and decorated to suit your theme or colour scheme. Made with Belgian chocolate and filled with Belgian chocolate ganache. These hearts are ideal for corporate gifts, party treats or wedding thank-you gifts.\n\nPlease note: all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Favours"],
+      "minQuantity": 12,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2021_11_IMG_20210806_113245-2-scaled.webp"],
+      "priceCents": 4000,
+      "options": [
+        {
+          "name": "Filling flavour",
+          "values": [
+            "Lemon ganache",
+            "Dark chocolate & salted caramel",
+            "Nutella",
+            "Rose Turkish delight",
+            "Coffee ganache"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Filling flavour": "Lemon ganache"
+          },
+          "priceCents": 4000
+        },
+        {
+          "options": {
+            "Filling flavour": "Dark chocolate & salted caramel"
+          },
+          "priceCents": 4000
+        },
+        {
+          "options": {
+            "Filling flavour": "Nutella"
+          },
+          "priceCents": 4000
+        },
+        {
+          "options": {
+            "Filling flavour": "Rose Turkish delight"
+          },
+          "priceCents": 4000
+        },
+        {
+          "options": {
+            "Filling flavour": "Coffee ganache"
+          },
+          "priceCents": 4000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour (Geo Chocolate Hearts)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour finish (Geo Chocolate Hearts)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If “marble” was selected, please specify two colours for us to use to create a marble look"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Sprinkle colour"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If “other” was selected, please specify"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Geo Chocolate Hearts)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon (Themed Cakesicles and 1 more)"
+        }
+      ]
+    },
+    {
+      "title": "Macarons",
+      "slug": "macarons",
+      "status": "active",
+      "description": "Macarons are a meringue and almond flour confectionery. The shells are sandwiched together with a flavoured filling of your choice.\n\nAvailable in batches of 24 macarons, one colour and one flavour per 24 macarons.\n\nPlease note: all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Allergy warning: macarons contain almond flour.",
+      "categories": ["Macarons"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2021_05_Z1B0872-scaled.webp", "2021_05_IMG_20220318_141655-1.webp"],
+      "priceCents": 52800,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Macarons)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour (Macarons)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        }
+      ]
+    },
+    {
+      "title": "Macaron Gift Boxes",
+      "slug": "macaron-gift-boxes",
+      "status": "active",
+      "description": "2 Macarons in a clear plastic box with ribbon.\n\nOur macaron gift boxes are designed to match your theme or colour scheme so that you can give your guests an edible gift that matches your décor. Colours can be customised and details such as metallic paint splatter or hand-painted floral motifs can be added to each macaron.",
+      "categories": ["Macarons"],
+      "minQuantity": 12,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2020_09_2020-07-28-08.38.49-1.webp"],
+      "priceCents": 6500,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Choose flavour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Macaron colour or colours"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour of ribbon"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a sticker (logo, monogram, “thank you”)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a gift tag (logo, monogram, “thank you”)"
+        }
+      ]
+    },
+    {
+      "title": "Cookie Favours",
+      "slug": "cookie-favours",
+      "status": "active",
+      "description": "A classic vanilla cookie, covered with fondant and decorated to suit your colour scheme. These cookies are ideal party favours or wedding thank you gifts.\n\nPlease note: all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Favours"],
+      "minQuantity": 12,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2020_08_IMG_20200816_134619-2-scaled.webp"],
+      "priceCents": 3000,
+      "options": [],
+      "variants": [],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Shape"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Icing colour (Cookie Favours)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Decoration colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Message"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Packaging (Cookie Favours)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon (Cookie Favours)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Special requests"
+        }
+      ]
+    },
+    {
+      "title": "Cocoa",
+      "slug": "cocoa",
+      "status": "active",
+      "description": "Richly topped with chocolate ganache, chocolate candy and metallic leaf accents. This one will definitely curb a sweet craving.\n\nPlease note: We require at least 6 days lead time (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 6,
+      "deliveryOnly": false,
+      "images": [
+        "2020_08_IMG_20220108_082239-2-scaled.webp",
+        "2020_08_IMG_20220108_082305-scaled.webp",
+        "2020_08_IMG_20220603_132331-1-scaled.webp"
+      ],
+      "priceCents": 63500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (tall height) 24 portions",
+            "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions",
+            "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 63500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 84500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 24 portions"
+          },
+          "priceCents": 139500
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions"
+          },
+          "priceCents": 218500
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          },
+          "priceCents": 299500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Cocoa)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Cocoa and 2 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Marble and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Café Cake and 4 more)"
+        }
+      ]
+    },
+    {
+      "title": "Ombre",
+      "slug": "ombre",
+      "status": "active",
+      "description": "Ombre is the perfect blank canvas for you to play around with by adding a drip or fresh flowers or macarons or whatever your heart desires to make a unique creation.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2020_08_IMG_20220128_114119-1-1.webp",
+        "2020_08_IMG_20220128_133500-scaled.webp",
+        "2020_08_IMG_20210311_151527-1.webp",
+        "2020_08_IMG_20210305_121054-4.webp",
+        "2020_08_IMG_20220730_091846-scaled.webp"
+      ],
+      "priceCents": 84500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (medium height) 24 portions",
+            "13cm and 18cm Two Tier Cake (medium height) 42 portions",
+            "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 84500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 119000
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (medium height) 24 portions"
+          },
+          "priceCents": 179000
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (medium height) 42 portions"
+          },
+          "priceCents": 235000
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (medium height) 56 portions"
+          },
+          "priceCents": 295000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (standard cakes)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Ombre colour"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add fresh flowers (Ombre)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Cocoa and 2 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Plain-Jane and 5 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Party Animal",
+      "slug": "party-animal",
+      "status": "active",
+      "description": "These animals are ready to party! From unicorn to hedgehog, we can do it all! Let us know which party animal you would like to join your celebration.\n\nPlease note: We require at least 6 days lead time (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 6,
+      "deliveryOnly": false,
+      "images": [
+        "2020_08_IMG_20201017_084041-2.webp",
+        "2020_08_IMG_20220422_134517-1-scaled.webp",
+        "2020_08_IMG_20220820_073856-1-scaled.webp",
+        "2020_08_IMG_20211127_113335.webp"
+      ],
+      "priceCents": 61500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (tall height) 24 portions",
+            "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions",
+            "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 61500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 82000
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 96500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 24 portions"
+          },
+          "priceCents": 135500
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions"
+          },
+          "priceCents": 211500
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          },
+          "priceCents": 284500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Party Animal and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Which animal would you like?"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "If other animal, please specify"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour palette"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour application (Cakesicles and 16 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Marble and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Café Cake and 4 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Buttercream Dreams",
+      "slug": "buttercream-dreams",
+      "status": "active",
+      "description": "Adorned with macarons, meringues and icing swirls. This cake reminds us of a party and is the perfect addition to any occasion!\n\nPlease note: We require at least 6 days lead time (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.\n\nPrices are shown when you choose a size. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Speciality Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": 6,
+      "deliveryOnly": false,
+      "images": [
+        "2020_08_Z1B0030.webp",
+        "2020_08_IMG_20210508_094311-2.webp",
+        "2020_08_IMG_20210508_094414-1-scaled.webp",
+        "2020_08_IMG_20211203_115733-scaled.webp",
+        "2020_08_IMG_20211203_115730-scaled.webp"
+      ],
+      "priceCents": 63500,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "12cm Single Tier Cake (medium height) 6 portions",
+            "15cm Single Tier Cake (medium height) 12 portions",
+            "15cm Single Tier Cake (tall height) 16 portions",
+            "18cm Single Tier Cake (tall height) 24 portions",
+            "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions",
+            "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "12cm Single Tier Cake (medium height) 6 portions"
+          },
+          "priceCents": 63500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (medium height) 12 portions"
+          },
+          "priceCents": 84500
+        },
+        {
+          "options": {
+            "Size": "15cm Single Tier Cake (tall height) 16 portions"
+          },
+          "priceCents": 99500
+        },
+        {
+          "options": {
+            "Size": "18cm Single Tier Cake (tall height) 24 portions"
+          },
+          "priceCents": 139500
+        },
+        {
+          "options": {
+            "Size": "13cm and 18cm Two Tier Cake (tall height) 34 - 48 portions"
+          },
+          "priceCents": 218500
+        },
+        {
+          "options": {
+            "Size": "15cm and 20cm Two Tier Cake (tall height) 46 - 64 portions"
+          },
+          "priceCents": 299500
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {},
+          "set": "Flavour (Party Animal and 1 more)"
+        },
+        {
+          "required": true,
+          "limits": {},
+          "set": "Colour palette for icing and decorations. Also specify application, for example dark, bright, pastel or dusty"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add fresh flowers (Buttercream Dreams)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please specify colour scheme if flowers are added"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add metallic leaf accents"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add macarons (Cocoa and 2 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Add a laser-cut cake topper (Marble and 3 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Description on cake topper (Bare and 11 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Any other requests (Café Cake and 4 more)"
+        },
+        {
+          "required": false,
+          "limits": {},
+          "set": "Please upload pictures or examples"
+        }
+      ]
+    },
+    {
+      "title": "Cake Sample Box",
+      "slug": "cake-sample-boxes",
+      "status": "active",
+      "description": "Our cake sample boxes are available to bridal couples to make choosing their dream wedding cake a tasty experience!\n\nSample boxes can be ordered to collect from our studio in Faerie Glen, Pretoria, or delivered (at an additional charge) for you to taste on your own time. We’re a studio-based bakery, therefore we don’t host tastings.\n\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.",
+      "categories": ["Wedding Cakes"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2020_08_IMG_20220311_130243_1-4-scaled.webp"],
+      "priceCents": 42000,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["Standard box: four flavours", "Deluxe box: six flavours"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Standard box: four flavours"
+          },
+          "priceCents": 42000
+        },
+        {
+          "options": {
+            "Size": "Deluxe box: six flavours"
+          },
+          "priceCents": 47000
+        }
+      ],
+      "optionSets": [
+        {
+          "required": true,
+          "limits": {
+            "Standard box: four flavours": 4,
+            "Deluxe box: six flavours": 6
+          },
+          "set": "Choose flavours (Cake Sample Box)"
+        }
+      ]
+    },
+    {
+      "title": "Christmas Cakesicle and Macaron Gift Box",
+      "slug": "christmas-cakesicle-and-macaron-gift-box",
+      "status": "draft",
+      "description": "A stocking stuffer gift box that contains chocolate mud cake cakesicles & Nutella macarons and coffee macarons.",
+      "categories": ["Christmas"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2021_11_IMG_20211117_090258-1-scaled.webp"],
+      "priceCents": 7900,
+      "options": [
+        {
+          "name": "Size",
+          "values": ["Single cakesicle & two macarons", "Two cakesicles & four macarons"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Size": "Single cakesicle & two macarons"
+          },
+          "priceCents": 7900
+        },
+        {
+          "options": {
+            "Size": "Two cakesicles & four macarons"
+          },
+          "priceCents": 14500
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Valentine's Day Picnic Box",
+      "slug": "valentines-day-picnic-box",
+      "status": "draft",
+      "description": "Have a romantic backyard or living room picnic with your Valentine! Each box serves two:\n\nStandard option\n\n- Artisan cheese & charcuterie platter\n- Lemon artichoke dip, crackers, pickles and preserves\n- Sundried tomato and basil pesto mini savoury tartlets\n- Bobotie-spiced beef slider with chutney, turmeric mayo and lettuce\n- Two chocolate mud-cake cakesicles\n- Four salted caramel macarons\n\nOR\n\nVegetarian option\n\n- Artisan cheese & vegetable crudité platter\n- Lemon artichoke dip, crackers, pickles and preserves\n- Sundried tomato and basil pesto mini quiche tartlets\n- Homemade pea and mint slider with onion marmalade and brie\n- Two chocolate mud-cake cakesicles\n- Four salted caramel macarons\n- **Please note:** Valentine’s Day orders will close on 9 Feb 2022. Please give us a call if you would like to place an order after cut off.\n- **Care instructions:** Keep cool, but do not refrigerate. Enjoy within 48 hours of receiving. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.\n- **Delivery can be requested on the checkout page.** This will be quoted extra.",
+      "categories": ["Valentine's Day"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_02_png_20220202_131400_0000.webp"],
+      "priceCents": 78000,
+      "options": [
+        {
+          "name": "Choose An Option",
+          "values": ["Standard option", "Vegetarian option"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Choose An Option": "Standard option"
+          },
+          "priceCents": 78000
+        },
+        {
+          "options": {
+            "Choose An Option": "Vegetarian option"
+          },
+          "priceCents": 78000
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Mother's Day Cake & Flowers",
+      "slug": "mothers-day-cake-flowers",
+      "status": "draft",
+      "description": "Spoil mom with a cake that is perfect to share or have all by herself!\n\n- **Please note:** Mother's Day orders will close on 7 May 2026, 16h00. Please give us a call if you would like to place an order after cut off. Collection or delivery: 9 May 2026.\n- **Cake care:** Once received, store in the fridge and bring to room temperature before serving. Serve your cake within 24 hours of receiving. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.\n- **Delivery can be requested on the checkout page.** This will be quoted extra.",
+      "categories": ["Mother's Day"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_01_IMG_20220426_082044-scaled.webp", "2022_01_IMG_20220426_082029_1-scaled.webp"],
+      "priceCents": 0,
+      "options": [
+        {
+          "name": "Choose A Flavour",
+          "values": [
+            "Vanilla cake filled with vanilla buttercream",
+            "Chocolate cake filled with coffee buttercream",
+            "Chocolate cake filled with chocolate buttercream"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Choose A Flavour": "Vanilla cake filled with vanilla buttercream"
+          },
+          "priceCents": 0
+        },
+        {
+          "options": {
+            "Choose A Flavour": "Chocolate cake filled with coffee buttercream"
+          },
+          "priceCents": 0
+        },
+        {
+          "options": {
+            "Choose A Flavour": "Chocolate cake filled with chocolate buttercream"
+          },
+          "priceCents": 0
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Mother's Day Macarons",
+      "slug": "mothers-day-macarons",
+      "status": "draft",
+      "description": "A box of six beautifully hand-painted macarons (contains almond flour).\n\n- **Please note:** Mother’s Day orders will close on 4 May 2022, 16h00. Please give us a call if you would like to place an order after cut off. Collection or delivery: 7 May 2022.\n- **Care instructions:** Keep refrigerated. Enjoy within 48 hours of receiving. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.\n- **Delivery can be requested on the checkout page.** This will be quoted extra.",
+      "categories": ["Mother's Day"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": ["2022_01_IMG_20220426_082149-2.webp"],
+      "priceCents": 12000,
+      "options": [
+        {
+          "name": "Choose An Option",
+          "values": ["Box of 6 macarons"]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Choose An Option": "Box of 6 macarons"
+          },
+          "priceCents": 12000
+        }
+      ],
+      "optionSets": []
+    },
+    {
+      "title": "Build Your Own Gingerbread House",
+      "slug": "build-your-own-gingerbread-house",
+      "status": "draft",
+      "description": "A fun holiday activity box with all the tools and ingredients you need to build your own Gingerbread House.\n\nThe kit comes complete with:\n\n- Gingerbread house panels and roof\n- Icing premix\n- Piping bag\n- Candy and decorations\n- Cake board to build your house on\n- Instruction leaflet",
+      "categories": ["Christmas"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2022_01_WhatsApp-Image-2024-11-20-at-17.22.48_3299acfc-scaled.webp",
+        "2022_01_WhatsApp-Image-2024-11-20-at-17.22.48_68e77b85-scaled.webp"
+      ],
+      "priceCents": 24500,
+      "options": [],
+      "variants": [],
+      "optionSets": []
+    },
+    {
+      "title": "Mother's Day Mini Cake & Flowers",
+      "slug": "mothers-day-mini-cake-flowers",
+      "status": "draft",
+      "description": "Spoil mom with a mini cake and flowers, the perfect combo! 13cm cake, serves up to 4 people.",
+      "categories": ["Mother's Day"],
+      "minQuantity": 1,
+      "leadTimeDays": null,
+      "deliveryOnly": false,
+      "images": [
+        "2026_05_WhatsApp-Image-2026-05-05-at-7.05.40-PM.webp",
+        "2026_05_WhatsApp-Image-2026-05-05-at-7.05.40-PM-1.webp"
+      ],
+      "priceCents": 39900,
+      "options": [
+        {
+          "name": "Cake Flavour",
+          "values": [
+            "Vanilla cake filled with vanilla buttercream",
+            "Chocolate cake filled with coffee buttercream",
+            "Chocolate cake filled with chocolate buttercream"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "options": {
+            "Cake Flavour": "Vanilla cake filled with vanilla buttercream"
+          },
+          "priceCents": 39900
+        },
+        {
+          "options": {
+            "Cake Flavour": "Chocolate cake filled with coffee buttercream"
+          },
+          "priceCents": 39900
+        },
+        {
+          "options": {
+            "Cake Flavour": "Chocolate cake filled with chocolate buttercream"
+          },
+          "priceCents": 39900
+        }
+      ],
+      "optionSets": []
+    }
+  ]
+}

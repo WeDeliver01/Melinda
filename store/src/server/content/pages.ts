@@ -9,16 +9,30 @@ import { type Actor, audit } from "@/server/audit";
 import { viaCache } from "@/server/cache";
 import { slugify } from "@/server/catalog/slug";
 import { UserError } from "@/server/errors";
-import { DEFAULT_PAGES, STARTER_ACTOR } from "./defaults";
+import { DEFAULT_PAGES, type PhotoLookup, STARTER_ACTOR } from "./defaults";
 
 const T = schema;
 const MAX_VERSIONS = 30;
-const RESERVED = new Set(["admin", "api", "account", "auth", "cart", "checkout", "orders", "preview"]);
+const RESERVED = new Set([
+  "admin",
+  "api",
+  "account",
+  "auth",
+  "cart",
+  "checkout",
+  "enquiry",
+  "orders",
+  "preview",
+]);
 
 export type Page = typeof schema.pages.$inferSelect;
 
-/** Create any missing starter page. Home starts as a draft; policy pages start published so checkout links work. */
-export async function ensureDefaultPages(db: DbOrTx) {
+/**
+ * Create any missing starter page. The home page starts as a draft and policy pages start published
+ * so checkout links work. Other pages are only created with `all`, by the first import, so a page
+ * Melinda deletes does not come back. `all` also publishes everything it creates.
+ */
+export async function ensureDefaultPages(db: DbOrTx, opts: { all?: boolean; photo?: PhotoLookup } = {}) {
   const existing = await db
     .select({ slug: T.pages.slug })
     .from(T.pages)
@@ -30,8 +44,9 @@ export async function ensureDefaultPages(db: DbOrTx) {
     );
   for (const p of DEFAULT_PAGES) {
     if (existing.some((e) => e.slug === p.slug)) continue;
-    const sections = p.sections() as Section[];
-    const publish = p.kind === "policy";
+    if (p.kind === "landing" && !opts.all) continue;
+    const sections = p.sections(opts.photo) as Section[];
+    const publish = opts.all || p.kind === "policy";
     const [row] = await db
       .insert(T.pages)
       .values({
@@ -310,7 +325,8 @@ export function pageVersions(db: DbOrTx, pageId: string) {
 export const draftDiffers = (p: { draft: unknown; published: unknown }) =>
   canonical(p.draft) !== canonical(p.published);
 
-export const pagePath = (p: { kind: string; slug: string }) => (p.kind === "home" ? "/" : `/pages/${p.slug}`);
+export const pagePath = (p: { kind: string; slug: string }) =>
+  p.kind === "home" ? "/" : p.slug === "shop" ? "/shop" : `/pages/${p.slug}`;
 
 export function publishedPageBySlug(db: DbOrTx, slug: string) {
   return viaCache(db, `pages:slug:${slug}`, ["pages"], 60_000, () => loadPublishedPage(db, slug));

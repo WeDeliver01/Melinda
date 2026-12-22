@@ -3,8 +3,8 @@ import { and, asc, eq, inArray, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { type DbOrTx, schema } from "@/db/client";
 import type { CartSelections, OrderSelection } from "@/db/schema/commerce";
-import { availableQuantity, stockMessage } from "@/server/catalog/pricing";
 import { optionSetsFor } from "@/server/catalog/option-sets";
+import { availableQuantity, stockMessage } from "@/server/catalog/pricing";
 import { lineKey, MAX_FILES, resolveSelections } from "@/server/catalog/selections";
 import { UserError } from "@/server/errors";
 import { getSetting } from "@/server/settings/service";
@@ -136,8 +136,7 @@ export async function addToCart(db: DbOrTx, cartId: string, raw: AddToCartInput)
   const label = v.title === "Default" ? p.title : `${p.title} (${v.title})`;
   assertStock(v, (await unitsInCart(db, cartId, v.id)) + input.quantity, label);
 
-  if (existing)
-    await db.update(T.cartLines).set({ quantity: newQty }).where(eq(T.cartLines.id, existing.id));
+  if (existing) await db.update(T.cartLines).set({ quantity: newQty }).where(eq(T.cartLines.id, existing.id));
   else
     await db
       .insert(T.cartLines)

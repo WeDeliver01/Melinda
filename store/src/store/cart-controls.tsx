@@ -7,7 +7,17 @@ import { idleStore, type StoreState } from "./action-state";
 import { useBag } from "./bag-context";
 import { applyCouponAction, updateLineAction } from "./cart-actions";
 
-export function LineQuantity({ lineId, quantity, min, max }: { lineId: string; quantity: number; min: number; max: number }) {
+export function LineQuantity({
+  lineId,
+  quantity,
+  min,
+  max,
+}: {
+  lineId: string;
+  quantity: number;
+  min: number;
+  max: number;
+}) {
   const bag = useBag();
   // The number changes as soon as a button is pressed. Prices and totals stay as the server last
   // confirmed them until it has recalculated the bag; a refused change falls back on its own.

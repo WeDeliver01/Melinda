@@ -1,4 +1,4 @@
-import { count, desc, eq, inArray } from "drizzle-orm";
+import { count, desc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionForm } from "@/admin/action-form";
@@ -7,7 +7,6 @@ import { Stars } from "@/store/reviews-section";
 import { buttonClass } from "@/ui/button";
 import { Textarea } from "@/ui/form";
 import { formatDateTime } from "@/ui/format";
-import { mediaSrc } from "@/ui/media";
 import { Badge, Card, EmptyState, PageHeader } from "@/ui/surface";
 import { deleteReviewAction, moderateAction, replyAction } from "./actions";
 
@@ -43,8 +42,6 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
       .limit(100),
     db.select({ status: T.reviews.status, n: count() }).from(T.reviews).groupBy(T.reviews.status),
   ]);
-  const ids = rows.flatMap((x) => x.r.photoMediaIds);
-  const media = ids.length ? await db.select().from(T.media).where(inArray(T.media.id, ids)) : [];
   return (
     <>
       <PageHeader
@@ -86,21 +83,18 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
                   </div>
                   {r.title ? <p className="font-medium">{r.title}</p> : null}
                   <p className="text-sm whitespace-pre-line text-ink-soft">{r.body}</p>
-                  {r.photoMediaIds.length ? (
+                  {r.photoIds.length ? (
                     <div className="flex gap-2">
-                      {r.photoMediaIds.map((id) => {
-                        const m = media.find((x) => x.id === id);
-                        return m ? (
-                          <a key={id} href={mediaSrc(m, 1280)} target="_blank" rel="noreferrer">
-                            {/* biome-ignore lint/performance/noImgElement: thumbnail */}
-                            <img
-                              src={mediaSrc(m, 320)}
-                              alt=""
-                              className="h-20 w-16 rounded-[var(--radius-sm)] object-cover"
-                            />
-                          </a>
-                        ) : null;
-                      })}
+                      {r.photoIds.map((photo) => (
+                        <a key={photo} href={`/admin/uploads/${photo}`} target="_blank" rel="noreferrer">
+                          {/* biome-ignore lint/performance/noImgElement: private photo, admin only */}
+                          <img
+                            src={`/admin/uploads/${photo}`}
+                            alt=""
+                            className="h-20 w-16 rounded-[var(--radius-sm)] object-cover"
+                          />
+                        </a>
+                      ))}
                     </div>
                   ) : null}
                   <p className="text-[12px] text-muted">

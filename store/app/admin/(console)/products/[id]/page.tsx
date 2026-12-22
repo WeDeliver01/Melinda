@@ -34,16 +34,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
   const [p] = await db.select().from(schema.products).where(eq(schema.products.id, id));
   if (!p) notFound();
   const T = schema;
-  const [
-    options,
-    variants,
-    images,
-    breaks,
-    sets,
-    setLinks,
-    collections,
-    inCollections,
-  ] = await Promise.all([
+  const [options, variants, images, breaks, sets, setLinks, collections, inCollections] = await Promise.all([
     db
       .select()
       .from(T.productOptions)
@@ -287,17 +278,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
             submitLabel="Save prices"
             className="pb-6 [&>div:last-child]:px-6"
           >
-            <DataTable
-              head={[
-                "Size",
-                "SKU",
-                "Price (R)",
-                "Was (R)",
-                "Stock",
-                "Alert at",
-                "On",
-              ]}
-            >
+            <DataTable head={["Size", "SKU", "Price (R)", "Was (R)", "Stock", "Alert at", "On"]}>
               {variants.map((v) => (
                 <tr key={v.id} className={v.active ? undefined : "opacity-50"}>
                   <Td className="whitespace-nowrap font-medium">

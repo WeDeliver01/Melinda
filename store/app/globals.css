@@ -1,13 +1,15 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/300-italic.css";
+@import "@fontsource/cormorant-garamond/400.css";
 @import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/500-italic.css";
 
 /*
- * Born Again Collective design tokens.
- * White base, ink black, gold accents. Gold #B8975A is 2.8:1 on white, so it is for fills,
- * rules and icons; gold text on white uses gold-deep (4.8:1). Gold on ink is 6.8:1.
+ * Melinda's Kitchen design tokens. The admin uses the neutral values here. The storefront
+ * (.store, below) uses values measured on the original site: see docs/reference/tokens.css.
  */
 @theme {
   --color-ink: #111111;
@@ -16,21 +18,24 @@
   --color-line: #e5e5ea;
   --color-mist: #f5f5f7;
   --color-paper: #ffffff;
-  --color-gold: #b8975a;
-  --color-gold-deep: #8c6d32;
-  --color-gold-tint: #f6f1e7;
+  --color-gold: #b69778;
+  --color-gold-deep: #86684a;
+  /* Gold headings. Large, decorative text in the measured brand colour. */
+  --color-gold-text: var(--color-gold);
+  --color-gold-tint: #f7f2ec;
   --color-success: #1f7a4d;
   --color-warning: #8a5a00;
   --color-danger: #b42318;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: addington-cf, "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-ui: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --radius-button: 9999px;
+  --radius-button: 8px;
 
   --shadow-soft: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px rgb(17 17 17 / 0.06);
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -78,5 +83,83 @@
   select,
   textarea {
     font-size: 16px;
+  }
+}
+
+/*
+ * The storefront. Sizes, spacing and colours are measured, not estimated.
+ * Addington CF is not licensed here, so Cormorant Garamond stands in. Its lowercase is much
+ * smaller at the same size, and font-size-adjust brings it back to Addington's apparent size
+ * without changing the measured sizes.
+ */
+.store {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: 0.4px;
+  font-size-adjust: 0.46;
+}
+
+/* Small interface text and form fields stay in a sans serif, as on the original. */
+.store .ui,
+.store input,
+.store select,
+.store textarea,
+.store label,
+.store table {
+  font-family: var(--font-ui);
+  font-size-adjust: none;
+  letter-spacing: 0.02em;
+}
+
+@utility store-wrap {
+  width: 1100px;
+  max-width: 90%;
+  margin-inline: auto;
+}
+
+/* h1: 24px gold italic, tracking 0.1em. */
+@utility heading-page {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.75;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-text);
+}
+
+/* h2: 18px uppercase, tracking 0.2em. */
+@utility heading-section {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* h3: 14px Montserrat uppercase, tracking 0.2em. */
+@utility heading-small {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size-adjust: none;
+}
+
+/* The 10px white picture frame she uses on photography. */
+@utility photo-frame {
+  border: 10px solid var(--color-paper);
+}
+
+@utility scroll-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

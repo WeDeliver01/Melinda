@@ -25,7 +25,10 @@ export interface LineNotice {
 
 /** The notice a bag needs: that of its slowest item. */
 export function leadDaysFor(lines: LineNotice[], defaultDays: number): number {
-  return lines.reduce((max, l) => Math.max(max, l.leadTimeDays ?? defaultDays), lines.length ? 0 : defaultDays);
+  return lines.reduce(
+    (max, l) => Math.max(max, l.leadTimeDays ?? defaultDays),
+    lines.length ? 0 : defaultDays,
+  );
 }
 
 /** Days that already hold as many orders as the bakery takes. */

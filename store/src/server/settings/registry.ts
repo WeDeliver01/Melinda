@@ -321,16 +321,15 @@ export const settingDefinitions = {
               message: `${what} is ${ratio}:1. It needs at least ${min}:1 to be readable.`,
             });
         };
-        check("ink", contrastRatio(v.ink, "#ffffff"), 7, "Text on white");
+        check("ink", contrastRatio(v.ink, "#ffffff"), 4.5, "Text on white");
         check("goldDeep", contrastRatio(v.goldDeep, "#ffffff"), 4.5, "Accent text on white");
-        check("gold", contrastRatio(v.gold, v.ink), 4.5, "Accent on the text colour");
       }),
     default: {
-      gold: "#b8975a",
-      goldDeep: "#8c6d32",
-      ink: "#111111",
-      corners: "soft",
-      buttons: "pill",
+      gold: "#b69778",
+      goldDeep: "#86684a",
+      ink: "#636363",
+      corners: "sharp",
+      buttons: "square",
       headingFont: "serif",
     },
   },
@@ -341,10 +340,10 @@ export const settingDefinitions = {
       "Your logo in the header and the icon shown in browser tabs. Without a logo the store name is shown.",
     schema: z.object({
       logoMediaId: z.union([z.uuid(), z.literal("")]),
-      logoHeight: z.number().int().min(16).max(64),
+      logoHeight: z.number().int().min(16).max(200),
       faviconMediaId: z.union([z.uuid(), z.literal("")]),
     }),
-    default: { logoMediaId: "", logoHeight: 28, faviconMediaId: "" },
+    default: { logoMediaId: "", logoHeight: 200, faviconMediaId: "" },
   },
 } as const;
 

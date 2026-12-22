@@ -55,7 +55,8 @@ export function SignInForm({ next, error }: { next: string; error?: string }) {
       ) : (
         <form action={verify} className="space-y-4" noValidate>
           <p className="text-[15px] text-ink-soft">
-            We sent a sign-in link to <span className="text-ink">{email}</span>. Open it, or enter the code from the email.
+            We sent a sign-in link to <span className="text-ink">{email}</span>. Open it, or enter the code
+            from the email.
           </p>
           <label className="block">
             <span className="mb-1.5 block text-[13px] text-ink-soft">Code</span>

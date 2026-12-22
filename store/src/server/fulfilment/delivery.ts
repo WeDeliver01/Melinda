@@ -102,7 +102,8 @@ export async function getDeliveryChoices(
         unpriced: !beyond,
       });
       if (noRoute)
-        message = "We could not find that address on the map. Check it, or carry on and we will confirm the fee.";
+        message =
+          "We could not find that address on the map. Check it, or carry on and we will confirm the fee.";
     } else {
       message =
         tenths !== undefined

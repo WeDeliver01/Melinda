@@ -1,13 +1,32 @@
 import { Search, User } from "lucide-react";
 import type { ReactNode } from "react";
 import { FastLink } from "@/ui/fast-link";
-import { BagLink } from "./bag-context";
+import { BagLink, BagText } from "./bag-context";
+import { MobileMenu } from "./mobile-menu";
 
 export interface NavLink {
   href: string;
   label: string;
 }
 
+const icon = "flex h-10 w-10 items-center justify-center hover:text-gold-deep";
+
+function NavItems({ links }: { links: NavLink[] }) {
+  return links.map((l) => (
+    <li key={`${l.href}${l.label}`}>
+      <FastLink
+        href={l.href}
+        className="block px-2 py-3 text-[16px] tracking-[3px] whitespace-nowrap text-[#686868] lowercase italic transition hover:text-gold-deep"
+      >
+        {/* "FAQ" keeps its capitals, as on the original. */}
+        {l.label === l.label.toUpperCase() ? <span className="uppercase">{l.label}</span> : l.label}
+        {l.href === "/cart" ? <BagText /> : null}
+      </FastLink>
+    </li>
+  ));
+}
+
+/** One centred line with the logo in the middle of the links, as on the original site. */
 export function StoreHeader({
   name,
   links,
@@ -19,76 +38,71 @@ export function StoreHeader({
   announcement?: ReactNode;
   logo?: { src: string; height: number; width: number } | null;
 }) {
+  const half = Math.ceil(links.length / 2);
+  const mark = (height: number) =>
+    logo ? (
+      // biome-ignore lint/performance/noImgElement: served pre-sized from /media
+      <img
+        src={logo.src}
+        alt={name}
+        height={logo.height}
+        width={logo.width}
+        style={{ height: Math.min(height, logo.height), width: "auto" }}
+      />
+    ) : (
+      <span className="heading-page whitespace-nowrap">{name}</span>
+    );
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-xl">
+    <>
       {announcement}
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-8">
-        <details className="group relative shrink-0 lg:hidden">
-          <summary
-            className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-mist"
-            aria-label="Menu"
-          >
-            <span className="block h-px w-5 bg-ink shadow-[0_6px_0_var(--color-ink),0_-6px_0_var(--color-ink)]" />
-          </summary>
-          <nav className="absolute top-12 left-0 w-64 rounded-[var(--radius-lg)] border border-line bg-paper p-3 shadow-lg">
-            {links.map((l) => (
-              <FastLink
-                key={`${l.href}${l.label}`}
-                href={l.href}
-                className="block rounded-[var(--radius-sm)] px-3 py-2.5 text-[15px] hover:bg-mist"
-              >
-                {l.label}
-              </FastLink>
-            ))}
-          </nav>
-        </details>
-        <FastLink
-          href="/"
-          className="min-w-0 flex-1 text-center text-[12px] leading-tight font-semibold tracking-[0.14em] uppercase sm:text-[14px] sm:tracking-[0.18em] lg:flex-none lg:text-left lg:whitespace-nowrap"
-        >
-          {logo ? (
-            // biome-ignore lint/performance/noImgElement: served pre-sized from /media
-            <img
-              src={logo.src}
-              alt={name}
-              height={logo.height}
-              width={logo.width}
-              className="mx-auto lg:mx-0"
-              style={{ height: logo.height, width: "auto", maxWidth: "100%", objectFit: "contain" }}
-            />
-          ) : (
-            name
-          )}
-        </FastLink>
-        <nav className="hidden flex-1 items-center justify-center gap-8 lg:flex" aria-label="Main">
-          {links.map((l) => (
-            <FastLink
-              key={`${l.href}${l.label}`}
-              href={l.href}
-              className="text-[14px] text-ink-soft transition hover:text-ink"
+      <header className="sticky top-0 z-40 bg-paper lg:relative">
+        <div className="flex items-center justify-between px-3 py-2 lg:hidden">
+          <MobileMenu>
+            <nav
+              className="absolute inset-x-0 top-full border-y border-line bg-paper py-4 text-center shadow-lg"
+              aria-label="Main"
             >
-              {l.label}
-            </FastLink>
-          ))}
-        </nav>
-        <div className="ml-auto flex shrink-0 items-center lg:ml-0 lg:gap-1">
-          <FastLink
-            href="/search"
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-mist"
-            aria-label="Search"
-          >
-            <Search size={19} strokeWidth={1.6} />
-          </FastLink>
-          <FastLink
-            href="/account"
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-mist"
-            aria-label="Account"
-          >
-            <User size={19} strokeWidth={1.6} />
-          </FastLink>
+              <ul>
+                <NavItems
+                  links={[
+                    ...links,
+                    { href: "/search", label: "Search" },
+                    { href: "/account", label: "Your account" },
+                  ]}
+                />
+              </ul>
+            </nav>
+          </MobileMenu>
+          <FastLink href="/">{mark(72)}</FastLink>
           <BagLink />
         </div>
-      </div>
-    </header>
+
+        <div className="hidden lg:block">
+          <div className="absolute top-3 right-4 flex text-ink">
+            <FastLink href="/search" className={icon} aria-label="Search">
+              <Search size={18} strokeWidth={1.4} />
+            </FastLink>
+            <FastLink href="/account" className={icon} aria-label="Your account">
+              <User size={18} strokeWidth={1.4} />
+            </FastLink>
+            <BagLink />
+          </div>
+          <nav
+            className="mx-auto grid max-w-[1240px] grid-cols-[1fr_auto_1fr] items-center px-4 py-[30px]"
+            aria-label="Main"
+          >
+            <ul className="flex justify-end">
+              <NavItems links={links.slice(0, half)} />
+            </ul>
+            <FastLink href="/" className="px-8 xl:px-10">
+              {mark(200)}
+            </FastLink>
+            <ul className="flex justify-start">
+              <NavItems links={links.slice(half)} />
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

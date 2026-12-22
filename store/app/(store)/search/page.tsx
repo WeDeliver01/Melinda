@@ -11,18 +11,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const q = ((await searchParams).q ?? "").trim().slice(0, 80);
   const results = q ? await listProducts(getDb(), { q, limit: 60 }) : [];
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-      <h1 className="font-display text-4xl font-medium sm:text-5xl">Search</h1>
-      <form className="mt-8 mb-12 flex max-w-xl gap-3" action="/search">
+    <div className="store-wrap pt-12">
+      <h1 className="heading-page text-center">Search</h1>
+      <form className="mx-auto mt-6 mb-12 flex max-w-xl gap-3" action="/search">
         <Input
           name="q"
           type="search"
           defaultValue={q}
-          placeholder="Shirts, baptism, gift box"
+          placeholder="Cupcakes, macarons, wedding"
           aria-label="Search the store"
           autoFocus
         />
-        <button type="submit" className={buttonClass()}>
+        <button type="submit" className={buttonClass("brand")}>
           Search
         </button>
       </form>

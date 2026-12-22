@@ -1,0 +1,7198 @@
+[
+ {
+  "id": 2274,
+  "name": "Christmas Takeaway Cake",
+  "slug": "christmas-takeaway-cake",
+  "type": "simple",
+  "price": 235.0,
+  "categories": [
+   "Christmas",
+   "Corporate gifts",
+   "Edible gifts",
+   "Favors"
+  ],
+  "description": "<p>A 10cm cake (serves 2) with Christmas themed buttercream piping and decorations, packaged in a clear PVC box, ideal for gifting.<br />\nWe give discount for bulk orders, get in touch:info@melindaskitchen.co.za</p>\n<p>Last day for collection is 23 December 2026.</p>\n<p>Allergens: dairy, gluten/wheat, eggs.<br />\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261208_093145-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261208_092912-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261208_092909-scaled.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Design",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Christmas tree (green)",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vintage buttercream piping (red)",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2253,
+  "name": "Christmas Cupcakes",
+  "slug": "christmas-cupcakes",
+  "type": "variable",
+  "price": 190.0,
+  "categories": [
+   "Christmas",
+   "Corporate gifts",
+   "Cupcakes",
+   "Edible gifts"
+  ],
+  "description": "<p>A classic cup-sized cake with Christmas themed buttercream piping and decorations, packaged in a clear PVC box, ideal for gifting.<br />\nWe give discount for bulk orders, get in touch:info@melindaskitchen.co.za</p>\n<p>Last day for collection is 23 December 2026.</p>\n<p>Allergens: dairy, gluten/wheat, eggs.<br />\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_143245-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_143043-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Quantity",
+    "values": [
+     "4",
+     "6",
+     "12"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Quantity": "4"
+    },
+    "price": 190,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_143245-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "6"
+    },
+    "price": 270,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_143245-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "12"
+    },
+    "price": 530,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_143245-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & vanilla buttercream",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake, Biscoff center & vanilla buttercream",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake, Nutella center & vanilla buttercream",
+      "price": "20",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2249,
+  "name": "Christmas Milk Tart",
+  "slug": "christmas-milk-tart",
+  "type": "variable",
+  "price": 80.0,
+  "categories": [
+   "Christmas",
+   "Desserts"
+  ],
+  "description": "<p>Traditional South African milk tart, decorated to compliment your Christmas table.</p>\n<p>Last day for collection is 23 December 2026</p>\n<p>Allergens: dairy, gluten/wheat, eggs.<br />\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.<br />\nDecorations may vary depending on availability.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_134134-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_134205-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "18cm, minimum of 6 portions"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "18cm, minimum of 6 portions"
+    },
+    "price": 80,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_134134-scaled.jpg"
+   }
+  ],
+  "addons": []
+ },
+ {
+  "id": 2240,
+  "name": "Christmas Cheesecake",
+  "slug": "christmas-cheesecake",
+  "type": "variable",
+  "price": 690.0,
+  "categories": [
+   "Christmas",
+   "Desserts"
+  ],
+  "description": "<p>We&#8217;re taking care of your Christmas dessert this year with a 20cm baked cheesecake, topped with strawberry preserve and decorated with fresh cherries and festive accents. </p>\n<p>Last day for collection is 23 December 2026.</p>\n<p>Allergens: dairy, gluten/wheat, eggs.<br />\nAll our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.<br />\n*fruit may vary depending on availability.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_141427-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_141259-1-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "20cm, minimum of 8 portions"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "20cm, minimum of 8 portions"
+    },
+    "price": 690,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/12/IMG_20261128_141427-scaled.jpg"
+   }
+  ],
+  "addons": []
+ },
+ {
+  "id": 2224,
+  "name": "Horizontal Elegance Wedding Cake",
+  "slug": "horizontal-elegance-wedding-cake",
+  "type": "variable",
+  "price": 1135.0,
+  "categories": [
+   "Wedding Cakes"
+  ],
+  "description": "<p>Our Horizontal Elegance wedding cake is sold as a blank canvas without any decoration or flowers. You can add decorations from the options below to customize the cake to suit your wedding. If you would like a custom design, please fill out our wedding cake enquiry form.</p>\n<p>Please note: Wedding Cakes need to be ordered at least 3 months in advance. We can rarely accommodate Wedding Cake orders within a smaller time frame, especially if you wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.</p>\n<p>Prices are displayed in the size tab.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG-20230507-WA0000.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Single tier (15cm) 16 servings R1135",
+     "Single tier (18cm) 30 servings R1695",
+     "Two tier (13cm, 18cm) 40 servings R2345",
+     "Two tier (15cm, 20cm) 60 servings R3130",
+     "Two tier (18cm, 23cm) 80 servings R3655",
+     "Three tier (13cm, 18cm, 23cm) 100 servings R4365",
+     "Three tier (15cm, 20cm, 25cm) 120 servings R4735"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Single tier (15cm) 16 servings R1135"
+    },
+    "price": 1135,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Single tier (18cm) 30 servings R1695"
+    },
+    "price": 1695,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (13cm, 18cm) 40 servings R2345"
+    },
+    "price": 2345,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (15cm, 20cm) 60 servings R3130"
+    },
+    "price": 3130,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (18cm, 23cm) 80 servings R3655"
+    },
+    "price": 3655,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (13cm, 18cm, 23cm) 100 servings R4365"
+    },
+    "price": 4365,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (15cm, 20cm, 25cm) 120 servings R4735"
+    },
+    "price": 4735,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220402_085544-3.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Add flowers",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Please specify colour scheme if flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Engraved clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Mr & Mrs”",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 2209,
+  "name": "Simplistic Wedding Cake",
+  "slug": "simplistic-wedding-cake-2",
+  "type": "variable",
+  "price": 1195.0,
+  "categories": [
+   "Wedding Cakes"
+  ],
+  "description": "<p>We’ve made it easy for you to order a plain, hassle-free cake for your wedding. Our simplistic wedding cake is sold as a blank canvas without any decoration or flowers. You can add decorations from the options below to customize the cake to suit your wedding. If you would like a custom design, please fill out our wedding cake enquiry form.</p>\n<p>Please note: Wedding Cakes need to be ordered at least 3 months in advance. We can rarely accommodate Wedding Cake orders within a smaller time frame, especially if you wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.</p>\n<p>Prices are displayed in the size tab.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210618_123230-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210220_120912-4.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201212_161835-2.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Single tier (15cm) 16 servings R1195",
+     "Single tier (18cm) 30 servings R1795",
+     "Two tier (13cm, 18cm) 40 servings R2465",
+     "Two tier (15cm, 20cm) 60 servings R3295",
+     "Two tier (18cm, 23cm) 80 servings R3845",
+     "Three tier (13cm, 18cm, 23cm) 100 servings R4595",
+     "Three tier (15cm, 20cm, 25cm) 120 servings R4985"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Single tier (15cm) 16 servings R1195"
+    },
+    "price": 1195,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Single tier (18cm) 30 servings R1795"
+    },
+    "price": 1795,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (13cm, 18cm) 40 servings R2465"
+    },
+    "price": 2465,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (15cm, 20cm) 60 servings R3295"
+    },
+    "price": 3295,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (18cm, 23cm) 80 servings R3845"
+    },
+    "price": 3845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (13cm, 18cm, 23cm) 100 servings R4595"
+    },
+    "price": 4595,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (15cm, 20cm, 25cm) 120 servings R4985"
+    },
+    "price": 4985,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-09.04.38-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Add flowers",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Please specify colour scheme if flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Engraved clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Mr & Mrs”",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 2194,
+  "name": "Semi-Naked Wedding Cake",
+  "slug": "semi-naked-wedding-cake-2",
+  "type": "variable",
+  "price": 995.0,
+  "categories": [
+   "Wedding Cakes"
+  ],
+  "description": "<p>The ever-so-popular semi-naked cake. Our semi-naked cakes are covered with natural white vanilla buttercream for the perfect finish and is sold as a blank canvas without any decoration or flowers.<br />\nYou can add decorations from the options below to customize the cake to suit your wedding.</p>\n<p>Please note: Wedding cakes need to be ordered at least 3 months in advance. We can rarely accommodate wedding cake orders within a smaller time frame, especially if you wedding is during the summer. Please give us a call if your wedding is less than 3 months away so that we can check our availability.</p>\n<p>Prices are displayed in the size tab</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210426_122038-1-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210327_120111-2-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200218_080724_598.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Single tier (15cm) 16 servings R995",
+     "Single tier (18cm) 30 servings R1450",
+     "Two tier (13cm, 18cm) 40 servings R1995",
+     "Two tier (15cm, 20cm) 60 servings R2430",
+     "Two tier (18cm, 23cm) 80 servings R3250",
+     "Three tier (13cm, 18cm, 23cm) 100 servings R3650",
+     "Three tier (15cm, 20cm, 25cm) 120 servings R4195"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Single tier (15cm) 16 servings R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Single tier (18cm) 30 servings R1450"
+    },
+    "price": 1450,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (13cm, 18cm) 40 servings R1995"
+    },
+    "price": 1995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (15cm, 20cm) 60 servings R2430"
+    },
+    "price": 2430,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Two tier (18cm, 23cm) 80 servings R3250"
+    },
+    "price": 3250,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (13cm, 18cm, 23cm) 100 servings R3650"
+    },
+    "price": 3650,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Three tier (15cm, 20cm, 25cm) 120 servings R4195"
+    },
+    "price": 4195,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200201_104106-3-1-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Add flowers",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Please specify colour scheme if flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Engraved clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Mr & Mrs”",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 2180,
+  "name": "Bare",
+  "slug": "bare-2",
+  "type": "variable",
+  "price": 675.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Bare is a semi-naked iced, blank canvas cake, perfect for you to add fresh flowers, macarons or whatever your heart desires. Decorations, as pictured, are not included in size prices. </p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200924_094346-3-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/Z1B0515.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "13cm Single Tier Cake (medium height) 6 portions R675",
+     "15cm Single Tier Cake (medium height) 12 portions R815",
+     "15cm Single Tier Cake (tall height) 16 portions R995",
+     "18cm Single Tier Cake (medium height) 24 portions R1215",
+     "18cm Single Tier Cake (tall height) 30 portions R1450",
+     "13cm; 18cm Two Tier Cake (medium height) 36 portions R1690",
+     "15cm; 20cm Two Tier Cake (medium height) 48 portions R2160"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "13cm Single Tier Cake (medium height) 6 portions R675"
+    },
+    "price": 675,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R815"
+    },
+    "price": 815,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1215"
+    },
+    "price": 1215,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 30 portions R1450"
+    },
+    "price": 1450,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 36 portions R1690"
+    },
+    "price": 1690,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 48 portions R2160"
+    },
+    "price": 2160,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220617_102519.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Add flowers",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Please specify colour scheme if flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "150",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Engraved clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 2166,
+  "name": "Cakesicles",
+  "slug": "cakesicles-2",
+  "type": "variable",
+  "price": 456.0,
+  "categories": [
+   "Cakesicles",
+   "Corporate gifts",
+   "Edible gifts",
+   "Favors"
+  ],
+  "description": "<p>Cakesicles are cake pops in the shape of a mini popsicle. Our cakesicles are only available in chocolate mud cake flavour, dipped in white chocolate.<br />\nWe give discount for bulk orders, get in touch:info@melindaskitchen.co.za</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20230818_144118-2-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240524_101126-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240315_125050-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20230612_093031-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240306_105556-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_132250-3.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20210903_110848-2-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20201202_100319-2-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Quantity",
+    "values": [
+     "12",
+     "18",
+     "24",
+     "30",
+     "36",
+     "42",
+     "48"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Quantity": "12"
+    },
+    "price": 456,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "18"
+    },
+    "price": 684,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "24"
+    },
+    "price": 912,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "30"
+    },
+    "price": 1140,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "36"
+    },
+    "price": 1368,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "42"
+    },
+    "price": 1596,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "48"
+    },
+    "price": 1824,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220729_131639-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Colour of cakesicle",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour of drizzle",
+    "required": true,
+    "description": "Type “none” if you don’t want drizzle",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour finish",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Solid (one colour)",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Marble",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Decoration",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "None",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pearls",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, products will be packed in one box",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "35",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with colour matching ribbon",
+      "price": "45",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Individually packaged in clear cellophane bag",
+      "price": "10",
+      "price_type": "percentage_based"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2144,
+  "name": "Cupcakes",
+  "slug": "cupcakes-2",
+  "type": "variable",
+  "price": 408.0,
+  "categories": [
+   "Corporate gifts",
+   "Cupcakes",
+   "Edible gifts",
+   "Favors"
+  ],
+  "description": "<p>A classic cup-sized cake with accompanying frosting.<br />\nWe give discount for bulk orders, get in touch:info@melindaskitchen.co.za</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240224_090505-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20220826_141648.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/Z1B0076.jpg"
+  ],
+  "options": [
+   {
+    "name": "Quantity",
+    "values": [
+     "12",
+     "18",
+     "24",
+     "30",
+     "36",
+     "42",
+     "48"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Quantity": "12"
+    },
+    "price": 408,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "18"
+    },
+    "price": 612,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "24"
+    },
+    "price": 816,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "30"
+    },
+    "price": 1020,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "36"
+    },
+    "price": 1224,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "42"
+    },
+    "price": 1428,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "48"
+    },
+    "price": 1632,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20240322_133134-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream (brown)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream (brown)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "(PLEASE NOTE: the colour of chocolate or coffee icing/ganache cannot be altered)",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Icing style",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Ice -cream buttercream swirl",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Assorted (arty) buttercream piping",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Upload a reference / inspiration picture (optional)",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   },
+   {
+    "name": "Decoration",
+    "required": true,
+    "description": "Choose a maximum of three",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "None",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pearls",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel dizzle",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Macarons (contains nuts)",
+      "price": "70",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Ferrero Rocher crumble",
+      "price": "40",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Biscoff drizzle and crumble",
+      "price": "40",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Dark ganache drizzle",
+      "price": "40",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, products will be packed in one box",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "35",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with colour matching ribbon",
+      "price": "45",
+      "price_type": "percentage_based"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2137,
+  "name": "Plain-Jane",
+  "slug": "plain-jane-2",
+  "type": "variable",
+  "price": 675.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Plain-Jane can be ordered for when “you just need a cake”. Finished off with rough edge icing and sprinkles, this ‘less is more’ girl, is still a stunner.</p>\n<p>Prices are displayed in the size tab. Our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R675",
+     "15cm Single Tier Cake (medium height) 12 portions R875",
+     "15cm Single Tier Cake (tall height) 16 portions R995",
+     "18cm Single Tier Cake (medium height) 24 portions R1090",
+     "18cm Single Tier Cake (tall height) 32 portions R1390"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R675"
+    },
+    "price": 675,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R875"
+    },
+    "price": 875,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1090"
+    },
+    "price": 1090,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 32 portions R1390"
+    },
+    "price": 1390,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211125_085301-2.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE chocolate cake & chocolate buttercream (nuts)",
+      "price": "35",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE chocolate cake & salted caramel mousse (nuts)",
+      "price": "40",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE chocolate cake & coffee buttercream (nuts)",
+      "price": "35",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE chocolate cake & Nutella mousse (nuts)",
+      "price": "40",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE vanilla cake & vanilla buttercream (nuts)",
+      "price": "35",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE vanilla cake & salted caramel mousse (nuts)",
+      "price": "40",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN-FREE orange cake & white chocolate mousse (nuts)",
+      "price": "40",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Sprinkles colour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Pearl",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, etc.",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 2117,
+  "name": "Themed / Logo Cupcakes",
+  "slug": "themed-logo-cupcakes",
+  "type": "variable",
+  "price": 504.0,
+  "categories": [
+   "Corporate gifts",
+   "Cupcakes"
+  ],
+  "description": "<p>A classic cup-sized cake with accompanying frosting and edible printed logo or picture.<br />\nWe give discount for bulk orders, get in touch:info@melindaskitchen.co.za</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-10.27.26.jpeg"
+  ],
+  "options": [
+   {
+    "name": "Quantity",
+    "values": [
+     "12",
+     "18",
+     "24",
+     "30",
+     "36",
+     "42",
+     "48"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Quantity": "12"
+    },
+    "price": 504,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "18"
+    },
+    "price": 756,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "24"
+    },
+    "price": 1008,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "30"
+    },
+    "price": 1260,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "36"
+    },
+    "price": 1512,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "42"
+    },
+    "price": 1764,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   },
+   {
+    "options": {
+     "Quantity": "48"
+    },
+    "price": 2016,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/08/IMG_20220803_142814-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream (brown)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream (brown)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "(PLEASE NOTE: the colour of chocolate or coffee icing/ganache cannot be altered)",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Which theme or logo would you like?",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, products will be packed in one box for collection or delivery)",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "30",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with colour matching ribbon",
+      "price": "40",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Preferred theme picture or logo to be used for edible prints (optional)",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 2107,
+  "name": "Macaron Sample Box",
+  "slug": "macaron-sample-box",
+  "type": "variable",
+  "price": 540.0,
+  "categories": [
+   "Macaron",
+   "Wedding Cakes"
+  ],
+  "description": "<p>Our macaron sample box consists of 24 macarons in 8 flavours. </p>\n<p>Sample boxes can be ordered to collect from our studio in Faerie Glen, Pretoria or delivered (at an additional charge) for you to taste on your own time. We’re a studio based bakery, therefore we don’t host tastings. </p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-14-at-11.23.14.jpeg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-14-at-11.23.141.jpeg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-14-at-11.23.13.jpeg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Standard box - eight flavours"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Standard box - eight flavours"
+    },
+    "price": 540,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-14-at-11.23.14.jpeg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Choose flavours",
+    "required": true,
+    "description": "Please choose 8 flavours you’d like to taste:",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Red velvet / cream cheese",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose Turkish delight",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coffee",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Peppermint crisp & caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Nutella",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lotus Biscoff",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2084,
+  "name": "Jardin",
+  "slug": "jardin-2",
+  "type": "variable",
+  "price": 895.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Jardin is a hand-piped and carved buttercream garden.</p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R895",
+     "15cm Single Tier Cake (medium height) 12 portions R1045",
+     "15cm Single Tier Cake (tall height) 16 portions R1240",
+     "18cm Single Tier Cake (medium height) 24 portions R1840",
+     "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350",
+     "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R895"
+    },
+    "price": 895,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R1045"
+    },
+    "price": 1045,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R1240"
+    },
+    "price": 1240,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1840"
+    },
+    "price": 1840,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350"
+    },
+    "price": 2350,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    },
+    "price": 2950,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220827_084225-1-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour to cover cake",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour scheme for buttercream flowers, petals and leaves",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Sprinkle accents",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pearl/white",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, etc.",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 2076,
+  "name": "Eden",
+  "slug": "eden-2",
+  "type": "variable",
+  "price": 895.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Eden is a hand-piped and hand-painted floral buttercream cake.</p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075909-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230930_064419.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230930_064458.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R895",
+     "15cm Single Tier Cake (medium height) 12 portions R1045",
+     "15cm Single Tier Cake (tall height) 16 portions R1240",
+     "18cm Single Tier Cake (medium height) 24 portions R1840",
+     "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350",
+     "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R895"
+    },
+    "price": 895,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R1045"
+    },
+    "price": 1045,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R1240"
+    },
+    "price": 1240,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1840"
+    },
+    "price": 1840,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350"
+    },
+    "price": 2350,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    },
+    "price": 2950,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/09/IMG_20230715_075822-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour to cover cake",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour scheme for buttercream flowers, petals and leaves",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Name or word on front of cake; and colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 2069,
+  "name": "Buttercup",
+  "slug": "buttercup-2",
+  "type": "variable",
+  "price": 845.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Buttercup will add fantasy to your party with her scattered buttercream flowers and petals.</p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20230805_091038_1-3-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20230910_085912-2.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071737.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220708_130101-1.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R845",
+     "15cm Single Tier Cake (medium height) 12 portions R995",
+     "15cm Single Tier Cake (tall height) 16 portions R1190",
+     "18cm Single Tier Cake (medium height) 24 portions R1790",
+     "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350",
+     "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R845"
+    },
+    "price": 845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R1190"
+    },
+    "price": 1190,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1790"
+    },
+    "price": 1790,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350"
+    },
+    "price": 2350,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    },
+    "price": 2950,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211204_071819-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Base icing colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour scheme for buttercream flowers, petals and leaves",
+    "required": true,
+    "description": "",
+    "type": "text",
+    "price": "150",
+    "price_type": "flat_fee"
+   },
+   {
+    "name": "Sprinkle accents",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White / pearl",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 2054,
+  "name": "Two-Tone",
+  "slug": "two-tone-2",
+  "type": "variable",
+  "price": 945.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Two-Tone can be used as an elegant celebration cake and it is also perfect for a gender reveal cake. </p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220819_122229-1-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R945",
+     "15cm Single Tier Cake (medium height) 12 portions R1095",
+     "15cm Single Tier Cake (tall height) 16 portions R1290",
+     "18cm Single Tier Cake (medium height) 24 portions R1890",
+     "13cm; 18cm Two Tier Cake (medium height) 42 portions R2450",
+     "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R945"
+    },
+    "price": 945,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R1095"
+    },
+    "price": 1095,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R1290"
+    },
+    "price": 1290,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1890"
+    },
+    "price": 1890,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 42 portions R2450"
+    },
+    "price": 2450,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    },
+    "price": 2950,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/01/IMG_20220115_091628-3.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Top half colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Bottom half colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Macarons colour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 2022,
+  "name": "Pearl Symphony",
+  "slug": "pearl-symphony",
+  "type": "variable",
+  "price": 1250.0,
+  "categories": [
+   "Wedding Cakes"
+  ],
+  "description": "<p>Pearl Symphony is iced with smooth buttercream and decorated with cascading pearls in various size. Available in single-tier, two-tier and three-tier options. </p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p><strong>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</strong>.,</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Single tier (15cm) 16 servings R1250",
+     "Single tier (18cm) 30 servings R1650",
+     "Two tier (13cm, 18cm) 40 servings R2790",
+     "Two tier (15cm, 20cm) 60 servings R3390",
+     "Two tier (18cm, 23cm) 80 servings R4450",
+     "Three tier (13cm, 18cm, 23cm) 100 servings R5790",
+     "Three tier (15cm, 20cm, 25cm) 120 servings R6690"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Single tier (15cm) 16 servings R1250"
+    },
+    "price": 1250,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Single tier (18cm) 30 servings R1650"
+    },
+    "price": 1650,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Two tier (13cm, 18cm) 40 servings R2790"
+    },
+    "price": 2790,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Two tier (15cm, 20cm) 60 servings R3390"
+    },
+    "price": 3390,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Two tier (18cm, 23cm) 80 servings R4450"
+    },
+    "price": 4450,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Three tier (13cm, 18cm, 23cm) 100 servings R5790"
+    },
+    "price": 5790,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   },
+   {
+    "options": {
+     "Size": "Three tier (15cm, 20cm, 25cm) 120 servings R6690"
+    },
+    "price": 6690,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2026/06/file_00000000306871f491067bc1d277498c.png"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser cut a cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: Surname, “Happily ever after”, Initials, “Mr. & Mrs. etc.",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 1825,
+  "name": "Themed Cakesicles",
+  "slug": "themed-cakesicles",
+  "type": "simple",
+  "price": 40.0,
+  "categories": [
+   "Cakesicles",
+   "Edible gifts",
+   "Favors"
+  ],
+  "description": "<p>Cakesicles are cake pops in the shape of a mini popsicle. Our cakesicles are only available in chocolate mud cake flavour, dipped in delicious Belgian white chocolate and decorated to theme.</p>\n<p>Please note: We require at least 4 days lead time, (if we aren’t already fully booked). Orders close on a Tuesday at 16h00 for the week. Please WhatsApp/call if you want to order with shorter notice.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>\n<p><strong>Minimum of 12 units per order</strong></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20210118_155607-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250912_125412-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250911_083906-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20210626_092658-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20201203_091753-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20211119_140124-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20211015_112538-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/IMG_20221119_100732.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Colour of cakesicle",
+    "required": true,
+    "description": "Also please specify colour application (i.e. dark, bright, pastel, dusty)",
+    "type": "text"
+   },
+   {
+    "name": "Secondary colours to be used",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Theme",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, products will be packed in one box for collection or delivery",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually wrapped in clear cellophane bag",
+      "price": "5",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "12",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with ribbon",
+      "price": "20",
+      "price_type": "quantity_based"
+     }
+    ]
+   },
+   {
+    "name": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon",
+    "required": false,
+    "description": "",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 1809,
+  "name": "Celebration Bundle",
+  "slug": "celebration-bundle",
+  "type": "variable",
+  "price": 2590.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>We&#8217;ve made it easy for you to put together the perfect sweet spread for your next celebration!</p>\n<p>Our Celebration Bundle consists of a cake, cupcakes, cookies, cakesicles and meringue pops, all decorated match your theme or colour scheme.  </p>\n<p>Choose from 12, 18 or 24 portion bundle.<br />\nA 12 portion bundle serves +-24 guests,<br />\nan 18 portion bundle serves +- 36 guests<br />\nand a 24 portion bundle serves +- 48 guests. </p>\n<p>Please note: Orders close on a Friday for the following week. Please WhatsApp/call if you want to order with shorter notice. All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250726_091241-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250726_091244-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Bundle Size",
+    "values": [
+     "15cm, 12 Portion Cake with 12 of each Sweet Treat R2590",
+     "15cm, 18 Portion Cake with 18 of each Sweet Treat R3590",
+     "18cm, 24 Portion Cake with 24 of each Sweet Treat R4590"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Bundle Size": "15cm, 12 Portion Cake with 12 of each Sweet Treat R2590"
+    },
+    "price": 2590,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250726_091241-scaled.jpg"
+   },
+   {
+    "options": {
+     "Bundle Size": "15cm, 18 Portion Cake with 18 of each Sweet Treat R3590"
+    },
+    "price": 3590,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250726_091241-scaled.jpg"
+   },
+   {
+    "options": {
+     "Bundle Size": "18cm, 24 Portion Cake with 24 of each Sweet Treat R4590"
+    },
+    "price": 4590,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2025/09/IMG_20250726_091241-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Cake flavour",
+    "required": true,
+    "description": "Please choose a flavour for the cake. Cupcakes will be vanilla and cakesicles will be chocolate mud cake\n(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "2",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "2",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "2",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "2",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "3",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "3",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "3",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & salted caramel mousse (N)",
+      "price": "12",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Primary colour to be used",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Accompanying colours to be used",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Theme",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Upload reference picture",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   },
+   {
+    "name": "Add a laser cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perpex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 1592,
+  "name": "Café Cake",
+  "slug": "cafe-cake",
+  "type": "variable",
+  "price": 650.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Our Caf</span>é Cakes are perfect for any occasion when you don&#8217;t need a cake with all the bells &amp; whistles. These cakes have the same delicious taste as our standard designs without the frills. Please get in-touch with us for prices on weekly orders for coffee shops.</p>\n<p><span style=\"font-size: 13px\">Please note: We require at least 6 days lead time, (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice. </span></p>\n<p><span style=\"font-size: 13px\">Prices are displayed in the size tab. Our Caf</span>é C<span style=\"font-size: 13px\">akes are 18cm wide and made up of three cake layers, standing 12cm tall. Serves 12 &#8211; 16. </span></p>\n<p><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2024/06/IMG_20240531_111929-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2024/06/IMG_20240531_112054-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2024/06/IMG_20240531_112031-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "18cm Single Tier Cake (medium height) 12 - 18 portions R650"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 12 - 18 portions R650"
+    },
+    "price": 650,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2024/06/IMG_20240531_111929-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream with fresh berries topping",
+      "price": "25",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "25",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "25",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N) with crushed Ferrero Rocher topping",
+      "price": "30",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "35",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+      "price": "150",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "150",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Any requests",
+    "required": false,
+    "description": "",
+    "type": "long_text"
+   }
+  ]
+ },
+ {
+  "id": 1461,
+  "name": "Sweetheart",
+  "slug": "sweetheart",
+  "type": "variable",
+  "price": 1195.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Sweetheart is a heart shaped buttercream cake with piped buttercream borders.</span></p>\n<p><span style=\"font-size: 13px\">Please note: We require at least 6 days lead time, (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice. </span></p>\n<p><span style=\"font-size: 13px\">Prices are displayed in the size tab. Our “medium” cakes are made up of three cake layers.</span></p>\n<p><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/11/IMG_20230929_094505_1-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/11/IMG_20230929_094505_1-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2023/11/IMG_20230929_094509-1-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "15cm Single Tier Cake (medium height) 12 portions R1195",
+     "20cm Single Tier Cake (medium height) 20 portions R1475"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R1195"
+    },
+    "price": 1195,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/11/IMG_20230929_094505_1-1-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "20cm Single Tier Cake (medium height) 20 portions R1475"
+    },
+    "price": 1475,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2023/11/IMG_20230929_094505_1-1-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Orange cake & dark chocolate ganache",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Oreo cake & white chocolate mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+      "price": "22",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & dark chocolate ganache (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & salted caramel mousse (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Buttercream colour to cover cake",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour for buttercream borders",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright/vibrant",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Text / message on top of cake",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Text / message colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add sprinkles on buttercream border",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Colour matching",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pearl",
+      "price": "10",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Any other request",
+    "required": false,
+    "description": "",
+    "type": "long_text"
+   }
+  ]
+ },
+ {
+  "id": 1272,
+  "name": "Takeaway Cake",
+  "slug": "takeaway-cake",
+  "type": "simple",
+  "price": 265.0,
+  "categories": [
+   "Corporate gifts",
+   "Edible gifts",
+   "Favors",
+   "Speciality Cakes"
+  ],
+  "description": "<p>Our Takeaway Cakes are 10cm wide, packaged in an eco-friendly burger box and serves 1-2 people, making it the perfect gift or spoil-yourself treat!</p>\n<ul>\n<li><span style=\"font-size: 13px\"><strong>Cake care: </strong>Once received, store in the fridge and bring to room temperature before serving. Serve your cake within 24 hours after receiving.<b> </b>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></li>\n</ul>\n<p>Create your own design from the options below</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220426_082029_1-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220212_090927-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20230404_135012-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20220426_082044-2-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20240224_085734.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20240517_105358-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/08/IMG_20240530_144751-scaled.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "20",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "Please included different colours for buttercream text of buttercream decorations",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Design elements",
+    "required": true,
+    "description": "Choose a maximum of three, specify colour in “customize” box below",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Buttercream flowers/ petals",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Old school buttercream piping/ border",
+      "price": "20",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Buttercream text (max four words), please specify in box below",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Buttercream heart/ hearts",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Buttercream smiley face",
+      "price": "10",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Line drawing / meme",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Buttercream cherries",
+      "price": "15",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Buttercream blueberries",
+      "price": "15",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Decorations",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rainbow sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pearl sprinkles",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Customize your cake",
+    "required": false,
+    "description": "or give a description of what you would like. Surcharges might apply.",
+    "type": "long_text"
+   },
+   {
+    "name": "Please upload a picture or example (if applicable)",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 1148,
+  "name": "Marble",
+  "slug": "marble",
+  "type": "variable",
+  "price": 635.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220702_080404-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R635",
+     "15cm Single Tier Cake (medium height) 12 portions R845",
+     "15cm Single Tier Cake (tall height) 16 portions R995",
+     "18cm Single Tier Cake (tall height) 24 portions R1395",
+     "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185",
+     "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R635"
+    },
+    "price": 635,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R845"
+    },
+    "price": 845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 24 portions R1395"
+    },
+    "price": 1395,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185"
+    },
+    "price": 2185,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    },
+    "price": 2995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2022/02/IMG_20220222_085220.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Base buttercream colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Accent (marble) buttercream colour",
+    "required": true,
+    "description": "Specify one colour or a maximum of two colours",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Metallic leaf accents",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "None",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black perspex",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF wood",
+      "price": "265",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 986,
+  "name": "Macaron Stack",
+  "slug": "macaron-stack",
+  "type": "variable",
+  "price": 1150.0,
+  "categories": [
+   "Macaron"
+  ],
+  "description": "<p>A real party pleaser &#8211; macarons displayed on a clear PVC stand as great alternative to cake.</p>\n<p>Prices include stand hire, stand to be returned to our studio.</p>\n<p>Please note – all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Allergy warning &#8211; macarons are made with almond flour.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211029_131620-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20260514_094001-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20260427_101244-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20240427_130751.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "48 piece stack",
+     "72 piece stack",
+     "96 piece stack",
+     "144 piece stack"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "48 piece stack"
+    },
+    "price": 1150,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211029_131620-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "72 piece stack"
+    },
+    "price": 1650,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211029_131620-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "96 piece stack"
+    },
+    "price": 2190,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211029_131620-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "144 piece stack"
+    },
+    "price": 3290,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211029_131620-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "Choose a maximum of two flavours",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Turkish delight",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Nutella",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coffee",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour",
+    "required": true,
+    "description": "48 piece: maximum of two colours\n72 piece: maximum of three colours\n96 piece: maximum of three colours\n144 piece: maximum of four colours",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 968,
+  "name": "Macaron Tower",
+  "slug": "macaron-tower",
+  "type": "variable",
+  "price": 2640.0,
+  "categories": [
+   "Macaron",
+   "Wedding Cakes"
+  ],
+  "description": "<p>A real party pleaser &#8211; macarons displayed on a perspex stand as great alternative to cake.</p>\n<p>Our perspex stand can accommodate a 15cm cake on top. Prices include stand hire.</p>\n<p>A top tier cake can be ordered via our online shop or upload a file below and we&#8217;ll send you a quote for a custom designed cake.</p>\n<p>Please note – all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs. Allergy warning &#8211; macarons are made with almond flour.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211113_094433-5.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210501_080328-4.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20221105_113303-2.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20230812_104822.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20230923_115826.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "120 piece tower",
+     "150 piece tower"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "120 piece tower"
+    },
+    "price": 2640,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211113_094433-5.jpg"
+   },
+   {
+    "options": {
+     "Size": "150 piece tower"
+    },
+    "price": 3290,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20211113_094433-5.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "Choose a maximum of four flavours",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Turkish delight",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Nutella",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coffee",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour",
+    "required": true,
+    "description": "Please specify a maximum of four colours",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Packing preference",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Ombre",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Mixed",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a 15cm cake to place on top of the tower",
+    "required": false,
+    "description": "Smooth or rustic iced white buttercream cake. Custom designs will be quoted on per request.",
+    "type": "single",
+    "options": [
+     {
+      "label": "15cm Semi Naked Iced Cake 12 portions",
+      "price": "815",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "15cm Fully Iced Cake 12 portions",
+      "price": "1125",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Cake flavour",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Any other requests",
+    "required": false,
+    "description": "(ie. addtional decorations, quote for top tier cake)",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 954,
+  "name": "Geo Chocolate Hearts",
+  "slug": "geo-chocolate-hearts",
+  "type": "variable",
+  "price": 40.0,
+  "categories": [
+   "Favors"
+  ],
+  "description": "<p>An over-sized geometric shaped chocolate heart truffle, filled with a filling of your choice and decorated to suit your theme or colour scheme. Made with Belgian chocolate and filled with Belgian chocolate ganache. These hearts are ideal for corporate gifts, parties treats or wedding thank-you gifts.</p>\n<p>Please note – all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>\n<p><strong>Minimum order of 12</strong></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Filling flavour",
+    "values": [
+     "Lemon ganache",
+     "Dark chocolate & salted caramel",
+     "Nutella",
+     "Rose Turkish delight",
+     "Coffee ganache"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Filling flavour": "Lemon ganache"
+    },
+    "price": 40,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Filling flavour": "Dark chocolate & salted caramel"
+    },
+    "price": 40,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Filling flavour": "Nutella"
+    },
+    "price": 40,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Filling flavour": "Rose Turkish delight"
+    },
+    "price": 40,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Filling flavour": "Coffee ganache"
+    },
+    "price": 40,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2021/11/IMG_20210806_113245-2-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour finish",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Solid",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Marble",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "If “marble” was selected, please specify two colours for us to use to create a marble look:",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Sprinkle colour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Other",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "If “other” was selected, please specify:",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "If you will be supplying your own sticker or tag to add to the clear bag or box, stickers should be delivered to us.",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, Geo chocolate hearts will be packed in one box for collection or delivery",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually packaged in clear cellophane bags",
+      "price": "2",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "8",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with ribbon",
+      "price": "12",
+      "price_type": "quantity_based"
+     }
+    ]
+   },
+   {
+    "name": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon:",
+    "required": false,
+    "description": "",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "id": 852,
+  "name": "Macarons",
+  "slug": "macarons",
+  "type": "simple",
+  "price": 528.0,
+  "categories": [
+   "Macaron"
+  ],
+  "description": "<p>Macarons are meringue and almond flour based confectionary. The shells are sandwiched together with a flavoured filling of your choice.</p>\n<p>Available in batches of 24 macarons, one colour and one flavour per 24 macarons.</p>\n<p>Please note – all our products are made in a kitchen that uses tree nuts and peanuts, gluten, diary and eggs. Allergy warning: macarons contain almond flour.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/05/Z1B0872-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2021/05/IMG_20220318_141655-1.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "One flavour per batch of 24 macarons.",
+    "type": "single",
+    "options": [
+     {
+      "label": "Red velvet/ cream cheese",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose Turkish delight",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coffee",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Nutella",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Colour",
+    "required": true,
+    "description": "One colour per batch of 24 macarons.",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 214,
+  "name": "Macaron gift boxes",
+  "slug": "macaron-gift-boxes",
+  "type": "simple",
+  "price": 65.0,
+  "categories": [
+   "Macaron"
+  ],
+  "description": "<p>2 Macarons in a clear plastic box with ribbon.</p>\n<p>Our macaron gift boxes are designed to match your theme or colour scheme so that you can give your guests an edible gift that matches your décor. Colours can be customized and detail such as metallic paint splatter or hand-painted floral motives can be added to each macaron.</p>\n<p><strong>Minimum order of  12</strong></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/09/2020-07-28-08.38.49-1.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Choose flavour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Red velvet/cream cheese icing",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Orange",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose Turkish delight",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "White chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark chocolate",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Salted caramel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Nutella",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coffee",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pistachio",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Macaron colour/s",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour of ribbon",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add a sticker (logo, monogram, “thank you”, etc)",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "No",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Yes",
+      "price": "4.50",
+      "price_type": "quantity_based"
+     }
+    ]
+   },
+   {
+    "name": "Add a gift tag (logo, monogram, “thank you”, etc)",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "No",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Yes",
+      "price": "5.50",
+      "price_type": "quantity_based"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 190,
+  "name": "Cookie Favours",
+  "slug": "cookie-favours",
+  "type": "simple",
+  "price": 30.0,
+  "categories": [
+   "Favors"
+  ],
+  "description": "<p>A classic vanilla cookie, covered with fondant and decorated to suit your colour scheme. These cookies are ideal party favours or wedding thank you gifts.</p>\n<p>Please note – all our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>\n<p><strong>Minimum order of 12</strong></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20200816_134619-2-scaled.jpg"
+  ],
+  "options": [],
+  "variations": [],
+  "addons": [
+   {
+    "name": "Shape",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Round",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Hexagon",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Heart",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Square",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Cross",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Monstera leaf",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Curved edges plaque",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Icing colour",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Solid",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Marble",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Decoration colour",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Message",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Dankie",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Thank you",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Printed logo",
+      "price": "8.50",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Custom, please specify in the “special request” box",
+      "price": "8.50",
+      "price_type": "quantity_based"
+     }
+    ]
+   },
+   {
+    "name": "Packaging",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "None, products will be packed in one box for collection or delivery",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Individually wrapped in clear cellophane bag",
+      "price": "2",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box",
+      "price": "12",
+      "price_type": "quantity_based"
+     },
+     {
+      "label": "Individually packaged in clear PVC box with ribbon",
+      "price": "18",
+      "price_type": "quantity_based"
+     }
+    ]
+   },
+   {
+    "name": "If “clear PVC box with ribbon” was selected, please specify colour of ribbon",
+    "required": false,
+    "description": "If you are supplying your own sticker or tag to add to the clear bag or box, it should be delivered to us",
+    "type": "text"
+   },
+   {
+    "name": "Special requests",
+    "required": false,
+    "description": "",
+    "type": "long_text"
+   }
+  ]
+ },
+ {
+  "id": 171,
+  "name": "Cocoa",
+  "slug": "cocoa",
+  "type": "variable",
+  "price": 635.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Richly topped with chocolate ganache, chocolate candy and metallic leaf accents. This one will definitely curb a sweet craving.</span></p>\n<p>Please note: We require at least 6 days lead time, (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice.</p>\n<p>Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</p>\n<p>All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082305-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220603_132331-1-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R635",
+     "15cm Single Tier Cake (medium height) 12 portions R845",
+     "15cm Single Tier Cake (tall height) 16 portions R995",
+     "18cm Single Tier Cake (tall height) 24 portions R1395",
+     "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185",
+     "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R635"
+    },
+    "price": 635,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R845"
+    },
+    "price": 845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 24 portions R1395"
+    },
+    "price": 1395,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185"
+    },
+    "price": 2185,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    },
+    "price": 2995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220108_082239-2-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Orange cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut cake & white chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Oreo cake & white chocolate mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N",
+      "price": "22",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & dark chocolate ganache (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & salted caramel mousse (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "85",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "265",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Any other requests",
+    "required": false,
+    "description": "(ie. high cake tiers, specific flower placement)",
+    "type": "long_text"
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "name": "Ombre",
+  "slug": "ombre",
+  "type": "variable",
+  "price": 845.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Ombre is the perfect blank canvas for you to play around with by adding a drip or fresh flowers or macarons or whatever your heart desires to make a unique creation.</span></p>\n<p><span style=\"font-size: 13px\">Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</span></p>\n<p><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_133500-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210311_151527-1.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210305_121054-4.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220730_091846-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R845",
+     "15cm Single Tier Cake (medium height) 12 portions R995",
+     "15cm Single Tier Cake (tall height) 16 portions R1190",
+     "18cm Single Tier Cake (medium height) 24 portions R1790",
+     "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350",
+     "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R845"
+    },
+    "price": 845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R1190"
+    },
+    "price": 1190,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (medium height) 24 portions R1790"
+    },
+    "price": 1790,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (medium height) 42 portions R2350"
+    },
+    "price": 2350,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (medium height) 56 portions R2950"
+    },
+    "price": 2950,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220128_114119-1-1.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Biscoff",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & white chocolate mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & chocolate buttercream",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (nuts)",
+      "price": "15",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Ombre colour",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add fresh flowers",
+    "required": false,
+    "description": "",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Yes",
+      "price": "450",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Please specify colour scheme if flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "85",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "295",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "295",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "name": "Party Animal",
+  "slug": "party-animal",
+  "type": "variable",
+  "price": 615.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">These animals are ready to party! From unicorn to hedgehog – we can do it all! Let us know which party animal you would like to join your celebration.</span></p>\n<p><span style=\"font-size: 13px\">Please note: We require at least 6 days lead time, (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice. </span></p>\n<p><span style=\"font-size: 13px\">Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</span></p>\n<p><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220422_134517-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220820_073856-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211127_113335.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R615",
+     "15cm Single Tier Cake (medium height) 12 portions R820",
+     "15cm Single Tier Cake (tall height) 16 portions R965",
+     "18cm Single Tier Cake (tall height) 24 portions R1355",
+     "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2115",
+     "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2845"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R615"
+    },
+    "price": 615,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R820"
+    },
+    "price": 820,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R965"
+    },
+    "price": 965,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 24 portions R1355"
+    },
+    "price": 1355,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2115"
+    },
+    "price": 2115,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2845"
+    },
+    "price": 2845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20201017_084041-2.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Orange cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut cake & white chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Oreo cake & white chocolate mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+      "price": "22",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & dark chocolate ganache (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & salted caramel mousse (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Which animal would you like?",
+    "required": true,
+    "description": "",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Unicorn",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Bunny",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Cat",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Llama",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Hedgehog",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Fox",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Raccoon",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Swan",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Other, please specify",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "If other animal, please specify",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour palette",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Colour application",
+    "required": true,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Bright",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dark",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Pastel",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Dusty",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "265",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Any other requests",
+    "required": false,
+    "description": "(ie. high cake tiers, specific flower placement)",
+    "type": "long_text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "name": "Buttercream Dreams",
+  "slug": "buttercream-dreams",
+  "type": "variable",
+  "price": 635.0,
+  "categories": [
+   "Speciality Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Adorned with macarons, meringues and icing swirls. This cake reminds us of a party and is the perfect addition to any occasion!</span></p>\n<p><span style=\"font-size: 13px\">Please note: We require at least 6 days lead time, (if we aren’t already fully booked). Orders close on a Wednesday at 16h00 for the following week. Please WhatsApp/call if you want to order with shorter notice. </span></p>\n<p><span style=\"font-size: 13px\">Prices are displayed in the size tab. Our ‘tall’ cakes are made up of four cake layers and our “medium” cakes are made up of three cake layers.</span></p>\n<p><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210508_094311-2.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20210508_094414-1-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211203_115733-scaled.jpg",
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20211203_115730-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "12cm Single Tier Cake (medium height) 6 portions R635",
+     "15cm Single Tier Cake (medium height) 12 portions R845",
+     "15cm Single Tier Cake (tall height) 16 portions R995",
+     "18cm Single Tier Cake (tall height) 24 portions R1395",
+     "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185",
+     "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "12cm Single Tier Cake (medium height) 6 portions R635"
+    },
+    "price": 635,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (medium height) 12 portions R845"
+    },
+    "price": 845,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm Single Tier Cake (tall height) 16 portions R995"
+    },
+    "price": 995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   },
+   {
+    "options": {
+     "Size": "18cm Single Tier Cake (tall height) 24 portions R1395"
+    },
+    "price": 1395,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   },
+   {
+    "options": {
+     "Size": "13cm; 18cm Two Tier Cake (tall height) 34 - 48 portions R2185"
+    },
+    "price": 2185,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   },
+   {
+    "options": {
+     "Size": "15cm; 20cm Two Tier Cake (tall height) 46 - 64 portions R2995"
+    },
+    "price": 2995,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/Z1B0030.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Flavour",
+    "required": true,
+    "description": "(N) – Contains nuts",
+    "type": "single",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (N)",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Orange cake & dark chocolate ganache",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Coconut cake & white chocolate mousse",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (N)",
+      "price": "10",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "Oreo cake & white chocolate mousse",
+      "price": "5",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & Nutella mousse (N)",
+      "price": "22",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & coffee buttercream (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & dark chocolate ganache (N)",
+      "price": "15",
+      "price_type": "percentage_based"
+     },
+     {
+      "label": "GLUTEN FREE Chocolate cake & salted caramel mousse (N)",
+      "price": "20",
+      "price_type": "percentage_based"
+     }
+    ]
+   },
+   {
+    "name": "Colour palette for icing and decorations. Also specify application i.e dark, bright, pastel or dusty",
+    "required": true,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add fresh flowers",
+    "required": false,
+    "description": "",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Yes",
+      "price": "250",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Please specify colour scheme if fresh flowers are added",
+    "required": false,
+    "description": "",
+    "type": "text"
+   },
+   {
+    "name": "Add metallic leaf accents",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "50",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "50",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add macarons",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "White",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold",
+      "price": "85",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver",
+      "price": "85",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Add a laser-cut cake topper",
+    "required": false,
+    "description": "",
+    "type": "single",
+    "options": [
+     {
+      "label": "Clear acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Rose gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Gold acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Silver acrylic",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Black Perspex",
+      "price": "265",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "MDF Wood",
+      "price": "265",
+      "price_type": "flat_fee"
+     }
+    ]
+   },
+   {
+    "name": "Description on cake topper",
+    "required": false,
+    "description": "Example: “Happy Birthday”, age numbers, age words, “Congratulations!”, “Miss to Mrs”, “Mr. & Mrs”, “Oh baby” etc.",
+    "type": "text"
+   },
+   {
+    "name": "Any other requests",
+    "required": false,
+    "description": "(ie. high cake tiers, specific flower placement)",
+    "type": "long_text"
+   },
+   {
+    "name": "Please upload pictures/examples",
+    "required": false,
+    "description": "",
+    "type": "photos"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Cake Sample Box",
+  "slug": "cake-sample-boxes",
+  "type": "variable",
+  "price": 420.0,
+  "categories": [
+   "Wedding Cakes"
+  ],
+  "description": "<p><span style=\"font-size: 14px\">Our cake sample boxes are available to bridal couples to make choosing their dream wedding cake a tasty experience! </span></p>\n<p><span style=\"font-size: 14px\">Sample boxes can be ordered to collect from our studio in Faerie Glen, Pretoria or delivered (at an additional charge) for you to taste on your own time. We&#8217;re a studio based bakery, therefore we don&#8217;t host tastings. </span></p>\n<p><span style=\"font-size: 13px\"><strong></span><span style=\"font-size: 13px\">All our products are made in a kitchen that uses tree nuts and peanuts, gluten, dairy and eggs.</span></p>",
+  "long_description": "",
+  "min": "1",
+  "images": [
+   "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220311_130243_1-4-scaled.jpg"
+  ],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Standard box - four flavours",
+     "Deluxe box – six flavours"
+    ]
+   }
+  ],
+  "variations": [
+   {
+    "options": {
+     "Size": "Standard box - four flavours"
+    },
+    "price": 420,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220311_130243_1-4-scaled.jpg"
+   },
+   {
+    "options": {
+     "Size": "Deluxe box – six flavours"
+    },
+    "price": 470,
+    "image": "https://melindaskitchen.co.za/wp-content/uploads/2020/08/IMG_20220311_130243_1-4-scaled.jpg"
+   }
+  ],
+  "addons": [
+   {
+    "name": "Choose flavours",
+    "required": true,
+    "description": "",
+    "type": "multiple",
+    "options": [
+     {
+      "label": "Vanilla cake & vanilla buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & salted caramel mousse",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & rose Turkish delight buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & crushed Oreo buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & coffee buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & dark chocolate mousse",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & Nutella mousse (contains nuts)",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & salted caramel mousse",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Chocolate cake & caramel peppermint crisp mousse",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Red velvet cake & cream cheese icing",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Lemon poppyseed cake & cream cheese icing",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Carrot cake & cream cheese icing (contains nuts)",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & strawberry preserve buttercream",
+      "price": "",
+      "price_type": "flat_fee"
+     },
+     {
+      "label": "Vanilla cake & coffee buttercream with Lotus Biscoff",
+      "price": "",
+      "price_type": "flat_fee"
+     }
+    ]
+   }
+  ]
+ }
+]

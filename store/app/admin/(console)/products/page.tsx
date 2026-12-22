@@ -1,7 +1,6 @@
 import { and, asc, desc, eq, ilike, inArray, or, type SQL, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KIND_LABELS } from "@/admin/labels";
 import { getDb, schema } from "@/db/client";
 import { buttonClass } from "@/ui/button";
 import { Input, Select } from "@/ui/form";
@@ -15,7 +14,7 @@ export const metadata: Metadata = { title: "Products" };
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; kind?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string }>;
 }) {
   const sp = await searchParams;
   const db = getDb();
@@ -27,7 +26,6 @@ export default async function ProductsPage({
         sql`exists (select 1 from variants v where v.product_id = ${schema.products.id} and v.sku ilike ${`%${sp.q}%`})`,
       )!,
     );
-  if (sp.kind && sp.kind in KIND_LABELS) where.push(eq(schema.products.kind, sp.kind as "standard"));
   if (sp.status === "draft" || sp.status === "active" || sp.status === "archived")
     where.push(eq(schema.products.status, sp.status));
   const products = await db
@@ -56,7 +54,7 @@ export default async function ProductsPage({
     <>
       <PageHeader
         title="Products"
-        description="Shirts, baptism shirts, gift boxes and the add-ons that go in them."
+        description="Cakes, cupcakes, macarons and everything else in the shop."
         action={
           <div className="flex gap-2">
             <Link href="/admin/products-export" className={buttonClass("secondary")} prefetch={false}>
@@ -73,14 +71,6 @@ export default async function ProductsPage({
       />
       <form className="mb-4 flex flex-wrap gap-3">
         <Input name="q" defaultValue={sp.q} placeholder="Search title or SKU" className="max-w-xs" />
-        <Select name="kind" defaultValue={sp.kind ?? ""} className="max-w-48" aria-label="Product type">
-          <option value="">All types</option>
-          {Object.entries(KIND_LABELS).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </Select>
         <Select name="status" defaultValue={sp.status ?? ""} className="max-w-40" aria-label="Status">
           <option value="">Any status</option>
           <option value="active">Active</option>
@@ -93,7 +83,7 @@ export default async function ProductsPage({
       </form>
       <Card>
         {products.length ? (
-          <DataTable head={["", "Product", "Type", "Status", "Price", "Stock"]}>
+          <DataTable head={["", "Product", "Status", "Price", "Stock"]}>
             {products.map((p) => {
               const vs = vars.filter((v) => v.productId === p.id);
               const prices = vs.map((v) => v.priceCents);
@@ -122,7 +112,6 @@ export default async function ProductsPage({
                       {vs.length} variant{vs.length === 1 ? "" : "s"}
                     </p>
                   </Td>
-                  <Td>{KIND_LABELS[p.kind]}</Td>
                   <Td>
                     <Badge
                       tone={p.status === "active" ? "success" : p.status === "draft" ? "neutral" : "warning"}

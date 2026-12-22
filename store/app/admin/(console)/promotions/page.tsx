@@ -2,10 +2,9 @@ import { desc } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb, schema } from "@/db/client";
-import { getSetting } from "@/server/settings/service";
 import { buttonClass } from "@/ui/button";
 import { formatMoney } from "@/ui/format";
-import { Badge, Card, CardHeader, EmptyState, PageHeader } from "@/ui/surface";
+import { Badge, Card, EmptyState, PageHeader } from "@/ui/surface";
 import { DataTable, Td } from "@/ui/table";
 
 export const metadata: Metadata = { title: "Promotions" };
@@ -18,10 +17,7 @@ function describe(c: typeof schema.coupons.$inferSelect) {
 
 export default async function Promotions() {
   const db = getDb();
-  const [coupons, free] = await Promise.all([
-    db.select().from(schema.coupons).orderBy(desc(schema.coupons.createdAt)),
-    getSetting(db, "shipping.free_threshold"),
-  ]);
+  const coupons = await db.select().from(schema.coupons).orderBy(desc(schema.coupons.createdAt));
   const now = new Date();
   return (
     <>
@@ -34,17 +30,6 @@ export default async function Promotions() {
           </Link>
         }
       />
-      <Card className="mb-6">
-        <CardHeader
-          title="Free delivery threshold"
-          description={free.enabled ? `On: free delivery from ${formatMoney(free.thresholdCents)}.` : "Off."}
-          action={
-            <Link href="/admin/rules#shipping.free_threshold" className="text-sm underline">
-              Change in Business rules
-            </Link>
-          }
-        />
-      </Card>
       <Card>
         {coupons.length ? (
           <DataTable head={["Code", "Discount", "Used", "Valid", "Status"]}>
@@ -87,7 +72,7 @@ export default async function Promotions() {
           </DataTable>
         ) : (
           <EmptyState title="No discount codes yet">
-            Create one for a launch, a church group or a thank-you.
+            Create one for a launch, a market day or a thank-you.
           </EmptyState>
         )}
       </Card>

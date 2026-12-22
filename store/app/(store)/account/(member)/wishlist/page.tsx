@@ -24,11 +24,11 @@ export default async function Wishlist() {
   if (!ordered.length) {
     return (
       <div className="rounded-[var(--radius-lg)] bg-mist px-8 py-14 text-center">
-        <p className="font-display text-2xl">Nothing saved yet</p>
+        <p className="heading-section">Nothing saved yet</p>
         <p className="mt-2 text-[15px] text-ink-soft">Tap Save on any product to keep it here for later.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-paper"
+          className="mt-6 inline-flex h-11 items-center bg-gold hover:bg-gold-deep px-6 heading-small text-paper"
         >
           Shop the collection
         </Link>

@@ -410,7 +410,8 @@ export async function expireOrder(db: DbOrTx, orderId: string, now = new Date())
     notify: o.status === "awaiting_eft",
   });
   // The customer left the card payment page: give them their bag back, and remind them about it.
-  if (cancelled && o.status === "pending_payment" && o.source === "web") await reopenCartAfterExpiry(db, orderId, o.createdAt);
+  if (cancelled && o.status === "pending_payment" && o.source === "web")
+    await reopenCartAfterExpiry(db, orderId, o.createdAt);
   return cancelled;
 }
 

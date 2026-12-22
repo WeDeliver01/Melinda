@@ -2,7 +2,12 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { type DbOrTx, schema } from "@/db/client";
-import { type Address, type DeliverySelection, PAYMENT_METHODS, type PaymentMethod } from "@/db/schema/commerce";
+import {
+  type Address,
+  type DeliverySelection,
+  PAYMENT_METHODS,
+  type PaymentMethod,
+} from "@/db/schema/commerce";
 import { computeTotals } from "@/server/cart/pricing";
 import { CartError, loadCart } from "@/server/cart/service";
 import { recordConsent } from "@/server/customers/consents";

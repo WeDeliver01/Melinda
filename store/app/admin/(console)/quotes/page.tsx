@@ -2,6 +2,7 @@ import { and, count, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb, schema } from "@/db/client";
+import { formatDay } from "@/server/fulfilment/calendar";
 import { QUOTE_STATUS_LABELS, QUOTE_STATUSES, type QuoteStatus } from "@/server/quotes/service";
 import { buttonClass } from "@/ui/button";
 import { Input } from "@/ui/form";
@@ -9,7 +10,7 @@ import { formatDateTime } from "@/ui/format";
 import { Badge, Card, EmptyState, PageHeader } from "@/ui/surface";
 import { DataTable, Td } from "@/ui/table";
 
-export const metadata: Metadata = { title: "Bulk quotes" };
+export const metadata: Metadata = { title: "Enquiries" };
 
 const T = schema.quoteRequests;
 
@@ -43,11 +44,11 @@ export default async function Quotes({
   return (
     <>
       <PageHeader
-        title="Bulk quotes"
-        description="Requests from the Group orders page. Send a quote and the customer gets a link to pay it."
+        title="Enquiries"
+        description="Weddings and bespoke orders. Send a quote and the customer gets a link to pay it."
         action={
-          <a href="/bulk" target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
-            View the request page
+          <a href="/enquiry" target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
+            View the enquiry page
           </a>
         }
       />
@@ -67,7 +68,7 @@ export default async function Quotes({
         <Input
           name="q"
           defaultValue={sp.q}
-          placeholder="Number, name, email or group"
+          placeholder="Number, name or email"
           className="w-72"
           aria-label="Search"
         />
@@ -77,7 +78,7 @@ export default async function Quotes({
       </form>
       <Card>
         {rows.length ? (
-          <DataTable head={["Request", "Received", "From", "Pieces", "Needed by", "Status"]}>
+          <DataTable head={["Enquiry", "Received", "From", "Occasion", "Guests", "Date", "Status"]}>
             {rows.map((q) => (
               <tr key={q.id} className="hover:bg-mist/60">
                 <Td>
@@ -90,8 +91,9 @@ export default async function Quotes({
                   {q.name}
                   <div className="text-[12px] text-muted">{q.organisation || q.email}</div>
                 </Td>
-                <Td>{q.items.reduce((s, i) => s + i.quantity, 0)}</Td>
-                <Td className="whitespace-nowrap">{q.neededBy ?? ""}</Td>
+                <Td>{q.occasion}</Td>
+                <Td>{q.guests ?? ""}</Td>
+                <Td className="whitespace-nowrap">{formatDay(q.neededBy)}</Td>
                 <Td>
                   <Badge tone={quoteTone(q.status)}>{QUOTE_STATUS_LABELS[q.status]}</Badge>
                 </Td>
@@ -99,7 +101,7 @@ export default async function Quotes({
             ))}
           </DataTable>
         ) : (
-          <EmptyState title="No quote requests">Requests from the Group orders page appear here.</EmptyState>
+          <EmptyState title="No enquiries yet">Enquiries from the website appear here.</EmptyState>
         )}
       </Card>
     </>

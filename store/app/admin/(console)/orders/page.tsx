@@ -1,9 +1,11 @@
-import { and, count, desc, eq, gte, ilike, lte, or, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ilike, lte, or, type SQL } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TRIP_LABELS } from "@/admin/labels";
 import { ORDER_STATUS_LABELS, OrderStatusBadge, PaymentBadge } from "@/admin/order-status";
 import { getDb, schema } from "@/db/client";
 import { ORDER_STATUSES } from "@/db/schema/commerce";
+import { formatDay, formatSlot } from "@/server/fulfilment/calendar";
 import { DELIVERY_LABELS } from "@/server/orders/context";
 import { buttonClass } from "@/ui/button";
 import { Input, Select } from "@/ui/form";
@@ -25,6 +27,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
   const where: SQL[] = [];
   if (sp.status === "open")
     where.push(or(eq(T.orders.status, "processing"), eq(T.orders.status, "ready_for_pickup"))!);
+  else if (sp.status === "trips") where.push(eq(T.orders.tripStatus, "requested"));
   else if (sp.status && (ORDER_STATUSES as readonly string[]).includes(sp.status))
     where.push(eq(T.orders.status, sp.status as (typeof ORDER_STATUSES)[number]));
   if (sp.payment === "paid" || sp.payment === "unpaid" || sp.payment === "refunded")
@@ -50,7 +53,8 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
       .select()
       .from(T.orders)
       .where(cond)
-      .orderBy(desc(T.orders.createdAt))
+      // What must be baked next comes first; everything else is newest first.
+      .orderBy(...(sp.status === "open" ? [asc(T.orders.fulfilDate)] : []), desc(T.orders.createdAt))
       .limit(PAGE)
       .offset((page - 1) * PAGE),
     db.select({ n: count() }).from(T.orders).where(cond),
@@ -63,9 +67,10 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
   };
   const quick = [
     { label: "All", status: undefined },
-    { label: "To fulfil", status: "open" },
+    { label: "To bake", status: "open" },
     { label: "Awaiting EFT", status: "awaiting_eft" },
-    { label: "Shipped", status: "shipped" },
+    { label: "Out for delivery", status: "shipped" },
+    { label: "Trips to quote", status: "trips" },
     { label: "Cancelled", status: "cancelled" },
   ];
   return (
@@ -110,7 +115,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
         />
         <Select name="status" defaultValue={sp.status ?? ""} className="w-44" aria-label="Status">
           <option value="">Any status</option>
-          <option value="open">To fulfil</option>
+          <option value="open">To bake or hand over</option>
           {ORDER_STATUSES.map((s) => (
             <option key={s} value={s}>
               {ORDER_STATUS_LABELS[s]}
@@ -131,7 +136,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
       </form>
       <Card>
         {rows.length ? (
-          <DataTable head={["Order", "Date", "Customer", "Status", "Payment", "Delivery", "Total"]}>
+          <DataTable head={["Order", "Placed", "For", "Customer", "Status", "Payment", "Delivery", "Total"]}>
             {rows.map((o) => (
               <tr key={o.id} className="hover:bg-mist/60">
                 <Td>
@@ -140,6 +145,10 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
                   </Link>
                 </Td>
                 <Td className="whitespace-nowrap text-muted">{formatDateTime(o.createdAt)}</Td>
+                <Td className="whitespace-nowrap">
+                  {formatDay(o.fulfilDate)}
+                  <div className="text-[12px] text-muted">{o.fulfilSlot ? formatSlot(o.fulfilSlot) : ""}</div>
+                </Td>
                 <Td>
                   {o.firstName} {o.lastName}
                   <div className="text-[12px] text-muted">{o.email}</div>
@@ -151,7 +160,10 @@ export default async function Orders({ searchParams }: { searchParams: Promise<S
                   <PaymentBadge status={o.paymentStatus} />
                   <div className="text-[12px] text-muted uppercase">{o.paymentMethod}</div>
                 </Td>
-                <Td className="text-[13px]">{o.delivery ? DELIVERY_LABELS[o.delivery.method] : ""}</Td>
+                <Td className="text-[13px]">
+                  {o.delivery ? DELIVERY_LABELS[o.delivery.method] : ""}
+                  <div className="text-[12px] text-warning">{TRIP_LABELS[o.tripStatus]}</div>
+                </Td>
                 <Td className="text-right whitespace-nowrap">{formatMoney(o.totalCents)}</Td>
               </tr>
             ))}

@@ -1,5 +1,5 @@
-import type { CartSelections, OrderSelection } from "@/db/schema/commerce";
 import type { OptionChoice, OptionSetType } from "@/db/schema/catalog";
+import type { CartSelections, OrderSelection } from "@/db/schema/commerce";
 
 /**
  * What a customer may choose on a product, checked and priced. Pure and shared: the product page
@@ -60,8 +60,7 @@ export function resolveSelections(
       if (picked.length < wanted.length)
         out.problems[set.id] = `${set.label}: a choice is no longer offered. Please choose again.`;
       const max = set.type === "single" ? 1 : choiceLimit(set, ctx.variantId);
-      if (max !== null && picked.length > max)
-        out.problems[set.id] = `${set.label}: choose up to ${max}.`;
+      if (max !== null && picked.length > max) out.problems[set.id] = `${set.label}: choose up to ${max}.`;
       if (!picked.length) {
         if (!out.problems[set.id]) missing();
         continue;

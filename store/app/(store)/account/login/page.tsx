@@ -19,15 +19,12 @@ export default async function SignInPage({ searchParams }: Props) {
   if (await getSignedInUser()) redirect(`/account/finish?next=${encodeURIComponent(next)}`);
   return (
     <div className="mx-auto max-w-md px-5 pt-16 pb-8 sm:px-8">
-      <h1 className="font-display text-4xl font-medium sm:text-5xl">Sign in</h1>
+      <h1 className="heading-page">Sign in</h1>
       <p className="mt-3 text-[15px] text-ink-soft">
         See your orders, keep your addresses and save your favourites. No password needed. Orders you placed
         as a guest with the same email appear in your account.
       </p>
-      <SignInForm
-        next={next}
-        error={sp.error ? ERRORS[sp.error] : undefined}
-      />
+      <SignInForm next={next} error={sp.error ? ERRORS[sp.error] : undefined} />
     </div>
   );
 }

@@ -96,7 +96,11 @@ export function OptionSetInput({
           })}
         </div>
         {single && !set.required && picked.length ? (
-          <button type="button" onClick={() => onChange({})} className="mt-1 text-[13px] text-muted underline">
+          <button
+            type="button"
+            onClick={() => onChange({})}
+            className="mt-1 text-[13px] text-muted underline"
+          >
             Clear
           </button>
         ) : null}

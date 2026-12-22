@@ -59,10 +59,7 @@ export async function orderEmailContext(db: DbOrTx, orderId: string) {
     `<tr><td style="padding:4px 0;color:#6e6e73">${escapeHtml(label)}</td><td style="padding:4px 0;text-align:right${strong ? ";font-weight:600" : ""}">${escapeHtml(value)}</td></tr>`;
   const lineHtml = lines
     .map((l) => {
-      const extras = [
-        l.variantTitle,
-        ...l.selections.map((x) => `${x.label}: ${x.value}`),
-      ]
+      const extras = [l.variantTitle, ...l.selections.map((x) => `${x.label}: ${x.value}`)]
         .filter(Boolean)
         .map((x) => `<div style="font-size:13px;color:#6e6e73">${escapeHtml(x)}</div>`)
         .join("");

@@ -14,7 +14,7 @@ export function ReorderButton({ orderId }: { orderId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-paper disabled:opacity-40"
+        className="inline-flex h-11 items-center bg-gold hover:bg-gold-deep px-5 heading-small text-paper disabled:opacity-40"
       >
         {pending ? "Adding" : "Order again"}
       </button>

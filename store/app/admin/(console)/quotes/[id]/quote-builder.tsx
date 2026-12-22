@@ -31,14 +31,14 @@ export function QuoteBuilder({
   requested,
   contact,
   provinces,
-  defaultShippingCents,
+  defaultDate,
 }: {
   quoteId: string;
   products: BuilderProduct[];
   requested: { description: string; quantity: number }[];
   contact: { firstName: string; lastName: string; phone: string };
   provinces: readonly string[];
-  defaultShippingCents: number;
+  defaultDate: string;
 }) {
   const router = useRouter();
   const [lines, setLines] = useState<Line[]>(
@@ -51,8 +51,10 @@ export function QuoteBuilder({
     })),
   );
   const [nextKey, setNextKey] = useState(requested.length);
-  const [delivery, setDelivery] = useState<"pudo_door" | "pickup">("pudo_door");
-  const [shipping, setShipping] = useState((defaultShippingCents / 100).toFixed(2));
+  const [delivery, setDelivery] = useState<"delivery" | "pickup">("delivery");
+  const [shipping, setShipping] = useState("0.00");
+  const [date, setDate] = useState(defaultDate);
+  const [slot, setSlot] = useState("");
   const [addr, setAddr] = useState({
     ...contact,
     line1: "",
@@ -72,7 +74,8 @@ export function QuoteBuilder({
 
   const byId = useMemo(() => new Map(products.map((p) => [p.variantId, p])), [products]);
   const subtotal = lines.reduce((s, l) => s + (Number(l.quantity) || 0) * (toCents(l.price) || 0), 0);
-  const total = subtotal + (toCents(shipping) || 0);
+  const deliveryCents = delivery === "pickup" ? 0 : toCents(shipping) || 0;
+  const total = subtotal + deliveryCents;
   const set = (key: number, patch: Partial<Line>) =>
     setLines(lines.map((l) => (l.key === key ? { ...l, ...patch } : l)));
   const err = result?.fieldErrors ?? {};
@@ -90,7 +93,9 @@ export function QuoteBuilder({
           unitPriceCents: toCents(l.price),
         })),
         delivery,
-        shippingCents: toCents(shipping) || 0,
+        fulfilDate: date,
+        fulfilSlot: slot,
+        shippingCents: delivery === "pickup" ? 0 : toCents(shipping) || 0,
         address:
           delivery === "pickup"
             ? null
@@ -187,19 +192,29 @@ export function QuoteBuilder({
           <Plus size={15} /> Add a line
         </button>
         <p className="text-[13px] text-muted">
-          Choose a product to hold its stock and use its title on the order. A custom item is for anything you
-          make to order, and holds no stock.
+          Describe each item the way the customer should see it, or choose something from the shop.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <Field label="Date" htmlFor="fulfilDate" error={err.fulfilDate}>
+          <Input id="fulfilDate" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </Field>
+        <Field label="Time (optional)" htmlFor="fulfilSlot" error={err.fulfilSlot}>
+          <Input
+            id="fulfilSlot"
+            value={slot}
+            placeholder="09:00-10:00"
+            onChange={(e) => setSlot(e.target.value)}
+          />
+        </Field>
         <Field label="Delivery" htmlFor="delivery">
           <Select
             id="delivery"
             value={delivery}
-            onChange={(e) => setDelivery(e.target.value as "pudo_door" | "pickup")}
+            onChange={(e) => setDelivery(e.target.value as "delivery" | "pickup")}
           >
-            <option value="pudo_door">Pudo to their door</option>
+            <option value="delivery">We deliver</option>
             <option value="pickup">Studio collection</option>
           </Select>
         </Field>
@@ -207,12 +222,13 @@ export function QuoteBuilder({
           <Input
             id="shipping"
             inputMode="decimal"
-            value={shipping}
+            value={delivery === "pickup" ? "0.00" : shipping}
+            disabled={delivery === "pickup"}
             onChange={(e) => setShipping(e.target.value)}
           />
         </Field>
       </div>
-      {delivery === "pudo_door" ? (
+      {delivery === "delivery" ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {(
             [
@@ -260,7 +276,7 @@ export function QuoteBuilder({
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
         <p className="text-sm text-ink-soft">
-          Items {formatMoney(subtotal)} · Delivery {formatMoney(toCents(shipping) || 0)} ·{" "}
+          Items {formatMoney(subtotal)} · Delivery {formatMoney(deliveryCents)} ·{" "}
           <span className="font-semibold text-ink">Total {formatMoney(total)}</span>
         </p>
         <div className="flex items-center gap-4">

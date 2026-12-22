@@ -23,7 +23,7 @@ export function ReviewsSection({ data }: { data: Awaited<ReturnType<typeof produ
   return (
     <section id="reviews" className="mt-24 scroll-mt-24 border-t border-line pt-14">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="font-display text-3xl font-medium">Reviews</h2>
+        <h2 className="heading-page">Reviews</h2>
         <p className="flex items-center gap-3 text-[15px]">
           <Stars value={data.average} size={18} />
           <span>

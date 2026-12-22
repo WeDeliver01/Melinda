@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Born Again Collective", template: "%s | Born Again Collective" },
-  description: "Christian apparel, baptism shirts and gift boxes.",
+  title: { default: "Melinda's Kitchen", template: "%s | Melinda's Kitchen" },
+  description:
+    "A studio-based bakery in Faerie Glen, Pretoria. Wedding cakes, celebration cakes and baked treats, all made to order.",
 };
 
 /**

@@ -8,7 +8,11 @@ export const metadata: Metadata = {
   description: "Tell us about your wedding cake, celebration or event and we will send you a quote.",
 };
 
-export default async function EnquiryPage({ searchParams }: { searchParams: Promise<{ occasion?: string }> }) {
+export default async function EnquiryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ occasion?: string }>;
+}) {
   const [{ occasion }, terms] = await Promise.all([searchParams, getSetting(getDb(), "quotes.terms")]);
   return (
     <div className="store-wrap max-w-2xl py-12 sm:py-16">

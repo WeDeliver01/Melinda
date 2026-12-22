@@ -2,8 +2,8 @@ import { and, asc, eq } from "drizzle-orm";
 import { type DbOrTx, schema } from "@/db/client";
 import { DELIVERY_LABELS, deliveryCostText, fulfilmentWhen, orderPath } from "@/server/orders/context";
 import { getSetting } from "@/server/settings/service";
-import { formatDateTime, formatMoney } from "@/ui/format";
 import { buttonClass } from "@/ui/button";
+import { formatDateTime, formatMoney } from "@/ui/format";
 import { LineDetails } from "./line-summary";
 
 export const STATUS_TEXT: Record<string, { title: string; body: string }> = {
@@ -89,8 +89,8 @@ export async function OrderView({
             </dl>
             {order.expiresAt ? (
               <p className="mt-4 text-[13px] text-muted">
-                Please pay before {formatDateTime(order.expiresAt)}, or the order is cancelled and your
-                date is released.
+                Please pay before {formatDateTime(order.expiresAt)}, or the order is cancelled and your date
+                is released.
               </p>
             ) : null}
           </section>

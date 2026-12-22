@@ -107,10 +107,7 @@ async function useTotp(db: DbOrTx, u: AuthUser, code: string, now: Date): Promis
     .update(T.authUsers)
     .set({ totpLastStep: step })
     .where(
-      and(
-        eq(T.authUsers.id, u.id),
-        or(isNull(T.authUsers.totpLastStep), lt(T.authUsers.totpLastStep, step)),
-      ),
+      and(eq(T.authUsers.id, u.id), or(isNull(T.authUsers.totpLastStep), lt(T.authUsers.totpLastStep, step))),
     )
     .returning({ id: T.authUsers.id });
   return used.length > 0;
@@ -130,7 +127,10 @@ export async function checkPassword(
   code: string,
   now = new Date(),
 ): Promise<PasswordCheck> {
-  const [u] = await db.select().from(T.authUsers).where(eq(T.authUsers.email, cleanEmail(rawEmail)));
+  const [u] = await db
+    .select()
+    .from(T.authUsers)
+    .where(eq(T.authUsers.email, cleanEmail(rawEmail)));
   if (!(await verifyPassword(password, u?.passwordHash)) || !u) return { status: "wrong" };
   if (u.totpConfirmedAt) {
     if (!code.trim()) return { status: "needs_code" };

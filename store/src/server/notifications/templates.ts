@@ -41,7 +41,8 @@ export const TEMPLATES: TemplateDef[] = [
     key: "order_confirmed",
     name: "Order confirmed",
     audience: "customer",
-    description: "Sent once payment is confirmed. For a collection order, {{fulfilment}} includes your studio address.",
+    description:
+      "Sent once payment is confirmed. For a collection order, {{fulfilment}} includes your studio address.",
     subject: "Order {{orderNumber}} confirmed",
     body: "Hi {{firstName}},\n\nThank you. Your payment is confirmed and your order is booked in.\n\n{{fulfilment}}\n\n{{tripNote}}\n\n{{orderSummary}}\n\nYou can follow your order here: {{orderUrl}}",
     variables: ORDER_VARS,

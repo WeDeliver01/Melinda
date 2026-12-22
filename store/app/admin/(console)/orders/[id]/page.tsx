@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { ActionForm } from "@/admin/action-form";
 import { OrderStatusBadge, PaymentBadge } from "@/admin/order-status";
 import { getDb, schema } from "@/db/client";
+import { formatDay, formatSlot } from "@/server/fulfilment/calendar";
+import { mapAddress } from "@/server/fulfilment/delivery";
 import { DELIVERY_LABELS, orderUrl } from "@/server/orders/context";
 import { PAYMENT_LABELS } from "@/server/payments/methods";
 import "@/server/payments/register";
@@ -25,7 +27,7 @@ import {
   refundAction,
   resendEmailAction,
 } from "../actions";
-import { FulfilmentCard, ShipmentsCard } from "./shipping-cards";
+import { FulfilmentCard, TripCard } from "./fulfilment-cards";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -64,9 +66,15 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
     .reduce((s, r) => s + r.amountCents, 0);
   const refundable = Math.max(0, o.totalCents - o.refundedCents - pendingRefundCents);
   const gatewayRefunds = canRefundThroughGateway(o.paymentMethod);
-  const top = lines.filter((l) => !l.parentLineId);
   const paid = o.paymentStatus !== "unpaid";
-  const leadDays = Math.max(0, ...lines.map((l) => l.leadTimeDays));
+  const [related, quote] = await Promise.all([
+    o.parentOrderId
+      ? db.select().from(T.orders).where(eq(T.orders.id, o.parentOrderId))
+      : db.select().from(T.orders).where(eq(T.orders.parentOrderId, o.id)).orderBy(desc(T.orders.createdAt)),
+    o.quoteRequestId
+      ? db.select().from(T.quoteRequests).where(eq(T.quoteRequests.id, o.quoteRequestId))
+      : Promise.resolve([]),
+  ]);
   return (
     <>
       <LiveRefresh
@@ -91,7 +99,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             rel="noreferrer"
             className="text-sm underline"
           >
-            Packing slip
+            Baking sheet
           </a>
         }
       />
@@ -101,14 +109,15 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             <CardHeader
               title="Items"
               description={
-                leadDays ? `Includes made-to-order items, about ${leadDays} days to make.` : undefined
+                o.fulfilDate
+                  ? `For ${formatDay(o.fulfilDate)}${o.fulfilSlot ? `, ${formatSlot(o.fulfilSlot)}` : ""}`
+                  : undefined
               }
             />
             <DataTable head={["", "Item", "Qty", "Price", "Total"]}>
-              {top.flatMap((l) => {
+              {lines.map((l) => {
                 const img = media.find((m) => m.id === l.imageMediaId);
-                const kids = lines.filter((k) => k.parentLineId === l.id);
-                return [
+                return (
                   <tr key={l.id}>
                     <Td className="w-16">
                       {img ? (
@@ -123,8 +132,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                     <Td>
                       <p className="font-medium">{l.productTitle}</p>
                       <p className="font-mono text-[11px] text-muted">{l.sku}</p>
-                      <LineDetails variantTitle={l.variantTitle} personalisation={l.personalisation} />
-                      {l.personalisation.baptism ? <Badge tone="gold">Personalised</Badge> : null}
+                      <LineDetails
+                        variantTitle={l.variantTitle}
+                        selections={l.selections}
+                        photoHref={(photo) => `/admin/uploads/${photo}`}
+                      />
                     </Td>
                     <Td>{l.quantity}</Td>
                     <Td className="whitespace-nowrap">
@@ -134,19 +146,13 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                           {formatMoney(l.listUnitPriceCents)}
                         </div>
                       ) : null}
+                      {l.onceCents ? (
+                        <div className="text-[12px] text-muted">+ {formatMoney(l.onceCents)} once</div>
+                      ) : null}
                     </Td>
                     <Td className="text-right whitespace-nowrap">{formatMoney(l.lineTotalCents)}</Td>
-                  </tr>,
-                  ...kids.map((k) => (
-                    <tr key={k.id} className="text-[13px] text-ink-soft">
-                      <Td />
-                      <Td>+ {k.productTitle} (add-on)</Td>
-                      <Td>{k.quantity}</Td>
-                      <Td>{formatMoney(k.unitPriceCents)}</Td>
-                      <Td className="text-right">{formatMoney(k.lineTotalCents)}</Td>
-                    </tr>
-                  )),
-                ];
+                  </tr>
+                );
               })}
             </DataTable>
             <dl className="ml-auto max-w-xs space-y-1.5 px-6 py-5 text-sm">
@@ -157,7 +163,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               {o.discountCents ? (
                 <div className="flex justify-between">
                   <dt className="text-muted">Discount {o.couponCode}</dt>
-                  <dd>−{formatMoney(o.discountCents)}</dd>
+                  <dd>-{formatMoney(o.discountCents)}</dd>
                 </div>
               ) : null}
               <div className="flex justify-between">
@@ -177,7 +183,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               {o.refundedCents ? (
                 <div className="flex justify-between text-danger">
                   <dt>Refunded</dt>
-                  <dd>−{formatMoney(o.refundedCents)}</dd>
+                  <dd>-{formatMoney(o.refundedCents)}</dd>
                 </div>
               ) : null}
             </dl>
@@ -212,8 +218,8 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             </Card>
           ) : null}
 
+          <TripCard order={o} trips={o.parentOrderId ? [] : related} />
           {paid && o.status !== "cancelled" ? <FulfilmentCard order={o} /> : null}
-          <ShipmentsCard orderId={o.id} />
 
           {paid && (refundable > 0 || refunds.length) ? (
             <Card>
@@ -298,7 +304,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                         </Select>
                       </Field>
                       <Field label="Reason (the customer does not see this)" htmlFor="refund-reason">
-                        <Input id="refund-reason" name="reason" placeholder="Faulty print, size exchange" />
+                        <Input
+                          id="refund-reason"
+                          name="reason"
+                          placeholder="Cancelled in time, damaged on arrival"
+                        />
                       </Field>
                       <Field label="Reference, for a manual refund" htmlFor="refund-ref">
                         <Input
@@ -330,7 +340,6 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                               className="h-9 w-20"
                             />
                             <span>
-                              {l.parentLineId ? "+ " : ""}
                               {l.productTitle}
                               {l.variantTitle && l.variantTitle !== "Default" ? `, ${l.variantTitle}` : ""}{" "}
                               <span className="text-muted">(of {l.quantity - l.refundedQuantity})</span>
@@ -393,6 +402,22 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                 </a>
               </p>
               <p>{o.phone}</p>
+              {quote[0] ? (
+                <p className="pt-2">
+                  From enquiry{" "}
+                  <Link href={`/admin/quotes/${quote[0].id}`} className="underline">
+                    {quote[0].number}
+                  </Link>
+                </p>
+              ) : null}
+              {o.parentOrderId && related[0] ? (
+                <p className="pt-2">
+                  Special trip for order{" "}
+                  <Link href={`/admin/orders/${related[0].id}`} className="underline">
+                    {related[0].number}
+                  </Link>
+                </p>
+              ) : null}
               {customer[0] ? (
                 <p className="pt-2">
                   <Link href={`/admin/customers/${customer[0].id}`} className="underline">
@@ -414,17 +439,32 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             <CardHeader title="Delivery" />
             <div className="space-y-1 px-6 py-5 text-sm">
               <p className="font-medium">
-                {o.delivery ? DELIVERY_LABELS[o.delivery.method] : "None"}{" "}
-                {o.delivery?.fallback ? <Badge tone="warning">flat rate</Badge> : null}
+                {o.delivery ? DELIVERY_LABELS[o.delivery.method] : "Nothing to deliver"}
               </p>
-              <p className="text-muted">
-                {o.delivery?.serviceName} · {formatMoney(o.shippingCents)}
-              </p>
-              {o.delivery?.locker ? (
+              {o.fulfilDate ? (
                 <p>
-                  {o.delivery.locker.name}
-                  <br />
-                  {o.delivery.locker.address}
+                  {formatDay(o.fulfilDate)}
+                  {o.fulfilSlot ? `, ${formatSlot(o.fulfilSlot)}` : ""}
+                </p>
+              ) : null}
+              {o.delivery && o.delivery.method !== "pickup" ? (
+                <p className="text-muted">
+                  {o.delivery.method === "delivery"
+                    ? formatMoney(o.shippingCents)
+                    : "Trip charged separately"}
+                  {o.delivery.distanceTenthsKm
+                    ? ` · ${(o.delivery.distanceTenthsKm / 10).toFixed(1)} km one way`
+                    : ""}
+                </p>
+              ) : null}
+              {o.delivery?.recipient ? (
+                <p>
+                  Received by {o.delivery.recipient.name}, {o.delivery.recipient.phone}
+                </p>
+              ) : null}
+              {o.delivery?.split ? (
+                <p className="rounded-[var(--radius-sm)] bg-gold-tint p-3">
+                  Asked for a split delivery: {o.delivery.split}
                 </p>
               ) : null}
               {o.shippingAddress ? (
@@ -435,6 +475,32 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                   {[o.shippingAddress.suburb, o.shippingAddress.city].filter(Boolean).join(", ")}
                   <br />
                   {o.shippingAddress.province} {o.shippingAddress.postalCode}
+                  <br />
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress(o.shippingAddress))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    Open in Maps
+                  </a>
+                </p>
+              ) : null}
+              {o.billingAddress ? (
+                <p className="border-t border-line pt-3 text-muted">
+                  Billing address
+                  <br />
+                  {[
+                    `${o.billingAddress.firstName} ${o.billingAddress.lastName}`,
+                    o.billingAddress.company,
+                    o.billingAddress.line1,
+                    o.billingAddress.line2,
+                    o.billingAddress.suburb,
+                    o.billingAddress.city,
+                    o.billingAddress.postalCode,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                 </p>
               ) : null}
             </div>
@@ -498,7 +564,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                   {o.status === "ready_for_pickup" ? (
                     <option value="order_ready_for_pickup">Ready to collect</option>
                   ) : null}
-                  {o.status === "shipped" ? <option value="order_shipped">Shipped</option> : null}
+                  {o.status === "shipped" ? <option value="order_shipped">Out for delivery</option> : null}
                 </Select>
               </ActionForm>
               <p className="text-[12px] text-muted">

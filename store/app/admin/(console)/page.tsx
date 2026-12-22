@@ -29,10 +29,11 @@ export default async function Dashboard() {
       workQueue(db),
     ]),
   );
-  const [views, profile, bank, [pending], [dead], events, [sales, daily, steps, top, work], pages] =
+  const [views, profile, studio, bank, [pending], [dead], events, [sales, daily, steps, top, work], pages] =
     await Promise.all([
       listIntegrationViews(db),
       getSetting(db, "store.profile"),
+      getSetting(db, "fulfilment.studio"),
       getSetting(db, "store.eft_bank_details"),
       db.select({ n: count() }).from(schema.jobs).where(eq(schema.jobs.status, "pending")),
       db.select({ n: count() }).from(schema.jobs).where(eq(schema.jobs.status, "dead")),
@@ -45,7 +46,7 @@ export default async function Dashboard() {
 
   const checklist = [
     {
-      done: Boolean(profile.supportEmail && profile.addressLine1),
+      done: Boolean(profile.supportEmail && profile.supportPhone),
       label: "Store profile and contact details",
       href: "/admin/settings",
     },
@@ -55,7 +56,12 @@ export default async function Dashboard() {
       label: "A card payment gateway (Yoco or BobPay)",
       href: "/admin/integrations",
     },
-    { done: on("pudo"), label: "Pudo", href: "/admin/integrations" },
+    {
+      done: Boolean(studio.address),
+      label: "Your studio's street address, for delivery distances and collection emails",
+      href: "/admin/rules",
+    },
+    { done: on("google_maps"), label: "Google Maps, to price deliveries", href: "/admin/integrations" },
     {
       done: on("resend") || on("smtp"),
       label: "Email sending (Resend or SMTP)",
@@ -63,7 +69,7 @@ export default async function Dashboard() {
     },
     {
       done: policies.length > 0 && policies.every((p) => !p.starterWording),
-      label: "Read and publish your terms, returns, privacy and shipping pages",
+      label: "Read and publish your terms, privacy and delivery pages",
       href: "/admin/design",
     },
     { done: admin.hasMfa, label: "Two-factor authentication on your account", href: "/admin/settings" },
@@ -72,10 +78,10 @@ export default async function Dashboard() {
 
   const ready = doneCount === checklist.length;
   const tasks = [
-    { n: work.toFulfil, label: "to pack and send", href: "/admin/orders?status=processing" },
+    { n: work.toFulfil, label: "to bake", href: "/admin/orders?status=processing" },
     { n: work.awaitingEft, label: "awaiting EFT", href: "/admin/orders?status=awaiting_eft" },
     { n: work.pendingReviews, label: "reviews to approve", href: "/admin/reviews" },
-    { n: work.newQuotes, label: "new quote requests", href: "/admin/quotes?status=new" },
+    { n: work.newQuotes, label: "new enquiries", href: "/admin/quotes?status=new" },
   ];
   const topVisits = steps[0]?.sessions ?? 0;
 
@@ -215,10 +221,7 @@ export default async function Dashboard() {
           </ol>
         </Card>
         <Card>
-          <CardHeader
-            title="Best sellers"
-            description="Units sold in the last 30 days, gift boxes counted once."
-          />
+          <CardHeader title="Best sellers" description="Units sold in the last 30 days." />
           {top.length ? (
             <ol className="divide-y divide-line">
               {top.map((p, i) => (
@@ -344,7 +347,7 @@ export default async function Dashboard() {
             </ul>
           ) : (
             <EmptyState title="All quiet">
-              Errors and warnings from payments, couriers and jobs will show here.
+              Errors and warnings from payments, maps and jobs will show here.
             </EmptyState>
           )}
         </Card>

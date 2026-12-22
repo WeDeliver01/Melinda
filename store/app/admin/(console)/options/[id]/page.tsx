@@ -21,7 +21,9 @@ export default async function EditOptionSet({ params }: { params: Promise<{ id: 
       <PageHeader
         title={set?.name ?? "New option set"}
         description={
-          set ? `Used by ${set.products.length} ${set.products.length === 1 ? "product" : "products"}.` : undefined
+          set
+            ? `Used by ${set.products.length} ${set.products.length === 1 ? "product" : "products"}.`
+            : undefined
         }
       />
       <div className="space-y-6">
@@ -35,7 +37,11 @@ export default async function EditOptionSet({ params }: { params: Promise<{ id: 
                 type={set?.type ?? "single"}
                 choices={(set?.choices ?? []).map((c) => ({
                   ...c,
-                  amount: !c.amount ? "" : c.pricing === "percent" ? String(c.amount) : centsToRands(c.amount),
+                  amount: !c.amount
+                    ? ""
+                    : c.pricing === "percent"
+                      ? String(c.amount)
+                      : centsToRands(c.amount),
                 }))}
               />
             </ActionForm>

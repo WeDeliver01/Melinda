@@ -27,7 +27,7 @@ export default async function ReviewPage({ params, searchParams }: Props) {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-14 sm:px-8">
       <p className="text-[14px] text-muted">Order {order.number}</p>
-      <h1 className="mt-1 font-display text-4xl font-medium sm:text-5xl">How did we do?</h1>
+      <h1 className="mt-1 heading-page">How did we do?</h1>
       <p className="mt-3 text-[15px] text-ink-soft">
         Your review helps others choose with confidence. Photos of the shirt on are especially helpful.
       </p>

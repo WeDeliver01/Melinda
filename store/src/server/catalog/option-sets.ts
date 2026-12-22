@@ -162,14 +162,15 @@ export async function setProductOptionSets(
   const ids = links.map((l) => l.optionSetId);
   if (new Set(ids).size !== ids.length) throw new UserError("Each option set can be added once.");
   if (ids.length) {
-    const found = await db.select({ id: T.optionSets.id }).from(T.optionSets).where(inArray(T.optionSets.id, ids));
+    const found = await db
+      .select({ id: T.optionSets.id })
+      .from(T.optionSets)
+      .where(inArray(T.optionSets.id, ids));
     if (found.length !== ids.length) throw new UserError("An option set no longer exists.");
   }
   await db.delete(T.productOptionSets).where(eq(T.productOptionSets.productId, productId));
   if (links.length)
-    await db
-      .insert(T.productOptionSets)
-      .values(links.map((l, position) => ({ productId, position, ...l })));
+    await db.insert(T.productOptionSets).values(links.map((l, position) => ({ productId, position, ...l })));
   await audit(db, actor, {
     action: "product.option_sets_set",
     entityType: "product",

@@ -7,6 +7,7 @@ import { requireCustomer } from "@/server/customers/session";
 import { orderPath } from "@/server/orders/context";
 import { ReorderButton } from "@/store/account/reorder-button";
 import { STATUS_TEXT } from "@/store/order-view";
+import { buttonClass } from "@/ui/button";
 import { formatDateTime, formatMoney } from "@/ui/format";
 import { mediaSrc } from "@/ui/media";
 
@@ -25,7 +26,6 @@ export default async function AccountOrders() {
           quantity: schema.orderLines.quantity,
           imageId: schema.media.id,
           widths: schema.media.widths,
-          parent: schema.orderLines.parentLineId,
         })
         .from(schema.orderLines)
         .leftJoin(schema.media, eq(schema.media.id, schema.orderLines.imageMediaId))
@@ -41,15 +41,12 @@ export default async function AccountOrders() {
   if (!orders.length) {
     return (
       <div className="rounded-[var(--radius-lg)] bg-mist px-8 py-14 text-center">
-        <p className="font-display text-2xl">No orders yet</p>
+        <p className="heading-section">No orders yet</p>
         <p className="mt-2 text-[15px] text-ink-soft">
           When you place an order with {c.email} it appears here.
         </p>
-        <Link
-          href="/shop"
-          className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-6 text-[14px] font-medium text-paper"
-        >
-          Shop the collection
+        <Link href="/shop" className={buttonClass("brand", "lg", "mt-6")}>
+          Go to the shop
         </Link>
       </div>
     );
@@ -58,7 +55,7 @@ export default async function AccountOrders() {
   return (
     <ul className="divide-y divide-line border-y border-line">
       {orders.map((o) => {
-        const items = lines.filter((l) => l.orderId === o.id && !l.parent);
+        const items = lines.filter((l) => l.orderId === o.id);
         const status = STATUS_TEXT[o.status];
         return (
           <li
@@ -99,10 +96,7 @@ export default async function AccountOrders() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-              <Link
-                href={orderPath(o)}
-                className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[14px] hover:border-ink"
-              >
+              <Link href={orderPath(o)} className={buttonClass("secondary", "lg")}>
                 {["shipped", "processing", "ready_for_pickup"].includes(o.status)
                   ? "Track order"
                   : "View order"}

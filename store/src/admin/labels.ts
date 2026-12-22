@@ -1,5 +1,5 @@
-import type { TripStatus } from "@/db/schema/commerce";
 import type { ChoicePricing, OptionSetType } from "@/db/schema/catalog";
+import type { TripStatus } from "@/db/schema/commerce";
 
 export const STOCK_MODE_LABELS: Record<string, string> = {
   made_to_order: "Baked to order",

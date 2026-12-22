@@ -1,4 +1,4 @@
-import { and, asc, eq, ne } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,9 +6,9 @@ import { ActionForm } from "@/admin/action-form";
 import { OrderStatusBadge } from "@/admin/order-status";
 import { getDb, schema } from "@/db/client";
 import { availableQuantity } from "@/server/catalog/pricing";
+import { formatDay } from "@/server/fulfilment/calendar";
 import { QUOTE_STATUS_LABELS } from "@/server/quotes/service";
 import { PROVINCES } from "@/server/settings/registry";
-import { getSetting } from "@/server/settings/service";
 import { buttonClass } from "@/ui/button";
 import { Textarea } from "@/ui/form";
 import { formatDateTime, formatMoney } from "@/ui/format";
@@ -16,7 +16,7 @@ import { Badge, Card, CardHeader, PageHeader } from "@/ui/surface";
 import { quoteNotesAction, quoteStatusAction } from "../actions";
 import { type BuilderProduct, QuoteBuilder } from "./quote-builder";
 
-export const metadata: Metadata = { title: "Quote request" };
+export const metadata: Metadata = { title: "Enquiry" };
 
 const T = schema;
 
@@ -29,13 +29,12 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
   const [order] = q.orderId ? await db.select().from(T.orders).where(eq(T.orders.id, q.orderId)) : [];
   const canSend = q.status !== "accepted" && (!order || order.status === "cancelled");
   let products: BuilderProduct[] = [];
-  let shippingDefault = 0;
   if (canSend) {
     const rows = await db
       .select({ v: T.variants, p: T.products })
       .from(T.variants)
       .innerJoin(T.products, eq(T.products.id, T.variants.productId))
-      .where(and(eq(T.variants.active, true), eq(T.products.status, "active"), ne(T.products.kind, "addon")))
+      .where(and(eq(T.variants.active, true), eq(T.products.status, "active")))
       .orderBy(asc(T.products.title), asc(T.variants.position));
     products = rows.map(({ v, p }) => {
       const a = availableQuantity(v);
@@ -46,7 +45,6 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         available: Number.isFinite(a) ? a : null,
       };
     });
-    shippingDefault = (await getSetting(db, "shipping.fallback_rates")).doorDefaultCents;
   }
   const [first, ...rest] = q.name.split(/\s+/);
   const statusButtons = (["declined", "closed", "new"] as const).filter(
@@ -67,7 +65,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         }
         action={
           <Link href="/admin/quotes" className={buttonClass("secondary")}>
-            All quotes
+            All enquiries
           </Link>
         }
       />
@@ -76,19 +74,38 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           <Card>
             <CardHeader
               title="What they asked for"
-              description={q.neededBy ? `Needed by ${q.neededBy}` : undefined}
+              description={q.neededBy ? `For ${formatDay(q.neededBy)}` : "No date given"}
             />
-            <ul className="divide-y divide-line text-sm">
-              {q.items.map((i, n) => (
-                <li key={`${i.description}-${n}`} className="flex justify-between gap-4 px-6 py-3">
-                  <span>
-                    {i.description}
-                    {i.sizes ? <span className="block text-[12px] text-muted">Sizes: {i.sizes}</span> : null}
-                  </span>
-                  <span className="font-medium">{i.quantity}</span>
-                </li>
-              ))}
-            </ul>
+            <dl className="grid grid-cols-2 gap-4 px-6 py-5 text-sm sm:grid-cols-3">
+              {(
+                [
+                  ["Occasion", q.occasion],
+                  ["Guests", q.guests],
+                  ["Venue", q.venue],
+                ] as const
+              ).map(([label, value]) =>
+                value ? (
+                  <div key={label}>
+                    <dt className="text-[12px] text-muted">{label}</dt>
+                    <dd className="font-medium">{value}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
+            {q.photoIds.length ? (
+              <div className="flex flex-wrap gap-3 px-6 pb-5">
+                {q.photoIds.map((photo) => (
+                  <a key={photo} href={`/admin/uploads/${photo}`} target="_blank" rel="noreferrer">
+                    {/* biome-ignore lint/performance/noImgElement: private photo, admin only */}
+                    <img
+                      src={`/admin/uploads/${photo}`}
+                      alt="Sent by the customer"
+                      className="h-28 w-28 rounded-[var(--radius-sm)] object-cover"
+                    />
+                  </a>
+                ))}
+              </div>
+            ) : null}
             {q.details ? (
               <p className="border-t border-line px-6 py-4 text-sm whitespace-pre-line text-ink-soft">
                 {q.details}
@@ -118,18 +135,19 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
             <Card>
               <CardHeader
                 title={order ? "Send a new quote" : "Send a quote"}
-                description="Set the price for each line. The customer is emailed a link to pay by card, BobPay or EFT. Stock on the quote is held until it expires."
+                description="Set the price for each line. The customer is emailed a link to pay."
               />
               <QuoteBuilder
                 quoteId={q.id}
                 products={products}
-                requested={q.items.map((i) => ({
-                  description: [i.description, i.sizes].filter(Boolean).join(", "),
-                  quantity: i.quantity,
-                }))}
+                requested={
+                  q.items.length
+                    ? q.items.map((i) => ({ description: i.description, quantity: i.quantity }))
+                    : [{ description: q.occasion ? `${q.occasion}: ` : "", quantity: 1 }]
+                }
                 contact={{ firstName: first ?? "", lastName: rest.join(" "), phone: q.phone }}
                 provinces={PROVINCES}
-                defaultShippingCents={shippingDefault}
+                defaultDate={q.neededBy ?? ""}
               />
             </Card>
           ) : null}

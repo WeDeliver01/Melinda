@@ -1,5 +1,5 @@
 import { and, desc, eq, gte, inArray } from "drizzle-orm";
-import { Cross, Heart, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -14,8 +14,10 @@ import { cached } from "@/server/cache";
 import { collectionFilter, listCollections, listProducts } from "@/server/catalog/queries";
 import { groupFaqs, listFaqs } from "@/server/content/site";
 import { getSetting } from "@/server/settings/service";
+import { Lightbox } from "@/store/lightbox";
 import { ProductCard, ProductGrid } from "@/store/product-card";
 import { Stars } from "@/store/reviews-section";
+import { SliderStrip } from "@/store/slider-strip";
 import { buttonClass } from "@/ui/button";
 import { cn } from "@/ui/cn";
 import { type MediaRef, mediaSrc, mediaSrcSet } from "@/ui/media";
@@ -24,24 +26,23 @@ import { RichText } from "@/ui/rich-text";
 type Media = Map<string, MediaRef>;
 type Props<T extends SectionType> = { s: SectionSettings<T>; media: Media; first: boolean };
 
-const TONE: Record<string, string> = {
-  light: "bg-paper text-ink",
-  mist: "bg-mist text-ink",
-  ink: "bg-ink text-paper",
-  gold: "bg-gold-tint text-ink",
-};
-const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
+const TONE: Record<string, string> = { light: "", mist: "bg-mist" };
+const wrap = "store-wrap";
+/** Room above and below a section, as on the original. */
+const pad = "py-12 sm:py-16";
 
 function Img({
   m,
   sizes,
   className,
   priority,
+  alt,
 }: {
   m: MediaRef;
   sizes: string;
   className?: string;
   priority?: boolean;
+  alt?: string;
 }) {
   return (
     // biome-ignore lint/performance/noImgElement: served pre-sized from /media
@@ -49,7 +50,7 @@ function Img({
       src={mediaSrc(m, 1280)}
       srcSet={mediaSrcSet(m)}
       sizes={sizes}
-      alt={m.alt ?? ""}
+      alt={alt ?? m.alt ?? ""}
       width={m.width}
       height={m.height}
       loading={priority ? "eager" : "lazy"}
@@ -59,85 +60,226 @@ function Img({
   );
 }
 
-function Btn({
-  href,
-  label,
-  variant = "primary",
-}: {
-  href: string;
-  label: string;
-  variant?: "primary" | "secondary" | "gold";
-}) {
-  if (!href || !label) return null;
-  return href.startsWith("https://") ? (
-    <a href={href} className={buttonClass(variant, "lg")} target="_blank" rel="noopener noreferrer">
-      {label}
+/** A link inside the site, or a new tab for another site. */
+function SmartLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return /^(https:|mailto:|tel:)/.test(href) ? (
+    <a
+      href={href}
+      className={className}
+      {...(href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {children}
     </a>
   ) : (
-    <Link href={href} className={buttonClass(variant, "lg")}>
-      {label}
+    <Link href={href} className={className}>
+      {children}
     </Link>
   );
 }
 
+function Btn({
+  href,
+  label,
+  variant = "brand",
+}: {
+  href: string;
+  label: string;
+  variant?: "brand" | "secondary";
+}) {
+  if (!href || !label) return null;
+  return (
+    <SmartLink
+      href={href}
+      className={buttonClass(variant, "lg", "heading-small h-auto min-h-12 px-[30px] py-[11px] text-center")}
+    >
+      {label}
+    </SmartLink>
+  );
+}
+
+/** The page's first heading is gold italics (h1); later ones are capitals (h2). */
 function Heading({
   children,
-  as = "h2",
+  first,
   className,
 }: {
   children: ReactNode;
-  as?: "h1" | "h2";
+  first?: boolean;
   className?: string;
 }) {
-  const Tag = as;
-  return <Tag className={cn("font-display text-3xl font-medium sm:text-4xl", className)}>{children}</Tag>;
+  return first ? (
+    <h1 className={cn("heading-page", className)}>{children}</h1>
+  ) : (
+    <h2 className={cn("heading-section", className)}>{children}</h2>
+  );
 }
 
-function Hero({ s, media, first }: Props<"hero">) {
-  const img = s.imageId ? media.get(s.imageId) : undefined;
-  const H = first ? "h1" : "h2";
-  const left = s.align === "left";
-  const content = (
-    <div className={cn("flex flex-col", left ? "items-start text-left" : "items-center text-center")}>
-      {s.eyebrow ? (
-        <p
-          className={cn(
-            "text-[12px] font-medium tracking-[0.24em] uppercase",
-            img ? "text-gold" : "text-gold-deep",
-          )}
-        >
-          {s.eyebrow}
-        </p>
-      ) : null}
-      <H className="mt-6 font-display text-5xl leading-[1.02] font-medium tracking-[-0.01em] sm:text-7xl lg:text-8xl">
-        {s.heading}
-        {s.headingSecond ? (
-          <>
-            <br />
-            <span className="italic">{s.headingSecond}</span>
-          </>
-        ) : null}
-      </H>
-      {s.body ? (
-        <p className={cn("mt-8 max-w-xl text-lg", img ? "text-paper/85" : "text-muted")}>{s.body}</p>
-      ) : null}
-      <div className={cn("mt-10 flex flex-wrap gap-3", left ? "" : "justify-center")}>
-        <Btn href={s.primaryHref} label={s.primaryLabel} variant={img ? "gold" : "primary"} />
-        <Btn href={s.secondaryHref} label={s.secondaryLabel} variant="secondary" />
-      </div>
-    </div>
-  );
-  if (!img) return <section className={cn(wrap, "pt-24 pb-20 sm:pt-32")}>{content}</section>;
+function Slider({ s, media, first }: Props<"slider">) {
+  const slides = s.items.flatMap((x) => {
+    const m = media.get(x.imageId);
+    return m ? [{ m, href: x.href }] : [];
+  });
+  if (!slides.length) return null;
   return (
-    <section className="relative isolate flex min-h-[78vh] items-end overflow-hidden bg-ink text-paper">
-      <Img
-        m={img}
-        sizes="100vw"
-        priority={first}
-        className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
-      />
-      <div className="absolute inset-0 -z-10 bg-ink/40" aria-hidden />
-      <div className={cn(wrap, "w-full pt-32 pb-20")}>{content}</div>
+    <SliderStrip seconds={s.seconds}>
+      {slides.map(({ m, href }, i) => {
+        const img = (
+          <Img
+            m={m}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
+            priority={first && i < 3}
+            className="aspect-[2/3] h-full w-full object-cover"
+          />
+        );
+        return (
+          <li key={`${m.id}-${i}`} className="w-[85%] shrink-0 snap-start sm:w-1/2 lg:w-1/3">
+            {href ? <SmartLink href={href}>{img}</SmartLink> : img}
+          </li>
+        );
+      })}
+    </SliderStrip>
+  );
+}
+
+function Statement({ s, first }: Props<"statement">) {
+  const Tag = first ? "h1" : "p";
+  return (
+    <section className={cn(TONE[s.tone], "mt-[5px] pt-[6%] pb-[8%] text-center")}>
+      <div className={wrap}>
+        <Tag className="heading-page text-[20px] sm:text-[24px]">{s.text}</Tag>
+        {s.second ? <p className="heading-section mt-4">{s.second}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+/** A white-framed photo with a translucent plate in the middle two thirds. */
+function Banner({ s, media, first }: Props<"banner">) {
+  const img = s.imageId ? media.get(s.imageId) : undefined;
+  return (
+    <section className="photo-frame relative isolate m-[10px] py-[22%] sm:py-[15%]">
+      {img ? (
+        <Img
+          m={img}
+          sizes="100vw"
+          priority={first}
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+      ) : (
+        <div className="absolute inset-0 -z-10 bg-mist" aria-hidden />
+      )}
+      <div className="mx-auto w-[calc(100%-2rem)] bg-paper/80 px-4 pt-[2%] pb-[4%] text-center sm:w-2/3">
+        {first ? (
+          <h1 className="heading-page">{s.heading}</h1>
+        ) : (
+          <h2 className="heading-page">{s.heading}</h2>
+        )}
+        {s.quote ? <p className="heading-section">{s.quote}</p> : null}
+        {s.buttonLabel ? (
+          <div className="mt-5">
+            <Btn href={s.buttonHref} label={s.buttonLabel} />
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function Tiles({ s, media }: Props<"tiles">) {
+  const items = s.items.filter((x) => x.title);
+  if (!items.length) return null;
+  return (
+    <section className={cn(wrap, "py-[8%]")}>
+      <ul
+        className={cn(
+          "grid grid-cols-1 gap-[30px]",
+          items.length === 2 || items.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3",
+        )}
+      >
+        {items.map((t, i) => {
+          const m = media.get(t.imageId);
+          const inner = (
+            <>
+              {m ? (
+                <Img
+                  m={m}
+                  alt=""
+                  sizes="(min-width: 640px) 350px, 90vw"
+                  className="aspect-[2/3] h-full w-full object-cover transition duration-250 group-hover:scale-[1.2] motion-reduce:transform-none"
+                />
+              ) : (
+                <div className="aspect-[2/3] bg-mist" />
+              )}
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="heading-page m-[25px] bg-paper/80 px-[25px] py-[10px]">{t.title}</span>
+              </span>
+            </>
+          );
+          return (
+            <li key={`${t.title}-${i}`}>
+              {t.href ? (
+                <SmartLink href={t.href} className="group relative block overflow-hidden">
+                  {inner}
+                </SmartLink>
+              ) : (
+                <div className="group relative overflow-hidden">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+const COLUMNS: Record<number, string> = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-3 lg:grid-cols-4",
+  5: "sm:grid-cols-3 lg:grid-cols-5",
+};
+
+function Gallery({ s, media, first }: Props<"gallery">) {
+  const photos = s.items.flatMap((x) => {
+    const m = media.get(x.imageId);
+    return m ? [{ src: mediaSrc(m, 1280), alt: x.caption || m.alt || "", caption: x.caption, m }] : [];
+  });
+  if (!photos.length) return null;
+  return (
+    <section className={cn(wrap, pad)}>
+      {s.heading ? (
+        <Heading first={first} className="mb-8 text-center">
+          {s.heading}
+        </Heading>
+      ) : null}
+      <Lightbox
+        photos={photos.map(({ src, alt, caption }) => ({ src, alt, caption }))}
+        className={cn("grid grid-cols-2 gap-5", COLUMNS[s.columns])}
+      >
+        {photos.map(({ m, alt }, i) => (
+          <Img
+            key={`${m.id}-${i}`}
+            m={m}
+            alt={alt || `Photo ${i + 1}`}
+            sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+            className="aspect-[2/3] w-full object-cover transition duration-250 hover:opacity-90"
+          />
+        ))}
+      </Lightbox>
+    </section>
+  );
+}
+
+function Buttons({ s }: Props<"buttons">) {
+  if (!s.text && !s.primaryLabel) return null;
+  return (
+    <section className={cn(wrap, pad, "text-center")}>
+      {s.text ? <p className="mx-auto mb-7 max-w-2xl whitespace-pre-line">{s.text}</p> : null}
+      <div className="flex flex-wrap justify-center gap-4">
+        <Btn href={s.primaryHref} label={s.primaryLabel} />
+        <Btn href={s.secondaryHref} label={s.secondaryLabel} />
+      </div>
     </section>
   );
 }
@@ -161,17 +303,10 @@ async function Products({ s }: Props<"product_grid">) {
   });
   if (!products.length) return null;
   return (
-    <section className={wrap}>
-      <div className="mb-8 flex items-end justify-between gap-4">
-        {s.heading ? <Heading>{s.heading}</Heading> : <span />}
-        {s.viewAllHref ? (
-          <Link href={s.viewAllHref} className="text-[14px] text-ink-soft hover:text-ink">
-            View all
-          </Link>
-        ) : null}
-      </div>
+    <section className={cn(wrap, pad)}>
+      {s.heading ? <Heading className="mb-8 text-center">{s.heading}</Heading> : null}
       {s.layout === "row" ? (
-        <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8">
+        <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
           {products.map((p) => (
             <div key={p.id} className="w-[46%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
               <ProductCard p={p} />
@@ -181,6 +316,11 @@ async function Products({ s }: Props<"product_grid">) {
       ) : (
         <ProductGrid products={products} />
       )}
+      {s.viewAllHref ? (
+        <div className="mt-10 text-center">
+          <Btn href={s.viewAllHref} label="View all" />
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -189,26 +329,28 @@ async function Collections({ s }: Props<"collection_grid">) {
   const collections = (await listCollections(getDb())).slice(0, s.limit);
   if (!collections.length) return null;
   return (
-    <section className={wrap}>
-      {s.heading ? <Heading className="mb-8">{s.heading}</Heading> : null}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <section className={cn(wrap, pad)}>
+      {s.heading ? <Heading className="mb-8 text-center">{s.heading}</Heading> : null}
+      <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
         {collections.map((c) => (
           <Link
             key={c.id}
             href={`/collections/${c.slug}`}
-            className="group relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-ink"
+            className="group relative block aspect-[4/5] overflow-hidden bg-mist"
           >
             {c.image ? (
               <Img
                 m={c.image}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.03]"
+                alt=""
+                sizes="(min-width: 1024px) 260px, (min-width: 768px) 30vw, 45vw"
+                className="h-full w-full object-cover transition duration-250 group-hover:scale-110 motion-reduce:transform-none"
               />
             ) : null}
-            <div className="absolute inset-0 flex flex-col justify-end bg-ink/35 p-6">
-              <span className="font-display text-2xl text-paper">{c.title}</span>
-              <span className="mt-1 text-[13px] text-gold">Shop now</span>
-            </div>
+            <span className="absolute inset-0 flex items-center justify-center p-3">
+              <span className="heading-page bg-paper/80 px-4 py-2 text-center text-[19px] sm:text-[22px]">
+                {c.title}
+              </span>
+            </span>
           </Link>
         ))}
       </div>
@@ -216,146 +358,47 @@ async function Collections({ s }: Props<"collection_grid">) {
   );
 }
 
-function Split({ s, media }: Props<"split">) {
+function Split({ s, media, first }: Props<"split">) {
   const img = s.imageId ? media.get(s.imageId) : undefined;
-  const dark = s.tone === "ink";
+  const third = s.imageWidth === "third";
   return (
-    <section className={cn(TONE[s.tone], s.tone !== "light" && "py-20")}>
-      <div className={cn(wrap, "grid items-center gap-10 lg:grid-cols-2 lg:gap-20")}>
+    <section className={cn(TONE[s.tone], s.overlap ? "pb-[8%]" : pad)}>
+      <div
+        className={cn(
+          wrap,
+          "grid items-start gap-x-[30px] gap-y-8",
+          img && (third ? "md:grid-cols-3" : "md:grid-cols-2"),
+        )}
+      >
         {img ? (
           <div
             className={cn(
-              "overflow-hidden rounded-[var(--radius-xl)]",
-              s.imageSide === "right" && "lg:order-2",
+              "relative mx-auto w-full max-w-md",
+              s.imageSide === "right" && "md:order-2",
+              s.overlap && "-mt-[50px] md:-mt-[80px]",
             )}
           >
             <Img
               m={img}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="aspect-[4/5] h-full w-full object-cover"
+              sizes={third ? "(min-width: 768px) 350px, 90vw" : "(min-width: 768px) 535px, 90vw"}
+              className="photo-frame h-auto w-full"
             />
           </div>
         ) : null}
-        <div className={cn(!img && "lg:col-span-2 lg:mx-auto lg:max-w-2xl lg:text-center")}>
-          {s.heading ? <Heading className="mb-6">{s.heading}</Heading> : null}
-          <RichText
-            text={s.body}
-            className={dark ? "text-paper/80 [&_a]:text-gold [&_h2]:text-paper [&_h3]:text-paper" : undefined}
-          />
+        <div className={cn(img && third && "md:col-span-2", img ? "md:py-[4%]" : "mx-auto max-w-3xl")}>
+          {s.heading ? (
+            <Heading first={first} className="mb-5">
+              {s.heading}
+            </Heading>
+          ) : null}
+          <RichText text={s.body} />
           {s.buttonLabel ? (
-            <div className="mt-8">
-              <Btn href={s.buttonHref} label={s.buttonLabel} variant={dark ? "gold" : "primary"} />
+            <div className="mt-[30px]">
+              <Btn href={s.buttonHref} label={s.buttonLabel} />
             </div>
           ) : null}
         </div>
       </div>
-    </section>
-  );
-}
-
-function Verse({ s }: Props<"verse">) {
-  return (
-    <section className={cn(TONE[s.tone], "py-24 sm:py-32")}>
-      <figure className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <div
-          className={cn("mx-auto mb-10 h-px w-16", s.tone === "ink" ? "bg-gold" : "bg-gold-deep")}
-          aria-hidden
-        />
-        <blockquote className="font-display text-3xl leading-snug font-medium italic sm:text-5xl">
-          {s.text}
-        </blockquote>
-        {s.reference ? (
-          <figcaption
-            className={cn(
-              "mt-8 text-[13px] font-medium tracking-[0.2em] uppercase",
-              s.tone === "ink" ? "text-gold" : "text-gold-deep",
-            )}
-          >
-            {s.reference}
-          </figcaption>
-        ) : null}
-      </figure>
-    </section>
-  );
-}
-
-/** The link the section shipped with before it found the live shirts itself. */
-const LEGACY_BAPTISM_HREF = "/collections/baptism";
-
-/**
- * Where "Personalise a baptism shirt" goes. A link set in Design wins. Otherwise it follows what
- * is live: the shirt itself when there is one, the baptism collection (or a search) when there
- * are several. Null when nothing is on sale.
- */
-async function baptismLink(set: string, live: { slug: string }[]): Promise<string | null> {
-  const custom = set.trim();
-  if (custom && custom !== LEGACY_BAPTISM_HREF) return custom;
-  if (!live.length) return null;
-  if (live.length === 1) return `/products/${live[0]!.slug}`;
-  const collection = (await listCollections(getDb())).find((c) => c.slug === "baptism");
-  return collection ? LEGACY_BAPTISM_HREF : "/search?q=baptism";
-}
-
-async function BaptismCta({ s, media }: Props<"baptism_cta">) {
-  const live = await listProducts(getDb(), { kinds: ["baptism"], limit: 12 });
-  const href = await baptismLink(s.buttonHref, live);
-  // Nothing to sell and nowhere chosen to send people: leave the section out.
-  if (!href) return null;
-  // A photo chosen in Design wins and fills the panel; otherwise the live shirt's own product
-  // photo, shown whole on white so none of the shirt is cut off.
-  const chosen = s.imageId ? media.get(s.imageId) : undefined;
-  const img = chosen ?? live.find((p) => p.image)?.image ?? undefined;
-  const whole = !chosen;
-  return (
-    <section className={wrap}>
-      <div className="grid grid-cols-1 overflow-hidden rounded-[var(--radius-xl)] bg-ink text-paper lg:grid-cols-2">
-        <div className="flex flex-col justify-center p-10 sm:p-14">
-          <p className="text-[12px] font-medium tracking-[0.24em] text-gold uppercase">Personalised</p>
-          <h2 className="mt-4 font-display text-4xl font-medium sm:text-5xl">{s.heading}</h2>
-          {s.body ? <p className="mt-6 max-w-md text-[16px] text-paper/80">{s.body}</p> : null}
-          <div className="mt-8">
-            <Btn href={href} label={s.buttonLabel} variant="gold" />
-          </div>
-        </div>
-        {img ? (
-          <Link
-            href={href}
-            tabIndex={-1}
-            aria-hidden="true"
-            className={cn(
-              "relative block aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[26rem]",
-              whole && "bg-paper",
-            )}
-          >
-            <Img
-              m={img}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={cn(
-                "absolute inset-0 h-full w-full",
-                whole ? "object-contain p-4 sm:p-6" : "object-cover",
-              )}
-            />
-          </Link>
-        ) : (
-          <div className="hidden items-center justify-center border-l border-paper/10 lg:flex" aria-hidden>
-            <Cross size={120} strokeWidth={0.6} className="text-gold" />
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-async function GiftBoxes({ s }: Props<"gift_boxes">) {
-  const products = await listProducts(getDb(), { kinds: ["gift_box"], limit: s.limit });
-  if (!products.length) return null;
-  return (
-    <section className={wrap}>
-      <div className="mb-10 max-w-2xl">
-        <Heading>{s.heading}</Heading>
-        {s.body ? <p className="mt-4 text-[16px] text-muted">{s.body}</p> : null}
-      </div>
-      <ProductGrid products={products} />
     </section>
   );
 }
@@ -382,7 +425,7 @@ async function Testimonials({ s }: Props<"testimonials">) {
   }
   if (!items.length) return null;
   return (
-    <section className={wrap}>
+    <section className={cn(wrap, pad)}>
       {s.heading ? <Heading className="mb-10 text-center">{s.heading}</Heading> : null}
       <div
         className={cn(
@@ -395,9 +438,9 @@ async function Testimonials({ s }: Props<"testimonials">) {
         )}
       >
         {items.map((t, i) => (
-          <figure key={i} className="flex flex-col rounded-[var(--radius-lg)] border border-line p-7">
+          <figure key={i} className="flex flex-col bg-mist p-7 text-center">
             {t.rating ? <Stars value={t.rating} /> : null}
-            <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-ink-soft">
+            <blockquote className="mt-4 flex-1 text-[16px] italic">
               {t.quote.length > 320 ? `${t.quote.slice(0, 317)}...` : t.quote}
             </blockquote>
             <figcaption className="mt-6 text-[14px]">
@@ -418,19 +461,15 @@ function TrustBar(_: Props<"trust_bar">) {
 
 function Text({ s, first }: Props<"rich_text">) {
   return (
-    <section
-      className={cn(
-        "mx-auto px-5 sm:px-8",
-        s.width === "narrow" ? "max-w-3xl" : "max-w-5xl",
-        first && "pt-16",
-      )}
-    >
-      {s.heading ? (
-        <Heading as={first ? "h1" : "h2"} className={cn("mb-8", first && "text-4xl sm:text-5xl")}>
-          {s.heading}
-        </Heading>
-      ) : null}
-      <RichText text={s.body} />
+    <section className={cn("store-wrap", pad)}>
+      <div className={cn("mx-auto", s.width === "narrow" && "max-w-3xl")}>
+        {s.heading ? (
+          <Heading first={first} className="mb-6 text-center">
+            {s.heading}
+          </Heading>
+        ) : null}
+        <RichText text={s.body} />
+      </div>
     </section>
   );
 }
@@ -448,38 +487,36 @@ export async function FaqList({
   if (!faqs.length) return null;
   const groups = groupFaqs(faqs);
   return (
-    <section className={cn("mx-auto max-w-3xl px-5 sm:px-8", first && "pt-16")}>
-      {heading ? (
-        <Heading as={first ? "h1" : "h2"} className="mb-8">
-          {heading}
-        </Heading>
-      ) : null}
-      <div className="space-y-10">
-        {groups.map((g) => (
-          <div key={g.group}>
-            {groups.length > 1 || !group ? (
-              <h3 className="mb-3 text-[12px] font-medium tracking-[0.14em] text-muted uppercase">
-                {g.group}
-              </h3>
-            ) : null}
-            <div className="divide-y divide-line border-y border-line">
-              {g.items.map((f) => (
-                <details key={f.id} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium">
-                    {f.question}
-                    <span
-                      className="text-xl leading-none text-muted transition group-open:rotate-45"
-                      aria-hidden
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <RichText text={f.answer} className="mt-3 text-[15px]" />
-                </details>
-              ))}
+    <section className={cn("store-wrap", pad)}>
+      <div className="mx-auto max-w-3xl">
+        {heading ? (
+          <Heading first={first} className="mb-8 text-center">
+            {heading}
+          </Heading>
+        ) : null}
+        <div className="space-y-10">
+          {groups.map((g) => (
+            <div key={g.group}>
+              {groups.length > 1 ? <h3 className="heading-small mb-3 text-gold-deep">{g.group}</h3> : null}
+              <div className="divide-y divide-line border-y border-line">
+                {g.items.map((f) => (
+                  <details key={f.id} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] [&::-webkit-details-marker]:hidden">
+                      {f.question}
+                      <span
+                        className="text-xl leading-none text-muted transition group-open:rotate-45"
+                        aria-hidden
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <RichText text={f.answer} className="mt-3" />
+                  </details>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -490,41 +527,35 @@ function Faq({ s, first }: Props<"faq">) {
 }
 
 export async function ContactBlock({ s }: { s: SectionSettings<"contact"> }) {
-  const p = await getSetting(getDb(), "store.profile");
+  const [p, studio] = await Promise.all([
+    getSetting(getDb(), "store.profile"),
+    getSetting(getDb(), "fulfilment.studio"),
+  ]);
   const wa = p.whatsappNumber.replace(/[^\d]/g, "");
-  const address = [p.addressLine1, p.addressLine2, p.city, p.province, p.postalCode]
-    .filter(Boolean)
-    .join(", ");
   const rows = [
-    s.showEmail && p.supportEmail
-      ? { icon: Mail, label: p.supportEmail, href: `mailto:${p.supportEmail}` }
-      : null,
     s.showPhone && p.supportPhone
       ? { icon: Phone, label: p.supportPhone, href: `tel:${p.supportPhone.replace(/\s/g, "")}` }
       : null,
-    s.showWhatsApp && wa ? { icon: MessageCircle, label: "WhatsApp us", href: `https://wa.me/${wa}` } : null,
-    s.showAddress && address ? { icon: Heart, label: address, href: "" } : null,
+    s.showEmail && p.supportEmail
+      ? { icon: Mail, label: p.supportEmail, href: `mailto:${p.supportEmail}` }
+      : null,
+    s.showWhatsApp && wa ? { icon: MessageCircle, label: "WhatsApp", href: `https://wa.me/${wa}` } : null,
+    s.showArea && studio.area ? { icon: MapPin, label: studio.area, href: "" } : null,
   ].filter((r) => r !== null);
   return (
-    <section className="mx-auto max-w-3xl px-5 sm:px-8">
-      <div className="rounded-[var(--radius-xl)] bg-mist p-10 text-center">
+    <section className={cn(wrap, pad)}>
+      <div className="mx-auto max-w-3xl bg-mist p-10 text-center">
         {s.heading ? <Heading>{s.heading}</Heading> : null}
-        {s.body ? <p className="mt-3 text-muted">{s.body}</p> : null}
+        {s.body ? <p className="mt-3 whitespace-pre-line">{s.body}</p> : null}
         {rows.length ? (
-          <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px]">
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2">
             {rows.map((r) => (
               <li key={r.label} className="flex items-center gap-2">
-                <r.icon size={17} strokeWidth={1.6} className="text-gold-deep" aria-hidden />
+                <r.icon size={16} strokeWidth={1.4} className="text-gold-deep" aria-hidden />
                 {r.href ? (
-                  <a
-                    href={r.href}
-                    className="hover:underline"
-                    {...(r.href.startsWith("https://")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
+                  <SmartLink href={r.href} className="hover:text-gold-deep">
                     {r.label}
-                  </a>
+                  </SmartLink>
                 ) : (
                   r.label
                 )}
@@ -543,13 +574,15 @@ function Contact({ s }: Props<"contact">) {
 
 // biome-ignore lint/suspicious/noExplicitAny: each renderer receives its own section's parsed settings
 const RENDERERS: Record<SectionType, (p: Props<any>) => ReactNode | Promise<ReactNode>> = {
-  hero: Hero,
+  slider: Slider,
+  statement: Statement,
+  banner: Banner,
+  tiles: Tiles,
+  gallery: Gallery,
+  buttons: Buttons,
   product_grid: Products,
   collection_grid: Collections,
   split: Split,
-  verse: Verse,
-  baptism_cta: BaptismCta,
-  gift_boxes: GiftBoxes,
   testimonials: Testimonials,
   trust_bar: TrustBar,
   rich_text: Text,
@@ -569,15 +602,17 @@ export async function Sections({ sections }: { sections: PageSection[] }) {
   const media: Media = new Map(
     rows.map((m) => [m.id, { id: m.id, widths: m.widths, width: m.width, height: m.height, alt: m.alt }]),
   );
+  // The first section with words in it carries the page's main heading.
+  const main = visible.findIndex((x) => !["slider", "trust_bar", "tiles", "buttons"].includes(x.type));
   return (
-    <div className="space-y-24 pb-8 sm:space-y-28">
+    <div>
       {visible.map((sec, i) => {
         const type = sec.type as SectionType;
         const Render = RENDERERS[type];
         const settings = { ...SECTIONS[type].defaults, ...sec.settings };
         return (
           <div key={sec.id} data-section={type}>
-            <Render s={settings} media={media} first={i === 0} />
+            <Render s={settings} media={media} first={i === main || (i === 0 && type === "slider")} />
           </div>
         );
       })}

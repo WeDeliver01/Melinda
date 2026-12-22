@@ -16,9 +16,9 @@ const href = z
   );
 const text = (max: number) => z.string().trim().max(max);
 const media = z.union([z.uuid(), z.literal("")]);
-const tone = z.enum(["light", "mist", "ink", "gold"]);
+const tone = z.enum(["light", "mist"]);
 
-export const TRUST_ICONS = ["truck", "lock", "gift", "heart", "refresh", "cross", "star", "message"] as const;
+export const TRUST_ICONS = ["truck", "lock", "gift", "heart", "calendar", "cake", "star", "message"] as const;
 
 export type Field =
   | { key: string; label: string; type: "text" | "url"; help?: string; max?: number; placeholder?: string }
@@ -47,9 +47,7 @@ export type Field =
 const opts = <T extends string>(pairs: [T, string][]) => pairs.map(([value, label]) => ({ value, label }));
 const TONES = opts([
   ["light", "White"],
-  ["mist", "Soft grey"],
-  ["ink", "Black"],
-  ["gold", "Gold tint"],
+  ["mist", "Sage"],
 ]);
 
 interface Def<S extends z.ZodType> {
@@ -62,57 +60,146 @@ interface Def<S extends z.ZodType> {
 const def = <S extends z.ZodType>(d: Def<S>) => d;
 
 export const SECTIONS = {
-  hero: def({
-    label: "Hero",
-    description: "A large opening statement with buttons, on white or over a photo.",
+  slider: def({
+    label: "Photo slider",
+    description: "A row of photos that moves along by itself. Portrait photos work best.",
     schema: z.object({
-      eyebrow: text(60),
+      items: z.array(z.object({ imageId: media, href })).max(20),
+      seconds: z.number().int().min(0).max(20),
+    }),
+    defaults: { items: [], seconds: 5 },
+    fields: [
+      {
+        key: "items",
+        label: "Photos",
+        type: "list",
+        max: 20,
+        itemLabel: "photo",
+        fields: [
+          { key: "imageId", label: "Photo", type: "image" },
+          { key: "href", label: "Link (optional)", type: "url" },
+        ],
+      },
+      {
+        key: "seconds",
+        label: "Seconds between moves",
+        type: "number",
+        min: 0,
+        max: 20,
+        help: "0 keeps it still. It never moves for visitors who ask their device for less motion.",
+      },
+    ],
+  }),
+  statement: def({
+    label: "Statement",
+    description: "One or two sentences in gold italics on a sage band.",
+    schema: z.object({ text: text(600).min(1, "Required"), second: text(300), tone }),
+    defaults: {
+      text: "All our products are made-to-order with the finest ingredients and a lot of love.",
+      second: "",
+      tone: "mist",
+    },
+    fields: [
+      { key: "text", label: "Text", type: "textarea", rows: 3, max: 600 },
+      { key: "second", label: "Second line, in capitals (optional)", type: "text", max: 300 },
+      { key: "tone", label: "Background", type: "select", options: TONES },
+    ],
+  }),
+  banner: def({
+    label: "Photo banner",
+    description: "A wide photo with a white plate over it for a heading, a line and a button.",
+    schema: z.object({
+      imageId: media,
       heading: text(120).min(1, "Required"),
-      headingSecond: text(120),
-      body: text(400),
+      quote: text(200),
+      buttonLabel: text(40),
+      buttonHref: href,
+    }),
+    defaults: {
+      imageId: "",
+      heading: "The Experience",
+      quote: "When wedding cake artistry collides with the world of luxury.",
+      buttonLabel: "",
+      buttonHref: "",
+    },
+    fields: [
+      { key: "imageId", label: "Photo", type: "image", help: "Wide photos work best." },
+      { key: "heading", label: "Heading", type: "text", max: 120 },
+      { key: "quote", label: "Line below, in capitals", type: "text", max: 200 },
+      { key: "buttonLabel", label: "Button", type: "text", max: 40 },
+      { key: "buttonHref", label: "Button link", type: "url" },
+    ],
+  }),
+  tiles: def({
+    label: "Photo links",
+    description: "Photos in a row, each with a title and a link.",
+    schema: z.object({
+      items: z.array(z.object({ imageId: media, title: text(60).min(1, "Required"), href })).max(6),
+    }),
+    defaults: { items: [] },
+    fields: [
+      {
+        key: "items",
+        label: "Links",
+        type: "list",
+        max: 6,
+        itemLabel: "link",
+        fields: [
+          { key: "imageId", label: "Photo", type: "image" },
+          { key: "title", label: "Title", type: "text", max: 60 },
+          { key: "href", label: "Link", type: "url" },
+        ],
+      },
+    ],
+  }),
+  gallery: def({
+    label: "Photo gallery",
+    description: "A grid of photos. Visitors can open each one larger.",
+    schema: z.object({
+      heading: text(120),
+      items: z.array(z.object({ imageId: media, caption: text(120) })).max(60),
+      columns: z.number().int().min(2).max(5),
+    }),
+    defaults: { heading: "", items: [], columns: 5 },
+    fields: [
+      { key: "heading", label: "Heading", type: "text", max: 120 },
+      {
+        key: "items",
+        label: "Photos",
+        type: "list",
+        max: 60,
+        itemLabel: "photo",
+        fields: [
+          { key: "imageId", label: "Photo", type: "image" },
+          { key: "caption", label: "Caption (optional)", type: "text", max: 120 },
+        ],
+      },
+      { key: "columns", label: "Photos per row on a computer", type: "number", min: 2, max: 5 },
+    ],
+  }),
+  buttons: def({
+    label: "Buttons",
+    description: "A centred line of text with one or two buttons.",
+    schema: z.object({
+      text: text(400),
       primaryLabel: text(40),
       primaryHref: href,
       secondaryLabel: text(40),
       secondaryHref: href,
-      imageId: media,
-      align: z.enum(["center", "left"]),
     }),
     defaults: {
-      eyebrow: "",
-      heading: "Made new.",
-      headingSecond: "Worn with purpose.",
-      body: "Christian apparel, personalised baptism shirts and gift boxes, made with care.",
-      primaryLabel: "Shop the collection",
-      primaryHref: "/shop",
+      text: "",
+      primaryLabel: "Send an enquiry",
+      primaryHref: "/enquiry",
       secondaryLabel: "",
       secondaryHref: "",
-      imageId: "",
-      align: "center",
     },
     fields: [
-      { key: "eyebrow", label: "Small line above", type: "text", max: 60 },
-      { key: "heading", label: "Heading", type: "text", max: 120 },
-      { key: "headingSecond", label: "Second line (in italics)", type: "text", max: 120 },
-      { key: "body", label: "Text", type: "textarea", rows: 3, max: 400 },
+      { key: "text", label: "Text", type: "textarea", rows: 2, max: 400 },
       { key: "primaryLabel", label: "Main button", type: "text", max: 40 },
-      { key: "primaryHref", label: "Main button link", type: "url", placeholder: "/shop" },
+      { key: "primaryHref", label: "Main button link", type: "url", placeholder: "/enquiry" },
       { key: "secondaryLabel", label: "Second button", type: "text", max: 40 },
       { key: "secondaryHref", label: "Second button link", type: "url" },
-      {
-        key: "imageId",
-        label: "Background photo (optional)",
-        type: "image",
-        help: "Wide photos work best. Text turns white over a photo.",
-      },
-      {
-        key: "align",
-        label: "Alignment",
-        type: "select",
-        options: opts([
-          ["center", "Centred"],
-          ["left", "Left"],
-        ]),
-      },
     ],
   }),
   product_grid: def({
@@ -181,25 +268,29 @@ export const SECTIONS = {
     schema: z.object({
       imageId: media,
       heading: text(120),
-      body: text(2_000),
+      body: text(6_000),
       buttonLabel: text(40),
       buttonHref: href,
       imageSide: z.enum(["left", "right"]),
+      imageWidth: z.enum(["third", "half"]),
+      overlap: z.boolean(),
       tone,
     }),
     defaults: {
       imageId: "",
       heading: "Our story",
-      body: "Every piece is made to remind you who you are in Christ.",
+      body: "Tell your story here.",
       buttonLabel: "",
       buttonHref: "",
       imageSide: "left",
+      imageWidth: "third",
+      overlap: false,
       tone: "light",
     },
     fields: [
       { key: "imageId", label: "Photo", type: "image" },
       { key: "heading", label: "Heading", type: "text", max: 120 },
-      { key: "body", label: "Text", type: "richtext", rows: 5, max: 2_000 },
+      { key: "body", label: "Text", type: "richtext", rows: 8, max: 6_000 },
       { key: "buttonLabel", label: "Button", type: "text", max: 40 },
       { key: "buttonHref", label: "Button link", type: "url" },
       {
@@ -211,72 +302,17 @@ export const SECTIONS = {
           ["right", "Right"],
         ]),
       },
-      { key: "tone", label: "Background", type: "select", options: TONES },
-    ],
-  }),
-  verse: def({
-    label: "Verse or quote",
-    description: "A scripture or quote set large, with its reference.",
-    schema: z.object({ text: text(400).min(1, "Required"), reference: text(80), tone }),
-    defaults: {
-      text: "Therefore, if anyone is in Christ, the new creation has come: the old has gone, the new is here!",
-      reference: "2 Corinthians 5:17",
-      tone: "ink",
-    },
-    fields: [
-      { key: "text", label: "Verse or quote", type: "textarea", rows: 3, max: 400 },
-      { key: "reference", label: "Reference", type: "text", max: 80 },
-      { key: "tone", label: "Background", type: "select", options: TONES },
-    ],
-  }),
-  baptism_cta: def({
-    label: "Baptism call to action",
-    description: "Invite customers to personalise a baptism shirt.",
-    schema: z.object({
-      heading: text(120),
-      body: text(600),
-      buttonLabel: text(40),
-      buttonHref: href,
-      imageId: media,
-    }),
-    defaults: {
-      heading: "Getting baptised?",
-      body: "Mark the day with a shirt made for you: your name, your date and the verse that brought you here.",
-      buttonLabel: "Personalise a baptism shirt",
-      buttonHref: "",
-      imageId: "",
-    },
-    fields: [
-      { key: "heading", label: "Heading", type: "text", max: 120 },
-      { key: "body", label: "Text", type: "textarea", rows: 3, max: 600 },
-      { key: "buttonLabel", label: "Button", type: "text", max: 40 },
       {
-        key: "buttonHref",
-        label: "Button link",
-        type: "url",
-        help: "Leave blank to go to the baptism shirt on sale (or the baptism collection when there are several).",
+        key: "imageWidth",
+        label: "Photo width",
+        type: "select",
+        options: opts([
+          ["third", "A third"],
+          ["half", "Half"],
+        ]),
       },
-      {
-        key: "imageId",
-        label: "Photo (optional)",
-        type: "image",
-        help: "Leave blank to use the baptism shirt's own photo.",
-      },
-    ],
-  }),
-  gift_boxes: def({
-    label: "Gift boxes",
-    description: "Show your gift boxes with a short introduction.",
-    schema: z.object({ heading: text(120), body: text(600), limit: z.number().int().min(1).max(8) }),
-    defaults: {
-      heading: "Gifts with meaning",
-      body: "Curated boxes for baptisms, birthdays and new believers. Choose the contents and add a message card.",
-      limit: 4,
-    },
-    fields: [
-      { key: "heading", label: "Heading", type: "text", max: 120 },
-      { key: "body", label: "Text", type: "textarea", rows: 3, max: 600 },
-      { key: "limit", label: "How many", type: "number", min: 1, max: 8 },
+      { key: "overlap", label: "Let the photo overlap the section above", type: "boolean" },
+      { key: "tone", label: "Background", type: "select", options: TONES },
     ],
   }),
   testimonials: def({
@@ -320,7 +356,7 @@ export const SECTIONS = {
   trust_bar: def({
     label: "Trust bar",
     description:
-      "Short reassurances (delivery, secure payment, returns) shown along the top of the footer on every page. Set them on the home page.",
+      "Short reassurances (made to order, delivery, secure payment) shown along the top of the footer on every page. Set them on the home page.",
     schema: z.object({
       items: z
         .array(z.object({ icon: z.enum(TRUST_ICONS), title: text(40).min(1, "Required"), text: text(120) }))
@@ -330,13 +366,9 @@ export const SECTIONS = {
     }),
     defaults: {
       items: [
-        {
-          icon: "truck",
-          title: "Delivered nationwide",
-          text: "Pudo to your door or a Pudo locker.",
-        },
-        { icon: "lock", title: "Secure payment", text: "Card through Yoco or BobPay, or EFT." },
-        { icon: "gift", title: "Made to give", text: "Gift boxes with a handwritten message card." },
+        { icon: "cake", title: "Made to order", text: "Baked from scratch for your date." },
+        { icon: "truck", title: "Collect or delivery", text: "Tuesday to Saturday, by arrangement." },
+        { icon: "lock", title: "Secure payment", text: "Pay by card or EFT." },
       ],
       tone: "mist",
     },
@@ -357,8 +389,8 @@ export const SECTIONS = {
               ["lock", "Secure"],
               ["gift", "Gift"],
               ["heart", "Heart"],
-              ["refresh", "Returns"],
-              ["cross", "Cross"],
+              ["calendar", "Calendar"],
+              ["cake", "Cake"],
               ["star", "Star"],
               ["message", "Message"],
             ]),
@@ -415,7 +447,7 @@ export const SECTIONS = {
       showEmail: z.boolean(),
       showPhone: z.boolean(),
       showWhatsApp: z.boolean(),
-      showAddress: z.boolean(),
+      showArea: z.boolean(),
     }),
     defaults: {
       heading: "Get in touch",
@@ -423,7 +455,7 @@ export const SECTIONS = {
       showEmail: true,
       showPhone: true,
       showWhatsApp: true,
-      showAddress: false,
+      showArea: true,
     },
     fields: [
       { key: "heading", label: "Heading", type: "text", max: 80 },
@@ -431,7 +463,12 @@ export const SECTIONS = {
       { key: "showEmail", label: "Show email", type: "boolean" },
       { key: "showPhone", label: "Show phone", type: "boolean" },
       { key: "showWhatsApp", label: "Show WhatsApp", type: "boolean" },
-      { key: "showAddress", label: "Show address", type: "boolean" },
+      {
+        key: "showArea",
+        label: "Show the studio's area",
+        type: "boolean",
+        help: "Only the area, such as the suburb. The street address is sent with paid collection orders.",
+      },
     ],
   }),
 } as const;
@@ -499,11 +536,16 @@ export function validateSections(
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, sections };
 }
 
-/** Every media id the sections refer to, for loading images in one query. */
+/** Every media id the sections refer to, including those inside lists, for loading images in one query. */
 export function sectionMediaIds(sections: PageSection[]): string[] {
   const ids = new Set<string>();
-  for (const s of sections)
-    for (const [k, v] of Object.entries(s.settings))
-      if (k.endsWith("Id") && k !== "collectionId" && typeof v === "string" && v) ids.add(v);
+  const collect = (values: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(values)) {
+      if (Array.isArray(v)) {
+        for (const item of v) if (item && typeof item === "object") collect(item as Record<string, unknown>);
+      } else if (k.endsWith("Id") && k !== "collectionId" && typeof v === "string" && v) ids.add(v);
+    }
+  };
+  for (const s of sections) collect(s.settings);
   return [...ids];
 }

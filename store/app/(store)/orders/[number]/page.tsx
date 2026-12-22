@@ -30,7 +30,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8">
       <p className="text-[14px] text-muted">Order {order.number}</p>
-      <h1 className="mt-1 mb-10 font-display text-4xl font-medium sm:text-5xl">
+      <h1 className="mt-1 mb-10 heading-page">
         {order.paymentStatus === "paid" ? `Thank you, ${order.firstName}` : `Hi ${order.firstName}`}
       </h1>
       {["pending_payment", "awaiting_eft"].includes(order.status) ? (

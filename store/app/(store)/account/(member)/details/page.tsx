@@ -29,7 +29,7 @@ export default async function Details() {
         </p>
         <a
           href="/account/export"
-          className="mt-5 inline-flex h-11 items-center rounded-full border border-line px-6 text-[14px] hover:border-ink"
+          className="mt-5 inline-flex h-11 items-center border border-line px-6 text-[14px] hover:border-ink"
         >
           Download my data
         </a>

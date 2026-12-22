@@ -2,7 +2,6 @@ import { asc, eq, ne } from "drizzle-orm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/admin/action-form";
-import { KIND_LABELS } from "@/admin/labels";
 import { getDb, schema } from "@/db/client";
 import { Field, Input, Select, Textarea } from "@/ui/form";
 import { mediaSrc } from "@/ui/media";
@@ -25,7 +24,6 @@ export default async function CollectionEditor({ params }: { params: Promise<{ i
       .select({
         id: schema.products.id,
         title: schema.products.title,
-        kind: schema.products.kind,
         status: schema.products.status,
       })
       .from(schema.products)
@@ -100,28 +98,12 @@ export default async function CollectionEditor({ params }: { params: Promise<{ i
                 className="max-w-xs"
               >
                 <option value="manual">Hand-picked</option>
-                <option value="rule">Automatic, by type and tag</option>
+                <option value="rule">Automatic, by tag</option>
               </Select>
               <div className="rounded-[var(--radius-md)] bg-mist p-4">
                 <p className="mb-3 text-[13px] text-muted">
-                  Automatic: products of these types, and with any of these tags.
+                  Automatic: every product with any of these tags.
                 </p>
-                <div className="flex flex-wrap gap-4">
-                  {Object.entries(KIND_LABELS)
-                    .filter(([k]) => k !== "addon")
-                    .map(([k, l]) => (
-                      <label key={k} className="flex items-center gap-2 text-sm">
-                        <input
-                          type="checkbox"
-                          name="ruleKind"
-                          value={k}
-                          defaultChecked={c?.rule.kinds?.includes(k)}
-                          className="accent-ink"
-                        />{" "}
-                        {l}
-                      </label>
-                    ))}
-                </div>
                 <Input
                   name="ruleTags"
                   defaultValue={c?.rule.tags?.join(", ") ?? ""}
@@ -133,23 +115,19 @@ export default async function CollectionEditor({ params }: { params: Promise<{ i
               <div className="rounded-[var(--radius-md)] border border-line p-4">
                 <p className="mb-3 text-[13px] text-muted">Hand-picked products:</p>
                 <div className="grid grid-cols-1 max-h-80 gap-2 overflow-y-auto sm:grid-cols-2">
-                  {products
-                    .filter((p) => p.kind !== "addon")
-                    .map((p) => (
-                      <label key={p.id} className="flex items-center gap-2 text-sm">
-                        <input
-                          type="checkbox"
-                          name="product"
-                          value={p.id}
-                          defaultChecked={memberIds.has(p.id)}
-                          className="accent-ink"
-                        />
-                        {p.title}
-                        {p.status === "draft" ? (
-                          <span className="text-[12px] text-muted">(draft)</span>
-                        ) : null}
-                      </label>
-                    ))}
+                  {products.map((p) => (
+                    <label key={p.id} className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        name="product"
+                        value={p.id}
+                        defaultChecked={memberIds.has(p.id)}
+                        className="accent-ink"
+                      />
+                      {p.title}
+                      {p.status === "draft" ? <span className="text-[12px] text-muted">(draft)</span> : null}
+                    </label>
+                  ))}
                 </div>
               </div>
             </fieldset>

@@ -50,10 +50,7 @@ export default async function CartPage() {
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
                   <div className="flex justify-between gap-4">
                     <div>
-                      <Link
-                        href={`/products/${l.productSlug}`}
-                        className="text-[16px] hover:underline"
-                      >
+                      <Link href={`/products/${l.productSlug}`} className="text-[16px] hover:underline">
                         {l.productTitle}
                       </Link>
                       <LineDetails variantTitle={l.variantTitle} selections={l.selections} />

@@ -1,29 +1,55 @@
+import { Mail } from "lucide-react";
 import { cn } from "@/ui/cn";
 import { FastLink } from "@/ui/fast-link";
 import type { NavLink } from "./header";
 import { TRUST_ICON_COMPONENTS, type TrustPoint } from "./trust";
 
-const heading = "text-[12px] font-medium tracking-[0.14em] text-muted uppercase";
-
-function Links({ links, className }: { links: NavLink[]; className?: string }) {
+function Links({ label, links }: { label: string; links: NavLink[] }) {
   return (
-    <ul className={cn("mt-4 gap-x-6 text-[14px]", className)}>
-      {links.map((l) => (
-        <li key={`${l.href}${l.label}`} className="mb-2.5 break-inside-avoid">
-          <FastLink href={l.href} className="hover:underline">
-            {l.label}
-          </FastLink>
-        </li>
-      ))}
-    </ul>
+    <nav aria-label={label}>
+      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
+        {links.map((l) => (
+          <li key={`${l.href}${l.label}`}>
+            <FastLink href={l.href} className="text-[15px] hover:text-gold-deep">
+              {l.label}
+            </FastLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
+const Instagram = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    aria-hidden="true"
+  >
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+  </svg>
+);
+const Facebook = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+    <path d="M13.6 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V13h2.8v8z" />
+  </svg>
+);
+
+/** Three centred columns on sage with a hairline above, as on the original site. */
 export function StoreFooter({
   name,
   tagline,
   email,
   phone,
+  instagram,
+  facebook,
+  mark,
   shopLinks,
   infoLinks,
   trust,
@@ -32,79 +58,113 @@ export function StoreFooter({
   tagline: string;
   email: string;
   phone: string;
+  instagram: string;
+  facebook: string;
+  /** The round logo, shown in the middle. */
+  mark: string | null;
   shopLinks: NavLink[];
   infoLinks: NavLink[];
   /** From the home page's Trust bar section in Design. */
   trust: TrustPoint[];
 }) {
+  const social = "flex h-10 w-10 items-center justify-center hover:text-gold-deep";
   return (
-    <footer className="mt-16 border-t border-line bg-mist">
+    <footer className="mt-20 border-t border-[#b49778] bg-mist">
       {trust.length ? (
-        <div className="border-b border-line">
-          <ul
-            className={cn(
-              "mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 py-7 sm:px-8",
-              trust.length === 2 && "sm:grid-cols-2",
-              trust.length === 3 && "sm:grid-cols-3",
-              trust.length >= 4 && "sm:grid-cols-2 lg:grid-cols-4",
-            )}
-          >
-            {trust.map((t) => {
-              const Icon = TRUST_ICON_COMPONENTS[t.icon] ?? TRUST_ICON_COMPONENTS.truck;
-              return (
-                <li key={t.title} className="flex gap-3">
-                  <Icon size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-gold-deep" aria-hidden />
-                  <div>
-                    <p className="text-[14px] font-medium">{t.title}</p>
-                    {t.text ? <p className="mt-0.5 text-[13px] text-muted">{t.text}</p> : null}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <ul
+          className={cn(
+            "store-wrap grid grid-cols-1 gap-6 border-b border-line py-8 text-center",
+            trust.length === 2 && "sm:grid-cols-2",
+            trust.length === 3 && "sm:grid-cols-3",
+            trust.length >= 4 && "sm:grid-cols-2 lg:grid-cols-4",
+          )}
+        >
+          {trust.map((t) => {
+            const Icon = TRUST_ICON_COMPONENTS[t.icon] ?? TRUST_ICON_COMPONENTS.heart;
+            return (
+              <li key={t.title}>
+                <Icon size={22} strokeWidth={1.2} className="mx-auto mb-2 text-gold-deep" aria-hidden />
+                <p className="heading-small !text-[13px]">{t.title}</p>
+                {t.text ? <p className="text-[15px]">{t.text}</p> : null}
+              </li>
+            );
+          })}
+        </ul>
       ) : null}
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-8 px-5 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-12 lg:py-12">
-        <div className="sm:col-span-2 lg:col-span-4">
-          <p className="text-[14px] font-semibold tracking-[0.18em] uppercase">{name}</p>
-          {tagline ? (
-            <p className="mt-3 max-w-sm font-display text-xl text-ink-soft italic">{tagline}</p>
+      <div className="store-wrap grid grid-cols-1 items-center gap-10 pt-[4%] pb-8 text-center md:grid-cols-3">
+        <div className="heading-small space-y-1">
+          {phone ? (
+            <p>
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hover:text-gold-deep">
+                {phone}
+              </a>
+            </p>
           ) : null}
-          <div className="mt-5 h-px w-16 bg-gold" aria-hidden />
-          {email || phone ? (
-            <ul className="mt-5 space-y-1.5 text-[14px]">
-              {email ? (
-                <li>
-                  <a href={`mailto:${email}`} className="break-all hover:underline">
-                    {email}
-                  </a>
-                </li>
-              ) : null}
-              {phone ? (
-                <li>
-                  <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="text-ink-soft hover:underline">
-                    {phone}
-                  </a>
-                </li>
-              ) : null}
-            </ul>
+          {email ? (
+            <p>
+              <a
+                href={`mailto:${email}`}
+                className="text-[13px] !tracking-[0.12em] break-all hover:text-gold-deep"
+              >
+                {email}
+              </a>
+            </p>
           ) : null}
+          <div className="flex justify-center pt-2">
+            {instagram ? (
+              <a
+                href={instagram}
+                className={social}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <Instagram />
+              </a>
+            ) : null}
+            {facebook ? (
+              <a
+                href={facebook}
+                className={social}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <Facebook />
+              </a>
+            ) : null}
+            {email ? (
+              <a href={`mailto:${email}`} className={social} aria-label="Email">
+                <Mail size={21} strokeWidth={1.6} />
+              </a>
+            ) : null}
+          </div>
         </div>
-        <nav aria-label="Shop" className="lg:col-span-3 lg:col-start-6">
-          <p className={heading}>Shop</p>
-          <Links links={shopLinks} className="columns-2 sm:columns-1" />
-        </nav>
-        <nav aria-label="Help" className="lg:col-span-4 lg:col-start-9">
-          <p className={heading}>Help</p>
-          <Links links={infoLinks} className="columns-2" />
-        </nav>
+        <div>
+          {mark ? (
+            // biome-ignore lint/performance/noImgElement: served pre-sized from /media
+            <img
+              src={mark}
+              alt=""
+              width={200}
+              height={200}
+              loading="lazy"
+              className="mx-auto h-[200px] w-[200px] object-contain"
+            />
+          ) : (
+            <p className="heading-page">{name}</p>
+          )}
+        </div>
+        <div className="heading-small space-y-3">
+          <p>Copyright {new Date().getFullYear()}</p>
+          {tagline ? <p className="text-[13px] !tracking-[0.12em]">{tagline}</p> : null}
+        </div>
       </div>
 
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-[12px] text-muted sm:px-8">
-          © {new Date().getFullYear()} {name}
-        </p>
+      <div className="store-wrap space-y-3 border-t border-line py-6">
+        <Links label="Shop" links={shopLinks} />
+        <Links label="Help" links={infoLinks} />
       </div>
     </footer>
   );

@@ -26,7 +26,6 @@ export async function saveCollectionAction(
         description: String(form.get("description") ?? ""),
         kind,
         rule: {
-          kinds: form.getAll("ruleKind").map(String),
           tags: str(form, "ruleTags")
             .split(",")
             .map((t) => t.trim().toLowerCase())

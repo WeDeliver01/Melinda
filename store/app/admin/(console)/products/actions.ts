@@ -145,11 +145,7 @@ export async function savePriceBreaksAction(
 }
 
 /** The picker posts its rows as one JSON field, in display order. */
-export async function saveOptionSetsAction(
-  id: string,
-  _: ActionState,
-  form: FormData,
-): Promise<ActionState> {
+export async function saveOptionSetsAction(id: string, _: ActionState, form: FormData): Promise<ActionState> {
   const r = await runAdmin(async ({ tx, actor }) => {
     const parsed = linksSchema.safeParse(JSON.parse(str(form, "links") || "[]"));
     if (!parsed.success) throw new CatalogError("Check the choices and try again.");

@@ -3,15 +3,15 @@ import { SECTIONS } from "@/content/sections";
 import { ContactBlock, FaqList } from "@/store/sections/render";
 
 export const metadata: Metadata = {
-  title: "Questions",
-  description: "Answers about orders, delivery, sizing, personalisation and returns.",
+  title: "FAQ",
+  description: "Answers about ordering, payment, delivery, allergies and looking after your cake.",
 };
 
 export default function FaqPage() {
   return (
-    <div className="space-y-20">
-      <FaqList heading="Questions" first />
+    <>
+      <FaqList heading="Frequently asked questions" first />
       <ContactBlock s={{ ...SECTIONS.contact.defaults, heading: "Still need help?" }} />
-    </div>
+    </>
   );
 }

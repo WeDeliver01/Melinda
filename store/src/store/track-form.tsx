@@ -22,7 +22,7 @@ export function TrackForm() {
       <button
         type="submit"
         disabled={pending}
-        className="h-12 w-full rounded-full bg-ink text-[15px] font-medium text-paper disabled:opacity-40"
+        className="h-12 w-full bg-gold hover:bg-gold-deep heading-small text-paper disabled:opacity-40"
       >
         Find my order
       </button>

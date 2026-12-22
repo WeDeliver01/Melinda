@@ -37,9 +37,7 @@ export function WishlistButton({
       }
       className={cn(
         "inline-flex items-center gap-2 text-[14px] transition disabled:opacity-60",
-        compact
-          ? "text-ink-soft hover:text-ink"
-          : "h-12 rounded-full border border-line px-5 hover:border-ink",
+        compact ? "text-ink-soft hover:text-ink" : "h-12 border border-line px-5 hover:border-ink",
       )}
     >
       <Heart size={17} strokeWidth={1.6} className={optimistic ? "fill-gold stroke-gold-deep" : ""} />

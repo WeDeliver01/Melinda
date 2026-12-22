@@ -29,8 +29,7 @@ export async function saveUpload(db: DbOrTx, file: File): Promise<string> {
   return row!.id;
 }
 
-const removeFiles = (ids: string[]) =>
-  Promise.all(ids.map((id) => rm(uploadPath(id), { force: true })));
+const removeFiles = (ids: string[]) => Promise.all(ids.map((id) => rm(uploadPath(id), { force: true })));
 
 /** Delete the photos of these orders and enquiries, for a privacy request. */
 export async function deleteUploadsOf(db: DbOrTx, ownerIds: string[]): Promise<void> {

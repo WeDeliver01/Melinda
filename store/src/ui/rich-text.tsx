@@ -89,13 +89,13 @@ export function RichText({ text, className }: { text: string; className?: string
     switch (b.kind) {
       case "h2":
         return (
-          <h2 key={k} className="pt-4 font-display text-[28px] leading-tight font-medium text-ink">
+          <h2 key={k} className="heading-section pt-4">
             {inline(b.lines[0]!, k)}
           </h2>
         );
       case "h3":
         return (
-          <h3 key={k} className="pt-2 text-[18px] font-semibold tracking-[-0.01em] text-ink">
+          <h3 key={k} className="heading-small pt-2">
             {inline(b.lines[0]!, k)}
           </h3>
         );
@@ -117,5 +117,14 @@ export function RichText({ text, className }: { text: string; className?: string
         );
     }
   });
-  return <div className={cn("space-y-4 text-[16px] leading-relaxed text-ink-soft", className)}>{nodes}</div>;
+  return (
+    <div
+      className={cn(
+        "space-y-5 text-[16px] leading-[2] [&_p]:sm:text-justify [&_p]:sm:hyphens-auto",
+        className,
+      )}
+    >
+      {nodes}
+    </div>
+  );
 }

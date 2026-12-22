@@ -1,16 +1,14 @@
 "use server";
 
-import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { type ActionState, bool, runAdmin, str } from "@/admin/action";
-import { getDb, schema } from "@/db/client";
+import { getDb } from "@/db/client";
 import { actorFor, requireAdmin } from "@/server/auth/admin";
 import { isUserError } from "@/server/errors";
 import { once, submissionKey } from "@/server/idempotency";
 import { logger } from "@/server/logger";
 import "@/server/payments/register";
 import { ORDER_STATUSES, type OrderStatus } from "@/db/schema/commerce";
-import type { Actor } from "@/server/audit";
 import { enqueue } from "@/server/jobs/queue";
 import {
   addOrderNote,
@@ -19,10 +17,9 @@ import {
   OrderError,
   setOrderStatus,
 } from "@/server/orders/lifecycle";
+import { declineTrip, quoteTrip } from "@/server/orders/trips";
 import { confirmPendingRefund, refundOrder } from "@/server/payments/refunds";
 import { randsToCents } from "@/server/settings/fields";
-import { bookPudo, cancelPudo, trackPudo } from "@/server/shipping/pudo";
-import { createManualShipment, SHIPMENT_STATUS_LABELS } from "@/server/shipping/shipments";
 
 const done = (id: string) => {
   revalidatePath(`/admin/orders/${id}`);
@@ -173,80 +170,30 @@ export async function confirmRefundAction(
   });
 }
 
-/** Shared wrapper for actions that run their own transactions around a courier API call. */
-async function runCourier(orderId: string, fn: (actor: Actor) => Promise<string>): Promise<ActionState> {
-  const admin = await requireAdmin();
-  const actor = await actorFor(admin);
-  try {
-    const message = await fn(actor);
-    done(orderId);
-    revalidatePath("/admin/shipping");
-    return { ok: true, message, at: Date.now() };
-  } catch (err) {
-    if (isUserError(err))
-      return { ok: false, message: err.message, fieldErrors: err.fieldErrors, at: Date.now() };
-    logger.error({ err, orderId }, "courier action failed");
-    return { ok: false, message: "Something went wrong. The error has been logged.", at: Date.now() };
-  }
+/** Price a drive outside the delivery area. The customer is emailed a link to pay for it. */
+export async function quoteTripAction(orderId: string, _: ActionState, form: FormData): Promise<ActionState> {
+  // A double click must not send two trip quotes.
+  const key = submissionKey(form);
+  return once(getDb(), key && `trip:${orderId}:${key}`, () =>
+    runAdmin(async ({ tx, actor }) => {
+      const cents = randsToCents(str(form, "fee"));
+      if (Number.isNaN(cents))
+        throw new OrderError("Enter the fee for the trip.", { fee: "Enter an amount" });
+      const trip = await quoteTrip(tx, actor, orderId, { feeCents: cents, message: str(form, "message") });
+      done(orderId);
+      return `Trip quoted as order ${trip.number}. The customer has been emailed a link to pay.`;
+    }),
+  );
 }
 
-export async function bookPudoAction(orderId: string, _: ActionState, _form: FormData): Promise<ActionState> {
-  return runCourier(orderId, async (actor) => {
-    const s = await bookPudo(getDb(), actor, orderId);
-    const pin = (s.raw as { pincode?: string } | null)?.pincode;
-    return `Booked with Pudo. Waybill ${s.trackingReference ?? ""}.${pin ? ` Drop-off PIN ${pin}.` : ""} The customer has been emailed.`;
-  });
-}
-
-async function shipmentProvider(shipmentId: string) {
-  const [s] = await getDb()
-    .select({ provider: schema.shipments.provider })
-    .from(schema.shipments)
-    .where(eq(schema.shipments.id, shipmentId));
-  return s?.provider ?? null;
-}
-
-export async function manualShipmentAction(
+export async function declineTripAction(
   orderId: string,
   _: ActionState,
   form: FormData,
 ): Promise<ActionState> {
   return runAdmin(async ({ tx, actor }) => {
-    const carrier = str(form, "carrier");
-    await createManualShipment(tx, actor, orderId, {
-      carrier: carrier === "pudo" ? "pudo" : "other",
-      carrierName: str(form, "carrierName"),
-      trackingReference: str(form, "trackingReference"),
-      trackingUrl: str(form, "trackingUrl"),
-    });
+    await declineTrip(tx, actor, orderId, str(form, "message"));
     done(orderId);
-    return "Marked shipped. The customer has been emailed.";
-  });
-}
-
-export async function trackNowAction(
-  orderId: string,
-  shipmentId: string,
-  _: ActionState,
-  _form: FormData,
-): Promise<ActionState> {
-  return runCourier(orderId, async () => {
-    if ((await shipmentProvider(shipmentId)) !== "pudo")
-      throw new OrderError("Only parcels booked with Pudo from here are tracked automatically.");
-    const status = await getDb().transaction((tx) => trackPudo(tx, shipmentId));
-    return status ? `Tracking checked: ${SHIPMENT_STATUS_LABELS[status]}` : "The courier had no update.";
-  });
-}
-
-export async function cancelShipmentAction(
-  orderId: string,
-  shipmentId: string,
-  _: ActionState,
-  form: FormData,
-): Promise<ActionState> {
-  return runCourier(orderId, async (actor) => {
-    // Pudo bookings are cancelled with Pudo; anything else (recorded by hand) is only marked cancelled.
-    await cancelPudo(getDb(), actor, shipmentId, str(form, "reason") || "Cancelled by admin");
-    return "Shipment cancelled. The order is back to being prepared.";
+    return "The customer has been emailed. Refund the order or agree on collection with them.";
   });
 }

@@ -20,7 +20,7 @@ export default async function Collections() {
     <>
       <PageHeader
         title="Collections"
-        description="Groups of products shown together in the store, such as Baptism or New in."
+        description="Groups of products shown together in the store, such as Wedding cakes or Cupcakes."
         action={
           <Link href="/admin/collections/new" className={buttonClass()}>
             New collection

@@ -141,7 +141,12 @@ export async function importProductsCsv(db: DbOrTx, actor: Actor, text: string):
             existing?.leadTimeDays,
             null,
           ),
-          deliveryOnly: keep("delivery_only", (v) => /^(yes|true|1)$/i.test(v), existing?.deliveryOnly, false),
+          deliveryOnly: keep(
+            "delivery_only",
+            (v) => /^(yes|true|1)$/i.test(v),
+            existing?.deliveryOnly,
+            false,
+          ),
         };
         let productId: string;
         if (existing) {
@@ -206,8 +211,7 @@ export async function importProductsCsv(db: DbOrTx, actor: Actor, text: string):
           report.variants++;
         }
         await updateVariants(tx, actor, productId, updates);
-        if (status === "active")
-          await updateProduct(tx, actor, productId, { ...core, status: "active" });
+        if (status === "active") await updateProduct(tx, actor, productId, { ...core, status: "active" });
       });
     } catch (err) {
       report.errors.push(`${slug}: ${err instanceof Error ? err.message : String(err)}`);

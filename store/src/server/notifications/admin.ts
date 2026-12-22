@@ -55,7 +55,8 @@ export function sampleVars(appUrl: string): {
       responseDays: "2",
       name: "Thandi Mokoena",
       organisation: "",
-      details: "Date: Saturday, 9 January 2027\nGuests: 80\n\nA three tier semi-naked cake with fresh flowers.",
+      details:
+        "Date: Saturday, 9 January 2027\nGuests: 80\n\nA three tier semi-naked cake with fresh flowers.",
       productTitle: "Cupcakes",
       sku: "CUPCAKES",
       available: "3",
