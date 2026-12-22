@@ -59,12 +59,12 @@ describe("job queue", () => {
 
   it("retries with backoff, then dead-letters and raises a system event", async () => {
     await db.insert(schema.jobs).values({ type: "test.fail", payload: {}, maxAttempts: 2 });
-    const handlers = { "test.fail": async () => Promise.reject(new Error("courier down")) };
+    const handlers = { "test.fail": async () => Promise.reject(new Error("provider down")) };
 
     await runOnce({ db, workerId: "w", handlers });
     let [job] = await db.select().from(schema.jobs);
     expect(job?.status).toBe("pending");
-    expect(job?.lastError).toBe("courier down");
+    expect(job?.lastError).toBe("provider down");
     expect(job!.runAt.getTime()).toBeGreaterThan(Date.now() + 20_000);
 
     await db.update(schema.jobs).set({ runAt: new Date() });

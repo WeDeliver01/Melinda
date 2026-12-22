@@ -8,7 +8,7 @@ import { cleanEmail, endUserSessions, removeTotp, setPassword } from "@/server/a
  * Create an admin, or give an existing one a new password. The password is generated and shown
  * once, so it never ends up in the shell history.
  *
- *   docker compose -f compose.prod.yml run --rm migrate node dist/scripts/set-admin.mjs you@example.com
+ *   docker compose -f compose.prod.yml run --rm tools node dist/scripts/set-admin.mjs you@example.com
  *
  * --reset-2fa also turns off two-step sign-in (a lost phone). --revoke removes access.
  */

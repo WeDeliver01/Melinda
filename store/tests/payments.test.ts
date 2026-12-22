@@ -3,25 +3,22 @@ import { eq } from "drizzle-orm";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { schema } from "@/db/client";
 import { resetEnvCache } from "@/env";
-import { addToCart, ensureCart, loadCart } from "@/server/cart/service";
+import { addToCart, ensureCart } from "@/server/cart/service";
 import { resetKeyringCache } from "@/server/crypto/secretbox";
 import { getStoredCredentials, saveIntegration } from "@/server/integrations/service";
-import { type CreatedOrder, createOrderFromCart } from "@/server/orders/create";
+import type { CreatedOrder } from "@/server/orders/create";
 import { bobPaySignature, bobPayStatus } from "@/server/payments/bobpay";
 import { refundOrder } from "@/server/payments/refunds";
 import { startPayment } from "@/server/payments/start";
 import { processInbox, receiveWebhook } from "@/server/payments/webhooks";
 import { registerYocoWebhook, verifyYocoSignature } from "@/server/payments/yoco";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { COMMERCE_TABLES, placeOrder as checkOut, makeCake } from "./fixtures";
 import { actor, randomKey, resetTables, testDb } from "./helpers";
 
 beforeAll(() => {
   process.env.APP_ENCRYPTION_KEY = randomKey();
   process.env.APP_URL = "https://shop.example";
-  process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://x.supabase.co";
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_test";
   resetEnvCache();
   resetKeyringCache();
 });
@@ -65,7 +62,7 @@ async function enableBobPay(mode: "live" | "sandbox" = "live") {
   await saveIntegration(db, actor, "bobpay", {
     enabled: true,
     mode,
-    publicConfig: { accountCode: "BAC001" },
+    publicConfig: { accountCode: "TEST01" },
     secrets: { apiToken: "bp_token", passphrase: "pass phrase" },
   });
 }
@@ -75,24 +72,17 @@ async function placeOrder(
   stock = 5,
   qty = 2,
 ): Promise<CreatedOrder & { variantId: string }> {
-  const tee = await makeTee(db, {}, stock);
-  const v = tee.variants[0]!;
+  const cake = await makeCake(db, {}, stock);
+  const v = cake.variants[0]!;
   const cartId = await ensureCart(db, null);
   await addToCart(db, cartId, { variantId: v.id, quantity: qty });
-  const cart = await loadCart(db, cartId);
-  const option = (await getDeliveryOptions(db, cart!, address)).find((o) => o.method === "pudo_door")!;
-  const order = await db.transaction((tx) =>
-    createOrderFromCart(tx, cartId, {
-      email: "sipho@example.com",
-      phone: "0821234567",
-      firstName: "Sipho",
-      lastName: "Dlamini",
-      address,
-      quoteId: option.quoteId,
-      paymentMethod,
-      acceptTerms: true,
-    }),
-  );
+  const order = await checkOut(db, cartId, {
+    email: "sipho@example.com",
+    firstName: "Sipho",
+    lastName: "Dlamini",
+    address,
+    paymentMethod,
+  });
   return { ...order, variantId: v.id };
 }
 
@@ -278,8 +268,8 @@ describe("payments", () => {
       .mockResolvedValueOnce(
         jsonResponse({
           subscriptions: [
-            { id: "wh_old", name: "born-again-collective", url: "https://old.example/api/webhooks/yoco" },
-            { id: "wh_new", name: "born-again-collective", url: "https://shop.example/api/webhooks/yoco" },
+            { id: "wh_old", name: "melindas-kitchen", url: "https://old.example/api/webhooks/yoco" },
+            { id: "wh_new", name: "melindas-kitchen", url: "https://shop.example/api/webhooks/yoco" },
             { id: "wh_other", name: "someone-else", url: "https://other.example/hook" },
           ],
         }),
@@ -332,7 +322,7 @@ describe("payments", () => {
       status: "paid",
       email: "sipho@example.com",
     };
-    const body = JSON.stringify({ ...note, signature: bobPaySignature(note, "BAC001", "pass phrase") });
+    const body = JSON.stringify({ ...note, signature: bobPaySignature(note, "TEST01", "pass phrase") });
 
     const wrongIp = await receiveWebhook(db, "bobpay", { headers: {}, body, sourceIp: "8.8.8.8" });
     expect(wrongIp.status).toBe("rejected");
@@ -502,7 +492,7 @@ describe("refunds", () => {
 
   it("refuses a gateway refund for BobPay and EFT", async () => {
     await updateSetting(db, actor, "store.eft_bank_details", {
-      accountHolder: "BAC",
+      accountHolder: "Test Bakery",
       bank: "FNB",
       accountNumber: "62000000000",
       branchCode: "250655",

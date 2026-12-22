@@ -41,22 +41,21 @@ beforeEach(async () => {
 
 describe("sections", () => {
   it("fills defaults, rejects unknown types and unsafe links", () => {
-    const hero = newSection("hero");
+    const hero = newSection("banner");
     const ok = validateSections([{ ...hero, settings: { heading: "Hello" } }]);
     expect(ok.ok && ok.sections[0]!.settings).toMatchObject({
       heading: "Hello",
-      primaryHref: "/shop",
-      align: "center",
+      quote: "When wedding cake artistry collides with the world of luxury.",
     });
 
     const bad = validateSections([
       { id: "a", type: "marquee", settings: {} },
-      { ...hero, settings: { primaryHref: "javascript:alert(1)" } },
+      { ...hero, settings: { buttonHref: "javascript:alert(1)" } },
     ]);
     expect(bad.ok).toBe(false);
     if (!bad.ok) {
       expect(bad.errors.a).toEqual({ type: "Unknown section" });
-      expect(bad.errors[hero.id]!.primaryHref).toMatch(/Start with/);
+      expect(bad.errors[hero.id]!.buttonHref).toMatch(/Start with/);
     }
   });
 
@@ -181,7 +180,7 @@ describe("theme and site content", () => {
     await expect(
       saveMenu(db, actor, "header", [{ label: "Bad", href: "javascript:alert(1)" }]),
     ).rejects.toThrow();
-    await saveMenu(db, actor, "header", [{ label: "Tees", href: "/collections/tees" }]);
+    await saveMenu(db, actor, "header", [{ label: "Cakes", href: "/collections/cakes" }]);
     await saveFaq(db, actor, null, {
       group: "Delivery",
       question: "How long?",
@@ -189,9 +188,9 @@ describe("theme and site content", () => {
       published: true,
     });
     await saveFaq(db, actor, null, {
-      group: "Sizing",
-      question: "Do they run small?",
-      answer: "True to size.",
+      group: "Collection",
+      question: "Where do I collect?",
+      answer: "Our studio.",
       published: true,
     });
     await saveFaq(db, actor, null, {
@@ -203,7 +202,7 @@ describe("theme and site content", () => {
     const groups = groupFaqs(await listFaqs(db, { publishedOnly: true }));
     expect(groups.map((g) => [g.group, g.items.length])).toEqual([
       ["Delivery", 1],
-      ["Sizing", 1],
+      ["Collection", 1],
     ]);
   });
 });

@@ -12,7 +12,7 @@ const globalForDb = globalThis as unknown as { __mkSql?: postgres.Sql; __mkDb?: 
 /**
  * Prepared statements halve the round trips for every query with parameters: without them the
  * driver asks the database to describe each statement before running it. They work on a direct
- * connection and on Supabase's Session pooler, but not on its Transaction pooler (port 6543).
+ * connection, but not through a transaction pooler (port 6543).
  */
 export function supportsPreparedStatements(url: string): boolean {
   if (process.env.DATABASE_PREPARE === "false") return false;

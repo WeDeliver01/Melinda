@@ -182,7 +182,7 @@ export async function importProductsCsv(db: DbOrTx, actor: Actor, text: string):
           const compare = get(it.row, "compare_at") ? randsToCents(get(it.row, "compare_at")) : null;
           if (Number.isNaN(price) || (compare !== null && Number.isNaN(compare)))
             throw new CatalogError(`line ${it.line}: price is not an amount`);
-          const mode = (get(it.row, "stock_mode") || v.stockMode) as
+          const mode = (get(it.row, "stock_mode") || (get(it.row, "stock") ? "tracked" : v.stockMode)) as
             | "tracked"
             | "made_to_order"
             | "untracked";

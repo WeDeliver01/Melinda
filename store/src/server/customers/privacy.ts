@@ -209,7 +209,15 @@ export async function eraseCustomer(
     .where(or(eq(T.reviews.customerId, customerId), eq(T.reviews.email, c.email)));
   const erasedQuotes = await db
     .update(T.quoteRequests)
-    .set({ name: "Erased", email: placeholder, phone: "", organisation: "", venue: "", photoIds: [] })
+    .set({
+      name: "Erased",
+      email: placeholder,
+      phone: "",
+      organisation: "",
+      venue: "",
+      details: "",
+      photoIds: [],
+    })
     .where(eq(T.quoteRequests.email, c.email))
     .returning({ id: T.quoteRequests.id });
   await deleteUploadsOf(

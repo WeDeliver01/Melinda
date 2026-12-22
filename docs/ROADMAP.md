@@ -1,5 +1,9 @@
 # Roadmap: Melinda's Kitchen inside Commerce Engine
 
+> **Changed on 22 December 2026.** The WordPress and WooCommerce route below is replaced by a
+> stand-alone store in `store/`, based on the Born Again Collective store. Phases 1 and 3 to 5 no
+> longer apply as written. Section 4 (the commercial note) still needs a decision.
+
 **Date:** 14 November 2026
 **Owner:** Operandi
 **Inputs:** `HANDOVER.md`, `docs/scope-of-work.md`, *Commerce Engine Enterprise Technical Blueprint v1.0*

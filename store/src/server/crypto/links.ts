@@ -12,7 +12,7 @@ let cachedFrom: string | undefined;
 function linkKey(): Buffer {
   const master = env().APP_ENCRYPTION_KEY;
   if (cachedKey && cachedFrom === master) return cachedKey;
-  cachedKey = Buffer.from(hkdfSync("sha256", Buffer.from(master, "base64"), "", "bac:email-links", 32));
+  cachedKey = Buffer.from(hkdfSync("sha256", Buffer.from(master, "base64"), "", "mk:email-links", 32));
   cachedFrom = master;
   return cachedKey;
 }

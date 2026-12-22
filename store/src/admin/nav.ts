@@ -1,4 +1,4 @@
-/** Admin navigation. `phase` marks areas that arrive in a later build phase (docs/ARCHITECTURE.md section 10). */
+/** Admin navigation. */
 export interface NavItem {
   href: string;
   label: string;

@@ -20,16 +20,16 @@ describe("CSV", () => {
 
   it("imports products grouped by slug, then round-trips through export", async () => {
     const csv = [
-      "slug,title,kind,status,tags,option1_name,option1_value,sku,price,stock",
-      "grace-tee,Grace Tee,standard,active,tees;grace,Size,S,GT-S,350,4",
-      "grace-tee,Grace Tee,standard,active,tees;grace,Size,M,GT-M,350,6",
-      "grace-tee,Grace Tee,standard,active,tees;grace,Size,XL,GT-XL,380.00,1",
-      "bad-one,Bad,standard,draft,,,,BAD,abc,",
+      "slug,title,status,tags,option1_name,option1_value,sku,price,stock",
+      "grace-cake,Grace Cake,active,cakes;grace,Size,S,GT-S,350,4",
+      "grace-cake,Grace Cake,active,cakes;grace,Size,M,GT-M,350,6",
+      "grace-cake,Grace Cake,active,cakes;grace,Size,XL,GT-XL,380.00,1",
+      "bad-one,Bad,draft,,,,BAD,abc,",
     ].join("\n");
     const report = await importProductsCsv(db, actor, csv);
     expect(report).toMatchObject({ created: 1, variants: 3 });
     expect(report.errors[0]).toMatch(/bad-one: .*price/);
-    const [p] = await db.select().from(schema.products).where(eq(schema.products.slug, "grace-tee"));
+    const [p] = await db.select().from(schema.products).where(eq(schema.products.slug, "grace-cake"));
     expect(p!.status).toBe("active");
     const vs = await db
       .select()
@@ -42,7 +42,7 @@ describe("CSV", () => {
       ["GT-XL", 38_000, 1],
     ]);
     const out = await exportProductsCsv(db);
-    expect(out).toContain("grace-tee,Grace Tee,standard,active,,,tees;grace,Size,XL,,,GT-XL,380.00,,1");
+    expect(out).toContain("grace-cake,Grace Cake,active,,,cakes;grace,Size,XL,,,GT-XL,380.00,,1,");
 
     const again = await importProductsCsv(
       db,

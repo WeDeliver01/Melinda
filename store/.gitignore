@@ -13,3 +13,4 @@ playwright-report
 
 # Uploaded product photos (local dev)
 /storage
+.owner-created

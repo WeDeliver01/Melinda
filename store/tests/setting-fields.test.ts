@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formToSettingValue, getPath, randsToCents, settingFields } from "@/server/settings/fields";
+import { formToSettingValue, randsToCents, settingFields } from "@/server/settings/fields";
 import { SETTING_KEYS, settingDefinitions } from "@/server/settings/registry";
 
 describe("setting forms", () => {
@@ -29,44 +29,18 @@ describe("setting forms", () => {
     const form = new FormData();
     form.set("enabled", "on");
     form.set("thresholdCents", "750");
-    form.append("methods", "pudo_door");
-    const value = formToSettingValue(settingFields["shipping.free_threshold"], form);
-    expect(settingDefinitions["shipping.free_threshold"].schema.parse(value)).toEqual({
+    const value = formToSettingValue(settingFields["fulfilment.free_delivery"], form);
+    expect(settingDefinitions["fulfilment.free_delivery"].schema.parse(value)).toEqual({
       enabled: true,
       thresholdCents: 75_000,
-      methods: ["pudo_door"],
     });
   });
 
-  it("keeps settings saved while The Courier Guy delivered to the door", () => {
-    // Free delivery by courier becomes free delivery by Pudo to the door.
-    expect(
-      settingDefinitions["shipping.free_threshold"].schema.parse({
-        enabled: true,
-        thresholdCents: 75_000,
-        methods: ["courier_guy", "pudo"],
-      }).methods,
-    ).toEqual(["pudo_door", "pudo"]);
-    // The courier's flat rates become the Pudo door flat rates.
-    expect(
-      settingDefinitions["shipping.fallback_rates"].schema.parse({
-        courierGuyDefaultCents: 13_000,
-        courierGuyByProvince: { Gauteng: 9_500 },
-        pudoCents: 6_500,
-      }),
-    ).toEqual({ doorDefaultCents: 13_000, doorByProvince: { Gauteng: 9_500 }, pudoCents: 6_500 });
-  });
-
-  it("leaves blank optional province rates out", () => {
-    const form = new FormData();
-    form.set("doorDefaultCents", "120");
-    form.set("doorByProvince.Gauteng", "95");
-    form.set("doorByProvince.Limpopo", "");
-    form.set("pudoCents", "65");
-    const value = formToSettingValue(settingFields["shipping.fallback_rates"], form);
-    const parsed = settingDefinitions["shipping.fallback_rates"].schema.parse(value);
-    expect(parsed.doorByProvince).toEqual({ Gauteng: 9_500 });
-    expect(getPath(parsed, "doorByProvince.Gauteng")).toBe(9_500);
+  it("checks delivery times as the owner types them", () => {
+    const { schema, default: slots } = settingDefinitions["fulfilment.delivery_slots"];
+    expect(schema.parse({ ...slots, tue: "12:00-16:00, 17:00-18:00" }).tue).toBe("12:00-16:00, 17:00-18:00");
+    expect(schema.safeParse({ ...slots, tue: "noon to four" }).success).toBe(false);
+    expect(schema.safeParse({ ...slots, mon: "" }).success).toBe(true);
   });
 
   it("turns an unchecked box into false and comma lists into numbers", () => {

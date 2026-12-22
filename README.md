@@ -1,6 +1,11 @@
 # Melinda's Kitchen
 
-Custom WooCommerce build for Melinda's Kitchen, a studio bakery in Faerie Glen, Pretoria. Built by Operandi.
+The online store of Melinda's Kitchen, a studio bakery in Faerie Glen, Pretoria. Built by Operandi.
+
+**The new shop is in [`store/`](store/README.md).** It is a stand-alone store with its own admin,
+checkout and database, and replaces WordPress. To install it see
+[store/docs/RUNBOOK.md](store/docs/RUNBOOK.md). Everything below describes the earlier WordPress
+build, kept for reference and for its data.
 
 Read **[HANDOVER.md](HANDOVER.md)** first. It covers project state, commercial position, technical findings and everything outstanding.
 

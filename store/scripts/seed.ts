@@ -26,7 +26,7 @@ import { updateSetting } from "@/server/settings/service";
  * details. Runs once: after that everything is edited in the admin, and running it again changes
  * nothing. If it stops half way, run it again; photos already stored are not stored twice.
  *
- *   docker compose -f compose.prod.yml run --rm migrate node dist/scripts/seed.mjs
+ *   docker compose -f compose.prod.yml run --rm tools node dist/scripts/seed.mjs
  */
 interface Seed {
   collections: { title: string; status: "draft" | "active" }[];

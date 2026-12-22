@@ -62,7 +62,7 @@ registerGateway({
         mobile_number: o?.phone ?? "",
         custom_payment_id: payment.id,
         item_name: `Order ${order.number}`,
-        item_description: `Born Again Collective order ${order.number}`,
+        item_description: `Order ${order.number}`,
         notify_url: webhookUrl("bobpay"),
         success_url: urls.success,
         pending_url: urls.success,

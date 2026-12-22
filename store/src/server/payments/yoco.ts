@@ -36,7 +36,7 @@ import { registerWebhookSource, WebhookRejected, webhookUrl } from "./webhooks";
  */
 export const YOCO_API = "https://payments.yoco.com/api";
 /** The name our webhook is registered under at Yoco. */
-const WEBHOOK_NAME = "born-again-collective";
+const WEBHOOK_NAME = "melindas-kitchen";
 const SIGNATURE_WINDOW_SECONDS = 300;
 
 interface YocoCheckout {

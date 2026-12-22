@@ -7,19 +7,13 @@ import {
   priceLines,
 } from "@/server/cart/pricing";
 
-const line = (
-  id: string,
-  productId: string,
-  quantity: number,
-  price: number,
-  parentId: string | null = null,
-) => ({
+const line = (id: string, productId: string, quantity: number, price: number, each = 0, once = 0) => ({
   id,
   productId,
-  variantId: `${id}v`,
-  parentId,
   quantity,
   variantPriceCents: price,
+  eachCents: each,
+  onceCents: once,
 });
 
 const coupon = (over: Partial<CouponRule> = {}): CouponRule => ({
@@ -40,8 +34,8 @@ const coupon = (over: Partial<CouponRule> = {}): CouponRule => ({
 describe("priceLines", () => {
   it("applies price breaks across sizes of the same product", () => {
     const priced = priceLines(
-      [line("a", "tee", 6, 35_000), line("b", "tee", 5, 37_000)],
-      new Map([["tee", [{ minQty: 10, unitPriceCents: 30_000 }]]]),
+      [line("a", "cake", 6, 35_000), line("b", "cake", 5, 37_000)],
+      new Map([["cake", [{ minQty: 10, unitPriceCents: 30_000 }]]]),
     );
     expect(priced.map((p) => p.unitPriceCents)).toEqual([30_000, 30_000]);
     expect(priced[1]!.lineTotalCents).toBe(150_000);
@@ -49,23 +43,28 @@ describe("priceLines", () => {
 
   it("never raises a price with a break", () => {
     const [p] = priceLines(
-      [line("a", "tee", 12, 25_000)],
-      new Map([["tee", [{ minQty: 10, unitPriceCents: 30_000 }]]]),
+      [line("a", "cake", 12, 25_000)],
+      new Map([["cake", [{ minQty: 10, unitPriceCents: 30_000 }]]]),
     );
     expect(p!.unitPriceCents).toBe(25_000);
   });
 
-  it("multiplies add-on quantity by the number of boxes", () => {
-    const priced = priceLines(
-      [line("box", "gift", 2, 80_000), line("candle", "c", 1, 12_000, "box")],
-      new Map(),
+  it("adds extras per unit or once for the line, on top of a quantity break", () => {
+    const [p] = priceLines(
+      [line("a", "cupcakes", 24, 3_400, 510, 25_000)],
+      new Map([["cupcakes", [{ minQty: 24, unitPriceCents: 3_000 }]]]),
     );
-    expect(priced[1]).toMatchObject({ quantity: 2, lineTotalCents: 24_000 });
+    expect(p).toMatchObject({
+      unitPriceCents: 3_510,
+      onceCents: 25_000,
+      lineTotalCents: 24 * 3_510 + 25_000,
+    });
+    expect(p!.listUnitPriceCents).toBe(3_910);
   });
 });
 
 describe("evaluateCoupon", () => {
-  const lines = [{ ...priceLines([line("a", "tee", 2, 30_000)], new Map())[0]!, productId: "tee" }];
+  const lines = [{ ...priceLines([line("a", "cake", 2, 30_000)], new Map())[0]!, productId: "cake" }];
   const now = new Date("2026-12-03T10:00:00Z");
 
   it("percent off the eligible subtotal", () => {
@@ -133,10 +132,9 @@ describe("totals", () => {
     ).toBe(0);
   });
 
-  it("free shipping threshold by method", () => {
-    const rule = { enabled: true, thresholdCents: 100_000, methods: ["pudo"] };
-    expect(freeShipping(rule, 120_000, "pudo").qualifies).toBe(true);
-    expect(freeShipping(rule, 120_000, "pudo_door").qualifies).toBe(false);
+  it("free delivery threshold", () => {
+    const rule = { enabled: true, thresholdCents: 100_000 };
+    expect(freeShipping(rule, 120_000).qualifies).toBe(true);
     expect(freeShipping(rule, 80_000).remainingCents).toBe(20_000);
   });
 });

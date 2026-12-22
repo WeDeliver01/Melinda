@@ -6,14 +6,12 @@ import {
   CatalogError,
   createProduct,
   saveCollection,
-  setGiftBox,
   setOptions,
   setPriceBreaks,
-  updateProduct,
   updateVariants,
 } from "@/server/catalog/admin";
 import { collectionFilter, getProductBySlug, listProducts } from "@/server/catalog/queries";
-import { CATALOG_TABLES, core, makeBaptismShirt, makeTee } from "./fixtures";
+import { CATALOG_TABLES, core, makeCake } from "./fixtures";
 import { actor, resetTables, testDb } from "./helpers";
 
 const db = testDb();
@@ -32,17 +30,10 @@ describe("catalogue", () => {
     const b = await createProduct(db, actor, core(), 35_000);
     const [pa] = await db.select().from(schema.products).where(eq(schema.products.id, a));
     const [pb] = await db.select().from(schema.products).where(eq(schema.products.id, b));
-    expect(pa!.slug).toBe("faith-over-fear-tee");
-    expect(pb!.slug).toBe("faith-over-fear-tee-2");
+    expect(pa!.slug).toBe("vanilla-celebration-cake");
+    expect(pb!.slug).toBe("vanilla-celebration-cake-2");
     const [v] = await variantsOf(a);
-    expect(v).toMatchObject({ title: "Default", priceCents: 35_000, stockMode: "tracked" });
-  });
-
-  it("makes baptism shirts made-to-order and not returnable", async () => {
-    const id = await createProduct(db, actor, core({ kind: "baptism", title: "Baptism" }), 40_000);
-    const [p] = await db.select().from(schema.products).where(eq(schema.products.id, id));
-    expect(p!.returnable).toBe(false);
-    expect((await variantsOf(id))[0]!.stockMode).toBe("made_to_order");
+    expect(v).toMatchObject({ title: "Default", priceCents: 35_000, active: true });
   });
 
   it("reconciles variants when options change, keeping stock and switching off removed sizes", async () => {
@@ -84,21 +75,19 @@ describe("catalogue", () => {
   });
 
   it("validates variant edits", async () => {
-    const { id, variants } = await makeTee(db);
+    const { id, variants } = await makeCake(db);
     const row = (over: Record<string, unknown>) => ({
       id: variants[0]!.id,
       sku: "FOFT-S",
       priceCents: 35_000,
       compareAtCents: null,
       stockMode: "tracked",
-      leadTimeDays: 0,
-      weightGrams: null,
       lowStockThreshold: null,
       active: true,
       ...over,
     });
     await expect(updateVariants(db, actor, id, [row({ compareAtCents: 30_000 })])).rejects.toThrow(/higher/);
-    const other = await makeTee(db, { title: "Grace Tee" });
+    const other = await makeCake(db, { title: "Grace Cake" });
     await expect(updateVariants(db, actor, id, [row({ sku: other.variants[0]!.sku })])).rejects.toThrow(
       /already used/,
     );
@@ -107,7 +96,7 @@ describe("catalogue", () => {
   });
 
   it("records every stock change and refuses negative stock", async () => {
-    const { variants } = await makeTee(db, {}, 0);
+    const { variants } = await makeCake(db, {}, 0);
     const v = variants[0]!.id;
     expect(
       await adjustStock(db, actor, {
@@ -135,7 +124,7 @@ describe("catalogue", () => {
   });
 
   it("requires falling prices for larger quantities", async () => {
-    const { id } = await makeTee(db);
+    const { id } = await makeCake(db);
     await expect(
       setPriceBreaks(db, actor, id, [
         { minQty: 10, unitPriceCents: 30_000 },
@@ -146,71 +135,32 @@ describe("catalogue", () => {
       { minQty: 50, unitPriceCents: 25_000 },
       { minQty: 10, unitPriceCents: 30_000 },
     ]);
-    const detail = await getProductBySlug(db, "faith-over-fear-tee");
+    const detail = await getProductBySlug(db, "vanilla-celebration-cake");
     expect(detail!.priceBreaks).toEqual([
       { minQty: 10, unitPriceCents: 30_000 },
       { minQty: 50, unitPriceCents: 25_000 },
     ]);
   });
 
-  it("will not publish a baptism shirt with fewer than two quotes", async () => {
-    const id = await createProduct(db, actor, core({ kind: "baptism", title: "Baptism" }), 40_000);
-    await expect(
-      updateProduct(db, actor, id, core({ kind: "baptism", title: "Baptism", status: "active" })),
-    ).rejects.toThrow(/two quotes/);
-    const shirt = await makeBaptismShirt(db);
-    const detail = await getProductBySlug(db, "baptism-shirt");
-    expect(detail!.quotes.map((q) => q.text)).toHaveLength(2);
-    expect(shirt.quotes).toHaveLength(2);
-  });
-
-  it("links only add-on products to gift boxes", async () => {
-    const box = await createProduct(db, actor, core({ kind: "gift_box", title: "Grace Box" }), 65_000);
-    const tee = await makeTee(db);
-    await expect(
-      setGiftBox(db, actor, box, [], [{ addonProductId: tee.id, maxQuantity: 2 }]),
-    ).rejects.toThrow(/Add-on/);
-    const candle = await createProduct(
-      db,
-      actor,
-      core({ kind: "addon", title: "Candle", status: "active" }),
-      9_000,
-    );
-    await setGiftBox(
-      db,
-      actor,
-      box,
-      [
-        { label: "Journal", quantity: 1 },
-        { label: "Bracelet", quantity: 2 },
-      ],
-      [{ addonProductId: candle, maxQuantity: 3 }],
-    );
-    await updateProduct(db, actor, box, core({ kind: "gift_box", title: "Grace Box", status: "active" }));
-    const detail = await getProductBySlug(db, "grace-box");
-    expect(detail!.boxItems.map((i) => i.label)).toEqual(["Journal", "Bracelet"]);
-    expect(detail!.addons[0]!.product.title).toBe("Candle");
-  });
-
   it("lists only active, priced products and filters them", async () => {
-    await makeTee(db, { title: "Faith Tee", tags: ["faith"] });
-    await makeTee(db, { title: "Hope Tee", tags: ["hope"] });
+    await makeCake(db, { title: "Faith Cake", tags: ["faith"] });
+    await makeCake(db, { title: "Hope Cake", tags: ["hope"] });
     await createProduct(db, actor, core({ title: "Hidden Draft" }), 10_000);
-    expect((await listProducts(db)).map((p) => p.title).sort()).toEqual(["Faith Tee", "Hope Tee"]);
-    expect((await listProducts(db, { tags: ["hope"] })).map((p) => p.title)).toEqual(["Hope Tee"]);
-    expect((await listProducts(db, { q: "fai" })).map((p) => p.title)).toEqual(["Faith Tee"]);
+    expect((await listProducts(db)).map((p) => p.title).sort()).toEqual(["Faith Cake", "Hope Cake"]);
+    expect((await listProducts(db, { tags: ["hope"] })).map((p) => p.title)).toEqual(["Hope Cake"]);
+    expect((await listProducts(db, { q: "fai" })).map((p) => p.title)).toEqual(["Faith Cake"]);
     expect((await listProducts(db, { size: "M" })).length).toBe(2);
     expect((await listProducts(db, { size: "XL" })).length).toBe(0);
   });
 
   it("shows sold out when no tracked stock is free", async () => {
-    await makeTee(db, {}, 0);
+    await makeCake(db, {}, 0);
     expect((await listProducts(db))[0]!.soldOut).toBe(true);
   });
 
   it("builds manual and rule collections", async () => {
-    const a = await makeTee(db, { title: "Faith Tee", tags: ["faith"] });
-    const b = await makeTee(db, { title: "Hope Tee", tags: ["hope"] });
+    const a = await makeCake(db, { title: "Faith Cake", tags: ["faith"] });
+    const b = await makeCake(db, { title: "Hope Cake", tags: ["hope"] });
     const manual = await saveCollection(
       db,
       actor,
@@ -220,7 +170,7 @@ describe("catalogue", () => {
     );
     const [mc] = await db.select().from(schema.collections).where(eq(schema.collections.id, manual));
     const picks = await listProducts(db, await collectionFilter(db, mc!));
-    expect(picks.map((p) => p.title).sort()).toEqual(["Faith Tee", "Hope Tee"]);
+    expect(picks.map((p) => p.title).sort()).toEqual(["Faith Cake", "Hope Cake"]);
 
     const rule = await saveCollection(db, actor, null, {
       title: "Hope",
@@ -230,7 +180,7 @@ describe("catalogue", () => {
     });
     const [rc] = await db.select().from(schema.collections).where(eq(schema.collections.id, rule));
     expect((await listProducts(db, await collectionFilter(db, rc!))).map((p) => p.title)).toEqual([
-      "Hope Tee",
+      "Hope Cake",
     ]);
   });
 });

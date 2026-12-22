@@ -3,14 +3,13 @@ import { eq } from "drizzle-orm";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { schema } from "@/db/client";
 import { resetEnvCache } from "@/env";
-import { addToCart, ensureCart, loadCart } from "@/server/cart/service";
+import { addToCart, ensureCart } from "@/server/cart/service";
 import { signLink, verifyLink } from "@/server/crypto/links";
 import { resetKeyringCache } from "@/server/crypto/secretbox";
 import { saveIntegration } from "@/server/integrations/service";
 import { whatsappMessage } from "@/server/messaging/messages";
 import { verifySubscription, whatsappJob, whatsappNumber } from "@/server/messaging/whatsapp";
 import { sendEmailJob } from "@/server/notifications/handler";
-import { createOrderFromCart } from "@/server/orders/create";
 import { expireOrder, markOrderPaid } from "@/server/orders/lifecycle";
 import { receiveWebhook } from "@/server/payments/webhooks";
 import {
@@ -21,8 +20,7 @@ import {
   stopCartReminders,
 } from "@/server/recovery/service";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { COMMERCE_TABLES, makeCake, placeOrder } from "./fixtures";
 import { actor, randomKey, resetTables, testDb } from "./helpers";
 
 const db = testDb();
@@ -30,20 +28,10 @@ const T = schema;
 const job = { id: 1, type: "x", payload: {}, attempts: 1, maxAttempts: 8 };
 const MIN = 60_000;
 
-const address = {
-  firstName: "Thandi",
-  lastName: "Mokoena",
-  phone: "0821234567",
-  line1: "12 Church Street",
-  city: "Pretoria",
-  province: "Gauteng" as const,
-  postalCode: "0002",
-};
-
 async function bag(contact: Partial<typeof T.carts.$inferInsert> = {}) {
-  const tee = await makeTee(db);
+  const cake = await makeCake(db);
   const cartId = await ensureCart(db, null);
-  await addToCart(db, cartId, { variantId: tee.variants[0]!.id, quantity: 2 });
+  await addToCart(db, cartId, { variantId: cake.variants[0]!.id, quantity: 2 });
   await db
     .update(T.carts)
     .set({ email: "thandi@example.com", firstName: "Thandi", phone: "082 123 4567", ...contact })
@@ -78,8 +66,6 @@ async function enableResend() {
 beforeAll(() => {
   process.env.APP_ENCRYPTION_KEY = randomKey();
   process.env.APP_URL = "https://shop.example";
-  process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://x.supabase.co";
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_test";
   resetEnvCache();
   resetKeyringCache();
 });
@@ -182,30 +168,13 @@ describe("abandoned bag reminders", () => {
   });
 
   it("reopens the bag when a card checkout expires unpaid, then reminds and counts the recovery", async () => {
-    await updateSetting(db, actor, "shipping.pickup", {
-      enabled: true,
-      address: "1 Studio Lane",
-      hours: "9 to 5",
-    });
     await saveIntegration(db, actor, "yoco", {
       enabled: true,
       publicConfig: {},
       secrets: { secretKey: "sk_live_x", webhookSecret: "whsec_x" },
     });
     const id = await bag();
-    const cart = (await loadCart(db, id))!;
-    const quote = (await getDeliveryOptions(db, cart, address)).find((o) => o.method === "pudo_door")!;
-    const input = {
-      email: "thandi@example.com",
-      phone: "0821234567",
-      firstName: "Thandi",
-      lastName: "Mokoena",
-      address,
-      quoteId: quote.quoteId,
-      paymentMethod: "yoco" as const,
-      acceptTerms: true as const,
-    };
-    const order = await db.transaction((tx) => createOrderFromCart(tx, id, input));
+    const order = await placeOrder(db, id, { paymentMethod: "yoco" });
     expect((await cartRow(id)).status).toBe("converted");
     expect(await db.transaction((tx) => expireOrder(tx, order.orderId, later(24 * 60)))).toBe(true);
     const reopened = await cartRow(id);
@@ -218,11 +187,7 @@ describe("abandoned bag reminders", () => {
       .where(eq(T.carts.id, id));
 
     // The customer comes back through the link and pays.
-    const again = (await loadCart(db, id))!;
-    const quote2 = (await getDeliveryOptions(db, again, address)).find((o) => o.method === "pudo_door")!;
-    const paid = await db.transaction((tx) =>
-      createOrderFromCart(tx, id, { ...input, quoteId: quote2.quoteId }),
-    );
+    const paid = await placeOrder(db, id, { paymentMethod: "yoco" });
     await db.transaction((tx) =>
       markOrderPaid(tx, paid.orderId, { method: "yoco", providerRef: "ch_1", amountCents: paid.totalCents }),
     );

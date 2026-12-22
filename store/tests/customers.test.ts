@@ -15,26 +15,15 @@ import {
   toggleWishlist,
   updateProfile,
 } from "@/server/customers/service";
-import { type CheckoutInput, createOrderFromCart } from "@/server/orders/create";
+import type { CheckoutInput } from "@/server/orders/create";
 import { cancelOrder, confirmEftPayment, setOrderStatus } from "@/server/orders/lifecycle";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { testAddress as address, COMMERCE_TABLES, makeCake, placeOrder } from "./fixtures";
 import { actor, resetTables, testDb } from "./helpers";
 
 const db = testDb();
 const T = schema;
 const USER = "22222222-2222-4222-8222-222222222222";
-
-const address = {
-  firstName: "Thandi",
-  lastName: "Mokoena",
-  phone: "0821234567",
-  line1: "12 Church Street",
-  city: "Pretoria",
-  province: "Gauteng" as const,
-  postalCode: "0002",
-};
 
 async function cartWith(variantId: string, quantity: number, customerId: string | null = null) {
   const cartId = await ensureCart(db, null, customerId);
@@ -42,32 +31,11 @@ async function cartWith(variantId: string, quantity: number, customerId: string 
   return cartId;
 }
 
-async function checkout(
+const checkout = (
   cartId: string,
   over: Partial<CheckoutInput> = {},
   ctx: { userId?: string; customerId?: string } = {},
-) {
-  const cart = await loadCart(db, cartId);
-  const courier = (await getDeliveryOptions(db, cart!, address)).find((o) => o.method === "pudo_door")!;
-  return db.transaction((tx) =>
-    createOrderFromCart(
-      tx,
-      cartId,
-      {
-        email: "thandi@example.com",
-        phone: "0821234567",
-        firstName: "Thandi",
-        lastName: "Mokoena",
-        address,
-        quoteId: courier.quoteId,
-        paymentMethod: "eft",
-        acceptTerms: true,
-        ...over,
-      },
-      { ip: "198.51.100.7", ...ctx },
-    ),
-  );
-}
+) => placeOrder(db, cartId, over, { ip: "198.51.100.7", ...ctx });
 
 const customerByEmail = async (email: string) =>
   (await db.select().from(T.customers).where(eq(T.customers.email, email)))[0];
@@ -76,7 +44,7 @@ describe("customer accounts", () => {
   beforeEach(async () => {
     await resetTables(db, COMMERCE_TABLES);
     await updateSetting(db, actor, "store.eft_bank_details", {
-      accountHolder: "BAC",
+      accountHolder: "Test Bakery",
       bank: "FNB",
       accountNumber: "62000000000",
       branchCode: "250655",
@@ -85,8 +53,8 @@ describe("customer accounts", () => {
   });
 
   it("brings guest orders into the account on first sign-in, once", async () => {
-    const tee = await makeTee(db);
-    const order = await checkout(await cartWith(tee.variants[0]!.id, 1));
+    const cake = await makeCake(db);
+    const order = await checkout(await cartWith(cake.variants[0]!.id, 1));
     const guest = await customerByEmail("thandi@example.com");
     expect(guest?.userId).toBeNull();
 
@@ -106,15 +74,15 @@ describe("customer accounts", () => {
   });
 
   it("records consent at checkout and keeps an account holder's details from guests", async () => {
-    const tee = await makeTee(db);
+    const cake = await makeCake(db);
     const id = await linkCustomerToUser(db, { id: USER, email: "thandi@example.com", firstName: "Thandi" });
     await checkout(
-      await cartWith(tee.variants[0]!.id, 1),
+      await cartWith(cake.variants[0]!.id, 1),
       { whatsappOptIn: true },
       { userId: USER, customerId: id },
     );
     // Someone else checks out as a guest with the same email and a different name.
-    await checkout(await cartWith(tee.variants[0]!.id, 1), { firstName: "Mallory", phone: "0839999999" });
+    await checkout(await cartWith(cake.variants[0]!.id, 1), { firstName: "Mallory", phone: "0839999999" });
     const c = await customerByEmail("thandi@example.com");
     expect(c).toMatchObject({ firstName: "Thandi", phone: "0821234567", whatsappOptIn: true });
     const consents = await db.select().from(T.consents).where(eq(T.consents.customerId, id));
@@ -138,8 +106,8 @@ describe("customer accounts", () => {
   });
 
   it("merges the bag from another visit into this browser's bag", async () => {
-    const tee = await makeTee(db);
-    const [s, m] = tee.variants;
+    const cake = await makeCake(db);
+    const [s, m] = cake.variants;
     const id = await linkCustomerToUser(db, { id: USER, email: "thandi@example.com" });
     const older = await cartWith(s!.id, 1, id);
     await addToCart(db, older, { variantId: m!.id, quantity: 2 });
@@ -191,19 +159,19 @@ describe("customer accounts", () => {
   });
 
   it("saves and unsaves products", async () => {
-    const tee = await makeTee(db);
+    const cake = await makeCake(db);
     const id = await linkCustomerToUser(db, { id: USER, email: "thandi@example.com" });
-    expect(await toggleWishlist(db, id, tee.id)).toBe(true);
-    expect(await toggleWishlist(db, id, tee.id)).toBe(false);
-    await db.update(T.products).set({ status: "archived" }).where(eq(T.products.id, tee.id));
-    await expect(toggleWishlist(db, id, tee.id)).rejects.toThrow(/no longer available/);
+    expect(await toggleWishlist(db, id, cake.id)).toBe(true);
+    expect(await toggleWishlist(db, id, cake.id)).toBe(false);
+    await db.update(T.products).set({ status: "archived" }).where(eq(T.products.id, cake.id));
+    await expect(toggleWishlist(db, id, cake.id)).rejects.toThrow(/no longer available/);
   });
 
   it("reorders what is still available and names what is not", async () => {
-    const tee = await makeTee(db);
-    const other = await makeTee(db, { title: "Grace Tee", slug: "grace-tee" });
+    const cake = await makeCake(db);
+    const other = await makeCake(db, { title: "Grace Tee", slug: "grace-cake" });
     const id = await linkCustomerToUser(db, { id: USER, email: "thandi@example.com" });
-    const cartId = await cartWith(tee.variants[0]!.id, 2, id);
+    const cartId = await cartWith(cake.variants[0]!.id, 2, id);
     await addToCart(db, cartId, { variantId: other.variants[1]!.id, quantity: 1 });
     const order = await checkout(cartId, {}, { userId: USER, customerId: id });
     await db.update(T.products).set({ status: "archived" }).where(eq(T.products.id, other.id));
@@ -212,7 +180,7 @@ describe("customer accounts", () => {
     expect(r.added).toBe(1);
     expect(r.skipped).toEqual(["Grace Tee, M"]);
     const cart = await loadCart(db, r.cartId);
-    expect(cart!.lines.map((l) => [l.variantId, l.quantity])).toEqual([[tee.variants[0]!.id, 2]]);
+    expect(cart!.lines.map((l) => [l.variantId, l.quantity])).toEqual([[cake.variants[0]!.id, 2]]);
     const stranger = await linkCustomerToUser(db, {
       id: "55555555-5555-4555-8555-555555555555",
       email: "x@y.co",
@@ -221,15 +189,15 @@ describe("customer accounts", () => {
   });
 
   it("exports everything and erases personal details once orders are finished", async () => {
-    const tee = await makeTee(db);
+    const cake = await makeCake(db);
     const id = await linkCustomerToUser(db, { id: USER, email: "thandi@example.com" });
     const order = await checkout(
-      await cartWith(tee.variants[0]!.id, 1),
+      await cartWith(cake.variants[0]!.id, 1),
       {},
       { userId: USER, customerId: id },
     );
     await saveAddress(db, id, null, address, true);
-    await toggleWishlist(db, id, tee.id);
+    await toggleWishlist(db, id, cake.id);
 
     const data = await exportCustomerData(db, id);
     expect(data.customer.email).toBe("thandi@example.com");
@@ -255,20 +223,17 @@ describe("customer accounts", () => {
     expect(await listAddresses(db, id)).toHaveLength(0);
     const audits = await db.select().from(T.auditLog).where(eq(T.auditLog.action, "customer.erase"));
     expect(audits).toHaveLength(1);
-    // No auth schema in the test database: the operator is told to delete the sign-in by hand.
-    const events = await db.select().from(T.systemEvents).where(eq(T.systemEvents.source, "privacy"));
-    expect(events).toHaveLength(1);
     await expect(eraseCustomer(db, actor, id, "admin")).rejects.toThrow(/already erased/);
 
     // The email is free again: a new order creates a new customer.
-    await checkout(await cartWith(tee.variants[0]!.id, 1));
+    await checkout(await cartWith(cake.variants[0]!.id, 1));
     const again = await customerByEmail("thandi@example.com");
     expect(again!.id).not.toBe(id);
   });
 
   it("erasure is allowed after an order is cancelled", async () => {
-    const tee = await makeTee(db);
-    const order = await checkout(await cartWith(tee.variants[0]!.id, 1));
+    const cake = await makeCake(db);
+    const order = await checkout(await cartWith(cake.variants[0]!.id, 1));
     const guest = await customerByEmail("thandi@example.com");
     await cancelOrder(db, order.orderId, { reason: "Customer asked", actor });
     await db.transaction((tx) => eraseCustomer(tx, actor, guest!.id, "admin"));

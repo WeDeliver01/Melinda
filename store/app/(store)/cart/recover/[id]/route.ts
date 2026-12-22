@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { NextResponse } from "next/server";
+import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db/client";
 import { writeCartId } from "@/server/cart/cookie";
 import { validCartLink } from "@/server/recovery/service";
@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const url = new URL(req.url);
-  const to = new URL("/cart", url);
-  if (!validCartLink(id, url.searchParams.get("t"))) return NextResponse.redirect(to);
+  // A relative address: behind the proxy the server does not know its public name.
+  if (!validCartLink(id, url.searchParams.get("t"))) redirect("/cart");
   // Coming back counts as activity, so the next reminder does not arrive minutes later.
   const [cart] = await getDb()
     .update(schema.carts)
@@ -19,5 +19,5 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     .where(and(eq(schema.carts.id, id), eq(schema.carts.status, "active")))
     .returning({ id: schema.carts.id });
   if (cart) await writeCartId(cart.id);
-  return NextResponse.redirect(to);
+  redirect("/cart");
 }

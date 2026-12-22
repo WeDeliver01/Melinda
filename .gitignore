@@ -4,6 +4,8 @@ node_modules/
 
 # Never commit
 *.sql
+# The store's own table definitions hold no data
+!store/db/migrations/*.sql
 *.sql.gz
 *-db.gz
 wp-config.php

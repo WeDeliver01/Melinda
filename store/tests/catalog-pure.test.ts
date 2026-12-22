@@ -4,8 +4,8 @@ import { optionCombinations, slugify, variantTitle } from "@/server/catalog/slug
 
 describe("catalogue helpers", () => {
   it("slugifies titles", () => {
-    expect(slugify("  Faith & Grace Tee  ")).toBe("faith-and-grace-tee");
-    expect(slugify("Baptism Shirt – Crème")).toBe("baptism-shirt-creme");
+    expect(slugify("  Lemon & Poppy Cake  ")).toBe("lemon-and-poppy-cake");
+    expect(slugify("Café Cake \u2013 Crème")).toBe("cafe-cake-creme");
   });
 
   it("builds every option combination", () => {
@@ -32,13 +32,12 @@ describe("catalogue helpers", () => {
   });
 
   it("describes stock", () => {
-    expect(availableQuantity({ stockMode: "tracked", onHand: 5, reserved: 2, leadTimeDays: 0 })).toBe(3);
-    expect(stockMessage({ stockMode: "tracked", onHand: 2, reserved: 2, leadTimeDays: 0 }).tone).toBe("out");
-    expect(stockMessage({ stockMode: "tracked", onHand: 4, reserved: 0, leadTimeDays: 0 }).text).toBe(
-      "Only 4 left",
-    );
-    expect(
-      stockMessage({ stockMode: "made_to_order", onHand: 0, reserved: 0, leadTimeDays: 7 }).text,
-    ).toMatch(/7 days/);
+    expect(availableQuantity({ stockMode: "tracked", onHand: 5, reserved: 2 })).toBe(3);
+    expect(stockMessage({ stockMode: "tracked", onHand: 2, reserved: 2 }).tone).toBe("out");
+    expect(stockMessage({ stockMode: "tracked", onHand: 4, reserved: 0 }).text).toBe("Only 4 left");
+    expect(stockMessage({ stockMode: "made_to_order", onHand: 0, reserved: 0 })).toEqual({
+      tone: "lead",
+      text: "Baked to order",
+    });
   });
 });

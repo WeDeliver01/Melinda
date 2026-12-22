@@ -7,7 +7,7 @@ import { TEMPLATES } from "@/server/notifications/templates";
  * Send every email template, filled with sample values, to one address through the email provider
  * set up in Admin > Integrations. Each send is recorded in Admin > Logs like any other email.
  *
- *   docker compose -f compose.prod.yml run --rm migrate node dist/scripts/send-test-emails.mjs you@example.com
+ *   docker compose -f compose.prod.yml run --rm tools node dist/scripts/send-test-emails.mjs you@example.com
  */
 async function main() {
   const to = z.email().safeParse(process.argv[2]);

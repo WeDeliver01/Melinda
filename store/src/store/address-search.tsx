@@ -89,7 +89,6 @@ export function AddressSearch({
         }}
         onBlur={() => setTimeout(() => setList([]), 150)}
       />
-      {/* biome-ignore lint/a11y/useFocusableInteractive: focus stays in the input, per the combobox pattern */}
       <ul
         id={`${id}-list`}
         // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: combobox listbox
@@ -101,9 +100,9 @@ export function AddressSearch({
         )}
       >
         {list.map((s, i) => (
-          // biome-ignore lint/a11y/useFocusableInteractive lint/a11y/useKeyWithClickEvents: keys are handled on the input
           <li
             key={s.placeId}
+            tabIndex={-1}
             id={`${id}-${i}`}
             // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: combobox option
             role="option"

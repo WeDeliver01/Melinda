@@ -42,7 +42,6 @@ export function Lightbox({
           </li>
         ))}
       </ul>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape closes a dialog; the click is for the backdrop */}
       <dialog
         ref={dialog}
         aria-label="Photo"

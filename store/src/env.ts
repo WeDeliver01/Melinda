@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * Server environment. Deliberately small: only what is needed to reach the database, plus
  * the master key that decrypts integration credentials. Every business setting and every
- * third-party credential lives in the admin (see docs/ARCHITECTURE.md section 5).
+ * third-party credential lives in the admin.
  */
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),

@@ -8,4 +8,7 @@ dist
 coverage
 test-results
 docs
+.owner-created
+e2e
+tests
 storage

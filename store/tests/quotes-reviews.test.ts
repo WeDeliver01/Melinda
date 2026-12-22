@@ -1,37 +1,27 @@
 import { and, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { schema } from "@/db/client";
-import { addToCart, ensureCart, loadCart } from "@/server/cart/service";
+import { addToCart, ensureCart } from "@/server/cart/service";
 import { saveTemplate, unknownVariables } from "@/server/notifications/admin";
 import { loadTemplate } from "@/server/notifications/email";
-import { createOrderFromCart } from "@/server/orders/create";
 import { confirmEftPayment } from "@/server/orders/lifecycle";
 import { chooseQuotePayment, createQuoteOrder, submitQuoteRequest } from "@/server/quotes/service";
 import { moderateReview, productReviews, reviewableLines, submitReview } from "@/server/reviews/service";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { testAddress as address, COMMERCE_TABLES, makeCake, placeOrder } from "./fixtures";
 import { actor, resetTables, testDb } from "./helpers";
 
 const db = testDb();
 const T = schema;
 
-const address = {
-  firstName: "Thandi",
-  lastName: "Mokoena",
-  phone: "0821234567",
-  line1: "12 Church Street",
-  city: "Pretoria",
-  province: "Gauteng" as const,
-  postalCode: "0002",
-};
-
 const request = {
   name: "Thandi Mokoena",
   email: "Thandi@Example.com",
   phone: "082 123 4567",
-  organisation: "Grace Fellowship",
-  items: [{ description: "Youth camp tees", quantity: 40, sizes: "20 M, 20 L" }],
+  organisation: "Example Events",
+  occasion: "Wedding",
+  guests: 120,
+  details: "A three tier cake with fresh flowers and forty favours.",
 };
 
 async function variantRow(id: string) {
@@ -41,7 +31,7 @@ async function variantRow(id: string) {
 beforeEach(async () => {
   await resetTables(db, COMMERCE_TABLES);
   await updateSetting(db, actor, "store.eft_bank_details", {
-    accountHolder: "BAC",
+    accountHolder: "Test Bakery",
     bank: "FNB",
     accountNumber: "62000000000",
     branchCode: "250655",
@@ -49,7 +39,7 @@ beforeEach(async () => {
   });
 });
 
-describe("bulk quotes", () => {
+describe("enquiries and quotes", () => {
   it("records a request and emails the customer and the store", async () => {
     const q = await db.transaction((tx) => submitQuoteRequest(tx, request));
     expect(q.number).toMatch(/^QR-\d{6}-\d{4}$/);
@@ -66,17 +56,18 @@ describe("bulk quotes", () => {
   });
 
   it("turns a quote into an order at agreed prices, holds stock, and accepts on payment", async () => {
-    const tee = await makeTee(db, {}, 50);
-    const variantId = tee.variants[0]!.id;
+    const cake = await makeCake(db, {}, 50);
+    const variantId = cake.variants[0]!.id;
     const q = await submitQuoteRequest(db, request);
     const created = await db.transaction((tx) =>
       createQuoteOrder(tx, actor, q.id, {
         lines: [
           { variantId, quantity: 40, unitPriceCents: 25_000 },
-          { description: "Screen setup", quantity: 1, unitPriceCents: 35_000 },
+          { description: "Stand hire", quantity: 1, unitPriceCents: 35_000 },
         ],
-        delivery: "pudo_door",
+        delivery: "delivery",
         shippingCents: 15_000,
+        fulfilDate: "2027-03-10",
         address,
         note: "",
       }),
@@ -101,8 +92,9 @@ describe("bulk quotes", () => {
       db.transaction((tx) =>
         createQuoteOrder(tx, actor, q2.id, {
           lines: [{ variantId, quantity: 40, unitPriceCents: 25_000 }],
-          delivery: "pudo_door",
+          delivery: "delivery",
           shippingCents: 0,
+          fulfilDate: "2027-03-10",
           address,
         }),
       ),
@@ -120,21 +112,14 @@ describe("bulk quotes", () => {
     expect(paid!.status).toBe("accepted");
   });
 
-  it("refuses collection without a studio address, and a card method that is off", async () => {
+  it("refuses a card method that is off", async () => {
     const q = await submitQuoteRequest(db, request);
-    await expect(
-      createQuoteOrder(db, actor, q.id, {
-        lines: [{ description: "Custom banner", quantity: 1, unitPriceCents: 90_000 }],
-        delivery: "pickup",
-        shippingCents: 0,
-        address: null,
-      }),
-    ).rejects.toThrow(/studio address/);
     const created = await db.transaction((tx) =>
       createQuoteOrder(tx, actor, q.id, {
-        lines: [{ description: "Custom banner", quantity: 1, unitPriceCents: 90_000 }],
-        delivery: "pudo_door",
+        lines: [{ description: "Custom topper", quantity: 1, unitPriceCents: 90_000 }],
+        delivery: "delivery",
         shippingCents: 10_000,
+        fulfilDate: "2027-03-10",
         address,
       }),
     );
@@ -143,43 +128,25 @@ describe("bulk quotes", () => {
 });
 
 async function deliveredOrder() {
-  const tee = await makeTee(db);
+  const cake = await makeCake(db);
   const cartId = await ensureCart(db, null, null);
-  await addToCart(db, cartId, { variantId: tee.variants[0]!.id, quantity: 1 });
-  await addToCart(db, cartId, { variantId: tee.variants[1]?.id ?? tee.variants[0]!.id, quantity: 1 });
-  const cart = await loadCart(db, cartId);
-  const courier = (await getDeliveryOptions(db, cart!, address)).find((o) => o.method === "pudo_door")!;
-  const placed = await db.transaction((tx) =>
-    createOrderFromCart(
-      tx,
-      cartId,
-      {
-        email: "thandi@example.com",
-        phone: "0821234567",
-        firstName: "Thandi",
-        lastName: "Mokoena",
-        address,
-        quoteId: courier.quoteId,
-        paymentMethod: "eft",
-        acceptTerms: true,
-      },
-      {},
-    ),
-  );
+  await addToCart(db, cartId, { variantId: cake.variants[0]!.id, quantity: 1 });
+  await addToCart(db, cartId, { variantId: cake.variants[1]?.id ?? cake.variants[0]!.id, quantity: 1 });
+  const placed = await placeOrder(db, cartId);
   const order = async () => (await db.select().from(T.orders).where(eq(T.orders.id, placed.orderId)))[0]!;
-  return { tee, order, orderId: placed.orderId };
+  return { cake, order, orderId: placed.orderId };
 }
 
 const goodReview = {
   rating: 5,
   title: "Beautiful",
-  body: "Lovely fabric and the print is crisp.",
+  body: "Moist cake and the flowers were perfect.",
   name: "Thandi M",
 };
 
 describe("reviews", () => {
   it("only after the order arrives, one per product, pending until approved", async () => {
-    const { tee, order, orderId } = await deliveredOrder();
+    const { cake, order, orderId } = await deliveredOrder();
     const lines = await reviewableLines(db, await order());
     expect(lines).toHaveLength(1); // two sizes of one product: one review
     await expect(submitReview(db, await order(), lines[0]!.id, goodReview)).rejects.toThrow(
@@ -195,10 +162,10 @@ describe("reviews", () => {
     await expect(submitReview(db, await order(), lines[0]!.id, goodReview)).rejects.toThrow(
       /already reviewed/,
     );
-    expect((await productReviews(db, tee.id)).count).toBe(0);
+    expect((await productReviews(db, cake.id)).count).toBe(0);
 
     await db.transaction((tx) => moderateReview(tx, actor, r.id, "approved"));
-    const shown = await productReviews(db, tee.id);
+    const shown = await productReviews(db, cake.id);
     expect(shown).toMatchObject({ count: 1, average: 5 });
     expect(shown.reviews[0]).toMatchObject({ name: "Thandi M", verified: true });
     const logged = await db

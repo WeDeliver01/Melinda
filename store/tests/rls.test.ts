@@ -6,9 +6,8 @@ import { testDb } from "./helpers";
 const db = testDb();
 
 /**
- * Supabase exposes the public schema over its REST API to anyone holding the publishable key.
- * Every table must have RLS on with no policies, so only our server (which connects as the
- * database owner) can read or write.
+ * Every table has row level security on with no policies, so only our server (which connects as
+ * the database owner) can read or write. Any other login to the database sees nothing.
  */
 describe("row level security", () => {
   it("is enabled on every table in the public schema", async () => {

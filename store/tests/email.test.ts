@@ -37,8 +37,6 @@ describe("email job", () => {
   beforeAll(() => {
     process.env.APP_ENCRYPTION_KEY = randomKey();
     process.env.APP_URL = "https://shop.example";
-    process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://x.supabase.co";
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_test";
     resetEnvCache();
     resetKeyringCache();
   });
@@ -59,16 +57,13 @@ describe("email job", () => {
       secrets: { apiKey: "re_secret_123456" },
     });
     await updateSetting(db, actor, "store.profile", {
-      name: "Born Again Collective",
+      name: "Example Bakery",
       tagline: "",
       supportEmail: "help@shop.example",
       supportPhone: "",
       whatsappNumber: "",
-      addressLine1: "",
-      addressLine2: "",
-      city: "",
-      province: "",
-      postalCode: "",
+      instagram: "",
+      facebook: "",
     });
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: "msg_1" }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
@@ -105,8 +100,6 @@ describe("email job", () => {
 describe("test sends", () => {
   beforeAll(() => {
     process.env.APP_ENCRYPTION_KEY = randomKey();
-    process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://x.supabase.co";
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_test";
     resetEnvCache();
     resetKeyringCache();
   });

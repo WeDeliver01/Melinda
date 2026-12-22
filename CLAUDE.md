@@ -1,6 +1,8 @@
 # Project instructions
 
-Custom WooCommerce build for Melinda's Kitchen, a premium studio bakery in Pretoria. Read `HANDOVER.md` for full state before starting work.
+The online store of Melinda's Kitchen, a premium studio bakery in Pretoria.
+
+**Work happens in `store/`**: a stand-alone Next.js store that replaces WordPress. Read `store/CLAUDE.md` and `store/docs/ARCHITECTURE.md` first. The `wordpress/`, `scripts/` and `data/` folders belong to the earlier WordPress build and are kept for reference. The rules below on design values, editable content, dashes, brand and data apply to both; those naming WordPress, the theme or `mk-core` apply only to the old build.
 
 ## Non-negotiables
 
@@ -56,7 +58,7 @@ WP-CLI runs as the site user, never root, or file ownership breaks plugin update
 
 ## Data
 
-`data/` holds extracted client content: products CSV, add-ons JSON, raw page copy, Gutenberg page content. These were derived from a database analysis and are the source of truth for any re-import. Do not regenerate them from the live site without checking HANDOVER section 3 first; several of the obvious readings are wrong.
+`data/live-2026-12-22/` is the live shop's catalogue on that day and the source of the store's products and prices. The older files in `data/` are from September. `data/` also holds extracted client content: products CSV, add-ons JSON, raw page copy, Gutenberg page content. These were derived from a database analysis and are the source of truth for any re-import. Do not regenerate them from the live site without checking HANDOVER section 3 first; several of the obvious readings are wrong.
 
 ## Things that are known-wrong and should not be re-litigated
 

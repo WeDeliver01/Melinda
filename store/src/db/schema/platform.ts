@@ -188,7 +188,7 @@ export const webhookInbox = pgTable(
   ],
 ).enableRLS();
 
-/** Outbound calls to payment, courier, email and WhatsApp providers. Bodies are redacted. */
+/** Outbound calls to payment, maps, email and WhatsApp providers. Bodies are redacted. */
 export const apiCallLog = pgTable(
   "api_call_log",
   {

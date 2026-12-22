@@ -95,5 +95,5 @@ const BUTTONS = { pill: "9999px", rounded: "10px", square: "0px" } as const;
 export function themeCss(t: Awaited<ReturnType<typeof getStoreChrome>>["theme"]): string {
   const safe = (v: string, fallback: string) => (HEX.test(v) ? v : fallback);
   const [sm, md, lg, xl] = CORNERS[t.corners] ?? CORNERS.sharp;
-  return `:root{--color-ink-soft:#555555;--color-muted:#737373;--color-line:#e6e3de;--color-mist:#f8f9f4;--color-gold:${safe(t.gold, "#b69778")};--color-gold-deep:${safe(t.goldDeep, "#86684a")};--color-ink:${safe(t.ink, "#636363")};--radius-sm:${sm};--radius-md:${md};--radius-lg:${lg};--radius-xl:${xl};--radius-button:${BUTTONS[t.buttons] ?? BUTTONS.square};${t.headingFont === "sans" ? "--font-display:var(--font-ui);" : ""}}`;
+  return `:root{--color-ink-soft:#555555;--color-muted:#6e6e6e;--color-line:#e6e3de;--color-mist:#f8f9f4;--color-gold:${safe(t.gold, "#b69778")};--color-gold-deep:${safe(t.goldDeep, "#86684a")};--color-ink:${safe(t.ink, "#636363")};--radius-sm:${sm};--radius-md:${md};--radius-lg:${lg};--radius-xl:${xl};--radius-button:${BUTTONS[t.buttons] ?? BUTTONS.square};${t.headingFont === "sans" ? "--font-display:var(--font-ui);" : ""}}`;
 }

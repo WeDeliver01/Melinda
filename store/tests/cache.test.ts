@@ -78,7 +78,7 @@ describe("cache", () => {
 
   it("serves settings from memory and drops them when the database announces a change", async () => {
     const shared = getDb();
-    expect((await getSetting(shared, "store.profile")).name).toBe("Born Again Collective");
+    expect((await getSetting(shared, "store.profile")).name).toBe("Melinda's Kitchen");
     const misses = cacheStats().misses;
     await getSetting(shared, "store.profile");
     await getSetting(shared, "orders.limits");

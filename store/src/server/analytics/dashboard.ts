@@ -79,7 +79,7 @@ export async function funnel(db: DbOrTx, days = 30) {
   return FUNNEL_STEPS.map((s) => ({ ...s, sessions: rows.find((r) => r.type === s.type)?.sessions ?? 0 }));
 }
 
-/** Best sellers by net units over the last `days` days. Gift box contents are not counted separately. */
+/** Best sellers by net units over the last `days` days. */
 export async function topProducts(db: DbOrTx, days = 30, limit = 5) {
   return db
     .select({

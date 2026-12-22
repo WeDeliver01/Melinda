@@ -49,7 +49,13 @@ export function SliderStrip({ seconds, children }: { seconds: number; children: 
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      <ul ref={ref} className="scroll-hidden flex snap-x snap-mandatory gap-[5px] overflow-x-auto">
+      <ul
+        ref={ref}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area needs keyboard access
+        tabIndex={0}
+        aria-label="Photos"
+        className="scroll-hidden flex snap-x snap-mandatory gap-[5px] overflow-x-auto"
+      >
         {children}
       </ul>
       <button

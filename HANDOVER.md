@@ -1,5 +1,9 @@
 # Melinda's Kitchen: Project Handover
 
+> **Changed on 22 December 2026.** The shop is now a stand-alone store in `store/`, without
+> WordPress. Sections 3 and 5 (findings and measured design) still apply. The plan in sections 4, 6
+> and 7 does not. Start with `store/README.md`.
+
 **Client:** Melinda-Michelle Versluis, Melinda's Kitchen (melindaskitchen.co.za)
 **Studio:** Operandi (Ashley Baloyi)
 **Handover date:** 14 November 2026

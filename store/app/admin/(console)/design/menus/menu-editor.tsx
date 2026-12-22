@@ -27,7 +27,7 @@ export function MenuRows({ initial }: { initial: { label: string; href: string }
             name="href"
             defaultValue={r.href}
             maxLength={500}
-            placeholder="/collections/tees"
+            placeholder="/collections/wedding-cakes"
             aria-label={`Link ${i + 1} address`}
           />
           <div className="flex w-24">

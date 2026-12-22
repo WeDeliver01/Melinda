@@ -57,7 +57,7 @@ export const customers = pgTable(
   "customers",
   {
     id: id(),
-    /** Supabase Auth user id once the customer has an account. */
+    /** The sign-in (auth_users) once the customer has an account. */
     userId: uuid("user_id"),
     email: text("email").notNull(),
     firstName: text("first_name").notNull().default(""),

@@ -2,7 +2,8 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { schema } from "@/db/client";
 import { addToCart, ensureCart, loadCart } from "@/server/cart/service";
-import { type CheckoutInput, createOrderFromCart } from "@/server/orders/create";
+import { getDeliveryChoices } from "@/server/fulfilment/delivery";
+import type { CheckoutInput } from "@/server/orders/create";
 import {
   cancelOrder,
   confirmEftPayment,
@@ -12,36 +13,21 @@ import {
 } from "@/server/orders/lifecycle";
 import { sastDay } from "@/server/orders/numbering";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { testAddress as address, COMMERCE_TABLES, deliveryQuote, makeCake, placeOrder } from "./fixtures";
 import { actor, resetTables, testDb } from "./helpers";
 
 const db = testDb();
 const T = schema;
 
-const address = {
-  firstName: "Thandi",
-  lastName: "Mokoena",
-  phone: "0821234567",
-  line1: "12 Church Street",
-  city: "Pretoria",
-  province: "Gauteng" as const,
-  postalCode: "0002",
-};
-
 async function setupStore() {
   await updateSetting(db, actor, "store.eft_bank_details", {
-    accountHolder: "BAC",
+    accountHolder: "Test Bakery",
     bank: "FNB",
     accountNumber: "62000000000",
     branchCode: "250655",
     accountType: "Cheque",
   });
-  await updateSetting(db, actor, "shipping.pickup", {
-    enabled: true,
-    address: "1 Studio Lane",
-    hours: "Mon to Fri 9 to 5",
-  });
+  await updateSetting(db, actor, "fulfilment.studio", { area: "Studio Park", address: "1 Studio Lane" });
 }
 
 async function cartWith(variantId: string, quantity: number) {
@@ -50,25 +36,8 @@ async function cartWith(variantId: string, quantity: number) {
   return cartId;
 }
 
-async function checkout(cartId: string, over: Partial<CheckoutInput> = {}) {
-  const cart = await loadCart(db, cartId);
-  const courier = cart
-    ? (await getDeliveryOptions(db, cart, address)).find((o) => o.method === "pudo_door")!
-    : { quoteId: "00000000-0000-4000-8000-000000000000" };
-  return db.transaction((tx) =>
-    createOrderFromCart(tx, cartId, {
-      email: "Thandi@Example.com",
-      phone: "0821234567",
-      firstName: "Thandi",
-      lastName: "Mokoena",
-      address,
-      quoteId: courier.quoteId,
-      paymentMethod: "eft",
-      acceptTerms: true,
-      ...over,
-    }),
-  );
-}
+const checkout = (cartId: string, over: Partial<CheckoutInput> = {}) =>
+  placeOrder(db, cartId, { email: "Thandi@Example.com", ...over });
 
 const variant = async (id: string) => (await db.select().from(T.variants).where(eq(T.variants.id, id)))[0]!;
 
@@ -79,8 +48,8 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("creates an EFT order, reserves stock and closes the cart", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const v = tee.variants[0]!;
+    const cake = await makeCake(db, {}, 3);
+    const v = cake.variants[0]!;
     const cartId = await cartWith(v.id, 2);
     const order = await checkout(cartId);
 
@@ -93,7 +62,7 @@ describe("checkout and order lifecycle", () => {
       email: "thandi@example.com",
       shippingCents: 12_000,
     });
-    expect(o!.delivery).toMatchObject({ method: "pudo_door", serviceCode: "pudo-door-flat" });
+    expect(o!.delivery).toMatchObject({ method: "delivery", amountCents: 12_000 });
     expect((await variant(v.id)).reserved).toBe(2);
     const [cart] = await db.select().from(T.carts).where(eq(T.carts.id, cartId));
     expect(cart).toMatchObject({ status: "converted", convertedOrderId: order.orderId });
@@ -101,7 +70,7 @@ describe("checkout and order lifecycle", () => {
     expect(jobs.map((j) => j.type).sort()).toEqual(["notify.email", "order.expire"]);
     const lines = await db.select().from(T.orderLines).where(eq(T.orderLines.orderId, order.orderId));
     expect(lines[0]).toMatchObject({
-      productTitle: "Faith Over Fear Tee",
+      productTitle: "Vanilla Celebration Cake",
       quantity: 2,
       unitPriceCents: 35_000,
       lineTotalCents: 70_000,
@@ -109,15 +78,15 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("refuses a second checkout of the same cart", async () => {
-    const tee = await makeTee(db, {}, 5);
-    const cartId = await cartWith(tee.variants[0]!.id, 1);
+    const cake = await makeCake(db, {}, 5);
+    const cartId = await cartWith(cake.variants[0]!.id, 1);
     await checkout(cartId);
     await expect(checkout(cartId)).rejects.toThrow(/already been checked out/);
   });
 
   it("does not sell reserved stock twice", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const v = tee.variants[0]!;
+    const cake = await makeCake(db, {}, 3);
+    const v = cake.variants[0]!;
     const a = await cartWith(v.id, 2);
     const b = await cartWith(v.id, 1);
     await db.update(T.cartLines).set({ quantity: 2 }).where(eq(T.cartLines.cartId, b));
@@ -126,8 +95,8 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("expiry releases the hold, gives the coupon back and is idempotent", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const v = tee.variants[0]!;
+    const cake = await makeCake(db, {}, 3);
+    const v = cake.variants[0]!;
     await db.insert(T.coupons).values({ code: "SAVE10", type: "percent", value: 10, usageLimit: 1 });
     const cartId = await cartWith(v.id, 1);
     await db.update(T.carts).set({ couponCode: "SAVE10" }).where(eq(T.carts.id, cartId));
@@ -144,8 +113,8 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("marks paid once, takes stock and queues emails", async () => {
-    const tee = await makeTee(db, {}, 7);
-    const v = tee.variants[0]!;
+    const cake = await makeCake(db, {}, 7);
+    const v = cake.variants[0]!;
     const order = await checkout(await cartWith(v.id, 2));
     const r1 = await db.transaction((tx) =>
       confirmEftPayment(tx, actor, order.orderId, { amountCents: order.totalCents, reference: "FNB123" }),
@@ -175,8 +144,8 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("refuses a short payment", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const order = await checkout(await cartWith(tee.variants[0]!.id, 1));
+    const cake = await makeCake(db, {}, 3);
+    const order = await checkout(await cartWith(cake.variants[0]!.id, 1));
     await expect(
       db.transaction((tx) =>
         confirmEftPayment(tx, actor, order.orderId, { amountCents: 100, reference: "" }),
@@ -186,8 +155,8 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("a payment after expiry still marks paid and takes stock, with a warning", async () => {
-    const tee = await makeTee(db, {}, 1);
-    const v = tee.variants[0]!;
+    const cake = await makeCake(db, {}, 1);
+    const v = cake.variants[0]!;
     const order = await checkout(await cartWith(v.id, 1));
     await db.transaction((tx) =>
       cancelOrder(tx, order.orderId, { reason: "expired", expired: true, notify: false }),
@@ -204,10 +173,10 @@ describe("checkout and order lifecycle", () => {
   });
 
   it("pickup orders pay no delivery and move through collection", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const cartId = await cartWith(tee.variants[0]!.id, 1);
+    const cake = await makeCake(db, {}, 3);
+    const cartId = await cartWith(cake.variants[0]!.id, 1);
     const cart = (await loadCart(db, cartId))!;
-    const pickup = (await getDeliveryOptions(db, cart, null)).find((o) => o.method === "pickup")!;
+    const pickup = (await getDeliveryChoices(db, cart, null)).options.find((o) => o.method === "pickup")!;
     const order = await checkout(cartId, { quoteId: pickup.quoteId, address: null });
     expect(order.totalCents).toBe(35_000);
     await db.transaction((tx) =>
@@ -220,24 +189,12 @@ describe("checkout and order lifecycle", () => {
     );
   });
 
-  it("free delivery over the threshold", async () => {
-    await updateSetting(db, actor, "shipping.free_threshold", {
-      enabled: true,
-      thresholdCents: 60_000,
-      methods: ["pudo_door"],
-    });
-    const tee = await makeTee(db, {}, 3);
-    const order = await checkout(await cartWith(tee.variants[0]!.id, 2));
-    expect(order.totalCents).toBe(70_000);
-  });
-
   it("rejects a quote made for another address", async () => {
-    const tee = await makeTee(db, {}, 3);
-    const cartId = await cartWith(tee.variants[0]!.id, 1);
-    const cart = (await loadCart(db, cartId))!;
-    const q = (await getDeliveryOptions(db, cart, address)).find((o) => o.method === "pudo_door")!;
+    const cake = await makeCake(db, {}, 3);
+    const cartId = await cartWith(cake.variants[0]!.id, 1);
+    const quoteId = await deliveryQuote(db, cartId, address);
     await expect(
-      checkout(cartId, { quoteId: q.quoteId, address: { ...address, line1: "99 Other Road" } }),
+      checkout(cartId, { quoteId, address: { ...address, line1: "99 Other Road" } }),
     ).rejects.toThrow(/address changed/);
   });
 });

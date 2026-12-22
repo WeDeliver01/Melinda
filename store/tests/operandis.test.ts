@@ -12,17 +12,15 @@ import {
   rand,
   toOperandisProduct,
 } from "@/server/analytics/operandis";
-import { addToCart, ensureCart, loadCart } from "@/server/cart/service";
+import { addToCart, ensureCart } from "@/server/cart/service";
 import { resetKeyringCache } from "@/server/crypto/secretbox";
 import { eraseCustomer } from "@/server/customers/privacy";
 import { getIntegrationView, IntegrationInputError, saveIntegration } from "@/server/integrations/service";
 import type { ClaimedJob } from "@/server/jobs/queue";
-import { createOrderFromCart } from "@/server/orders/create";
 import { confirmEftPayment, setOrderStatus } from "@/server/orders/lifecycle";
 import { refundOrder } from "@/server/payments/refunds";
 import { updateSetting } from "@/server/settings/service";
-import { getDeliveryOptions } from "@/server/shipping/options";
-import { COMMERCE_TABLES, makeTee } from "./fixtures";
+import { COMMERCE_TABLES, placeOrder as checkOut, makeCake } from "./fixtures";
 import { actor, randomKey, resetTables, testDb } from "./helpers";
 
 const db = testDb();
@@ -50,23 +48,11 @@ const ORDER_KEYS = [
 const ITEM_KEYS = ["name", "quantity", "sku", "total", "unit_price"];
 const PRODUCT_KEYS = ["id", "name", "price", "sku", "status", "stock_quantity"];
 
-const address = {
-  firstName: "Thandi",
-  lastName: "Mokoena",
-  phone: "0821234567",
-  line1: "12 Church Street",
-  city: "Pretoria",
-  province: "Gauteng" as const,
-  postalCode: "0002",
-};
-
 const job = { id: 1, type: "", payload: {}, attempts: 1, maxAttempts: 8 } satisfies ClaimedJob;
 
 beforeAll(() => {
   process.env.APP_ENCRYPTION_KEY = randomKey();
   process.env.APP_URL = "https://shop.example";
-  process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://x.supabase.co";
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_test";
   resetEnvCache();
   resetKeyringCache();
 });
@@ -81,23 +67,10 @@ const enable = (enabled = true) =>
   );
 
 async function placeOrder(quantity = 2) {
-  const tee = await makeTee(db, {}, 10);
+  const cake = await makeCake(db, {}, 10);
   const cartId = await ensureCart(db, null);
-  await addToCart(db, cartId, { variantId: tee.variants[0]!.id, quantity });
-  const cart = (await loadCart(db, cartId))!;
-  const door = (await getDeliveryOptions(db, cart, address)).find((o) => o.method === "pudo_door")!;
-  return db.transaction((tx) =>
-    createOrderFromCart(tx, cartId, {
-      email: "thandi@example.com",
-      phone: "0821234567",
-      firstName: "Thandi",
-      lastName: "Mokoena",
-      address,
-      quoteId: door.quoteId,
-      paymentMethod: "eft",
-      acceptTerms: true,
-    }),
-  );
+  await addToCart(db, cartId, { variantId: cake.variants[0]!.id, quantity });
+  return checkOut(db, cartId);
 }
 
 const queued = async (type: string) =>
@@ -158,7 +131,7 @@ describe("operandis mapping", () => {
   });
 
   it("sends stock only for tracked variants, and never below zero", () => {
-    const p = { title: "Tee", status: "active" } as Parameters<typeof toOperandisProduct>[0];
+    const p = { title: "Cake", status: "active" } as Parameters<typeof toOperandisProduct>[0];
     const v = {
       id: "v1",
       sku: "T-S",
@@ -171,7 +144,7 @@ describe("operandis mapping", () => {
     } as Parameters<typeof toOperandisProduct>[1];
     expect(toOperandisProduct(p, v, 2)).toEqual({
       id: "v1",
-      name: "Tee (S)",
+      name: "Cake (S)",
       sku: "T-S",
       price: "350.00",
       status: "active",
@@ -195,7 +168,7 @@ describe("operandis sync", () => {
       "system_events",
     ]);
     await updateSetting(db, actor, "store.eft_bank_details", {
-      accountHolder: "BAC",
+      accountHolder: "Test Bakery",
       bank: "FNB",
       accountNumber: "62000000000",
       branchCode: "250655",
@@ -347,12 +320,12 @@ describe("operandis sync", () => {
 
   it("sends every variant as a product", async () => {
     await enable();
-    const tee = await makeTee(db, {}, 4);
+    const cake = await makeCake(db, {}, 4);
     expect(await pushProducts(db)).toBe(2);
     const products = sent(fetchMock).at(-1)!.body.products!;
     expect(sent(fetchMock).at(-1)!.url).toBe(ORDERS_URL.replace(/orders$/, "products"));
     for (const p of products) expect(Object.keys(p).sort()).toEqual(PRODUCT_KEYS);
-    expect(products.map((p) => p.sku).sort()).toEqual(tee.variants.map((v) => v.sku).sort());
+    expect(products.map((p) => p.sku).sort()).toEqual(cake.variants.map((v) => v.sku).sort());
     expect(products[0]).toMatchObject({ price: "350.00", status: "active", stock_quantity: 4 });
   });
 

@@ -13,7 +13,8 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.ts"],
     globalSetup: ["tests/global-setup.ts"],
-    fileParallelism: false,
+    setupFiles: ["tests/worker-setup.ts"],
+    maxWorkers: 4,
     testTimeout: 20_000,
   },
 });
