@@ -14,6 +14,7 @@ import { PurchasePanel } from "@/store/purchase-panel";
 import { ReviewsSection } from "@/store/reviews-section";
 import { Track } from "@/store/track";
 import { mediaSrc } from "@/ui/media";
+import { plainText, RichText } from "@/ui/rich-text";
 
 function JsonLd({ data }: { data: unknown }) {
   const __html = JSON.stringify(data).replace(/</g, "\\u003c");
@@ -31,7 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const img = d.images[0]?.media;
   return {
     title: d.product.seoTitle || d.product.title,
-    description: d.product.seoDescription || d.product.subtitle || d.product.description.slice(0, 160),
+    description:
+      d.product.seoDescription || d.product.subtitle || plainText(d.product.description).slice(0, 160),
     openGraph: { type: "website", images: img ? [mediaSrc(img, 1280)] : undefined },
   };
 }
@@ -67,7 +69,7 @@ export default async function ProductPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.title,
-    description: p.description.slice(0, 500),
+    description: plainText(p.description).slice(0, 500),
     image: d.images.slice(0, 3).map((i) => mediaSrc(i.media, 1280)),
     brand: { "@type": "Brand", name: profile.name },
     offers: {
@@ -115,17 +117,7 @@ export default async function ProductPage({ params }: Props) {
         minQuantity={p.minQuantity}
         maxQuantity={limits.maxQuantityPerLine}
         notes={notes}
-        description={
-          p.description ? (
-            <div className="space-y-4 text-[15px] leading-loose">
-              {p.description.split(/\n{2,}/).map((para, i) => (
-                <p key={i} className="whitespace-pre-line">
-                  {para}
-                </p>
-              ))}
-            </div>
-          ) : null
-        }
+        description={p.description ? <RichText text={p.description} className="space-y-4" /> : null}
         wishlist={
           <WishlistButton
             productId={p.id}

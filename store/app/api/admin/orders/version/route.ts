@@ -21,7 +21,8 @@ export async function GET(req: Request) {
         status: T.orders.status,
         paymentStatus: T.orders.paymentStatus,
         refundedCents: T.orders.refundedCents,
-        events: sql<string>`(select count(*) || ':' || coalesce(max(${T.orderEvents.createdAt})::text, '') from ${T.orderEvents} where ${T.orderEvents.orderId} = ${T.orders.id})`,
+        // Written out in full: a column inside a subquery loses its table name, and "id" is in both.
+        events: sql<string>`(select count(*) || ':' || coalesce(max(e.created_at)::text, '') from order_events e where e.order_id = "orders"."id")`,
       })
       .from(T.orders)
       .where(eq(T.orders.id, id));

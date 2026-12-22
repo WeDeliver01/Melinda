@@ -79,7 +79,11 @@ export async function listOptionSets(db: DbOrTx) {
       .from(T.productOptionSets)
       .groupBy(T.productOptionSets.optionSetId),
   ]);
-  return sets.map((s) => ({ ...s, products: uses.find((u) => u.id === s.id)?.n ?? 0 }));
+  // Lists of choices first, since those change most: a new flavour, a price.
+  const picks = (s: { choices: unknown[] }) => (s.choices.length ? 0 : 1);
+  return sets
+    .map((s) => ({ ...s, products: uses.find((u) => u.id === s.id)?.n ?? 0 }))
+    .sort((a, b) => picks(a) - picks(b));
 }
 
 export async function getOptionSet(db: DbOrTx, id: string) {

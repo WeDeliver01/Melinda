@@ -83,6 +83,15 @@ function parse(text: string): Block[] {
   return blocks;
 }
 
+/** The words alone, for search results. */
+export function plainText(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+    .replace(/\*+|^#+ |^- /gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function RichText({ text, className }: { text: string; className?: string }) {
   const nodes = parse(text).map((b, i) => {
     const k = String(i);

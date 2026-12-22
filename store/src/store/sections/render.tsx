@@ -375,7 +375,7 @@ function Split({ s, media, first }: Props<"split">) {
             className={cn(
               "relative mx-auto w-full max-w-md",
               s.imageSide === "right" && "md:order-2",
-              s.overlap && "-mt-[50px] md:-mt-[80px]",
+              s.overlap && "md:-mt-[80px]",
             )}
           >
             <Img

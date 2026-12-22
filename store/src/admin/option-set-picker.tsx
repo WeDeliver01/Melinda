@@ -109,7 +109,7 @@ export function OptionSetPicker({
                   <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted">
                     Most choices (blank for no limit):
                     {limitKeys.map((v) => (
-                      <label key={v.id} className="flex items-center gap-2">
+                      <span key={v.id} className="flex items-center gap-2">
                         {v.title}
                         <Input
                           defaultValue={l.limits[v.id] ?? l.limits["*"] ?? ""}
@@ -118,7 +118,7 @@ export function OptionSetPicker({
                           className="h-8 w-14"
                           aria-label={`Most choices ${v.title}`}
                         />
-                      </label>
+                      </span>
                     ))}
                   </div>
                 ) : null}

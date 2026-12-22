@@ -99,7 +99,7 @@ export async function setPassword(db: DbOrTx, rawEmail: string, password: string
 const totpContext = (userId: string) => `totp:${userId}`;
 
 /** Accept an authenticator code once: the step it belongs to is recorded and cannot be used again. */
-async function useTotp(db: DbOrTx, u: AuthUser, code: string, now: Date): Promise<boolean> {
+async function redeemTotp(db: DbOrTx, u: AuthUser, code: string, now: Date): Promise<boolean> {
   if (!u.totpCiphertext) return false;
   const step = matchTotp(open(appKeyring(), u.totpCiphertext, totpContext(u.id)), code, now.getTime());
   if (step === null) return false;
@@ -134,7 +134,7 @@ export async function checkPassword(
   if (!(await verifyPassword(password, u?.passwordHash)) || !u) return { status: "wrong" };
   if (u.totpConfirmedAt) {
     if (!code.trim()) return { status: "needs_code" };
-    if (!(await useTotp(db, u, code, now))) return { status: "wrong_code" };
+    if (!(await redeemTotp(db, u, code, now))) return { status: "wrong_code" };
   }
   return { status: "ok", userId: u.id };
 }
@@ -167,7 +167,7 @@ export async function confirmTotp(
   now = new Date(),
 ): Promise<void> {
   const [u] = await db.select().from(T.authUsers).where(eq(T.authUsers.id, userId));
-  if (!u || !(await useTotp(db, u, code, now)))
+  if (!u || !(await redeemTotp(db, u, code, now)))
     throw new UserError("That code is not right. Check the time on your phone and try the newest code.");
   await db.update(T.authUsers).set({ totpConfirmedAt: now }).where(eq(T.authUsers.id, userId));
   // Anyone signed in elsewhere with only the password signs in again with a code.

@@ -98,7 +98,6 @@ export const DEFAULT_PAGES: DefaultPage[] = [
         body: ABOUT_PARAGRAPHS.slice(4).join("\n\n"),
         imageSide: "right",
       }),
-      section("gallery", { items: photos(photo, ["2020_09_Z1B0141"]), columns: 2 }),
     ],
   },
   {
